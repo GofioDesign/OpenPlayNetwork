@@ -89,6 +89,18 @@ const templates = {
     comment:
       "Possible macro or automated input observed.",
   },
+  smurfing: {
+    report:
+      "Suspected smurfing: the player's repeated performance appears substantially above the matchmaking level of the matches observed. Please review account and match history for evidence that an alternate or lower-level account is being used to gain an unfair advantage. A new account, a strong match or a single skill gap alone does not establish smurfing.",
+    comment:
+      "Possible smurfing / unfair matchmaking-level mismatch observed.",
+  },
+  rankManipulation: {
+    report:
+      "Suspected matchmaking-rank manipulation: the player may be deliberately losing matches to lower their rank (deranking), or using artificial boosting to raise a rank or rating. Please review repeated match history and account activity for signs of deliberate manipulation. Ordinary losses, uneven performance or playing with stronger friends alone are not proof.",
+    comment:
+      "Possible deliberate matchmaking-rank manipulation observed.",
+  },
   abusiveCommunication: {
     report:
       "Abusive communication: the player used hostile, harassing or discriminatory language through in-game voice or text chat.",
@@ -185,6 +197,16 @@ const categoryHelp = {
     name: "Macro / Automated input",
     definition: "Software or hardware automation that repeats movement, firing or other inputs with preset timing.",
     detection: "Look for identical input sequences, timing and pauses repeated many times, particularly when the pattern continues without adapting to what happens in the match.",
+  },
+  smurfing: {
+    name: "Smurfing",
+    definition: "Using an alternate or lower-level account to compete below the player's actual skill and gain an unfair matchmaking advantage. Steam's Online Conduct Rules list smurfing as prohibited conduct under the Cheat section. A second account by itself does not establish abuse.",
+    detection: "Look for a repeated skill mismatch across multiple matches, sustained performance far above the lobby level, deliberate low-level placement or reliable links to a higher-level account. Account age, a high K/D, one standout match or a single skill gap alone is not proof.",
+  },
+  rankManipulation: {
+    name: "Rank manipulation",
+    definition: "Deliberately altering a matchmaking rank or rating through deranking or artificial boosting, rather than normal play. Valve's CS2 ban guidance specifically names deranking and falsely increasing Skill Group or Counter-Strike Rating as examples.",
+    detection: "Look for repeated intentional losses, coordinated win-trading, arranged results, account boosting or other patterns that artificially change rank. A few losses, a bad streak, playing with stronger friends or uneven performance alone do not prove manipulation.",
   },
   abusiveCommunication: {
     name: "Abusive communication",
@@ -492,7 +514,7 @@ function updateOutput() {
   reportText.value = composePrivateReport(selected);
 
   commentText.value = hasSelection
-    ? `${selected.map((category) => templates[category].comment).join(" ")} ${t("Evidence has been reported for review. OPN documents suspected cheating, farming bots and abusive behaviour without encouraging harassment or mass reporting.")}\n\n${t("Join OpenPlay Network — a community for fair play and better matches:")} ${groupUrl}`
+    ? `${selected.map((category) => templates[category].comment).join(" ")} ${t("Evidence has been reported for review. OPN documents suspected cheating, smurfing, matchmaking manipulation, farming bots and abusive behaviour without encouraging harassment or mass reporting.")}\n\n${t("Join OpenPlay Network — a community for fair play and better matches:")} ${groupUrl}`
     : "";
 
   reportText.classList.toggle("empty", !hasSelection);
