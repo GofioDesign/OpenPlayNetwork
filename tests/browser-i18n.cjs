@@ -95,6 +95,6 @@ fs.mkdirSync('.qa', {recursive:true});
   await page.route('**/i18n.js*',route=>route.fulfill({contentType:'text/javascript',body:`Object.defineProperty(Storage.prototype,'getItem',{value(){throw Error('storage disabled')}});Object.defineProperty(Storage.prototype,'setItem',{value(){throw Error('storage disabled')}});Object.defineProperty(navigator,'languages',{value:['fr-CA']});\n`+fs.readFileSync('i18n.js','utf8')}));
   await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),'fr');await page.locator('[data-language="ru"]').click();assert.equal(await page.locator('html').getAttribute('lang'),'ru');checks+=2;
   assert.deepEqual(errors,[]);checks++;
-  console.log(JSON.stringify({checks,languages,reportCategories:18,kudosQualities:19,kudosRatings:6,viewports:[360,768,1280],pageErrors:errors},null,2));
+  console.log(JSON.stringify({checks,languages,reportCategories:20,kudosQualities:19,kudosRatings:6,viewports:[360,768,1280],pageErrors:errors},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
