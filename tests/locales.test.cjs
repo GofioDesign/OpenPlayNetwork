@@ -32,6 +32,14 @@ for (const category of griefingCategories) {
   assert(html.includes(`data-category="${category}" data-area="griefing"`), `Missing category button: ${category}`);
 }
 assert(html.includes('data-filter="griefing"'));
+
+const steamPlayerOptions = [...html.matchAll(/<option value="(They [^"]+)">/g)].map(match => match[1]);
+assert.equal(steamPlayerOptions.length, 11);
+for (const option of steamPlayerOptions) assert(Object.hasOwn(catalogs.en, option), `Missing Steam player category translation: ${option}`);
+const steamCommentOptions = [...html.matchAll(/<option>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
+assert.equal(steamCommentOptions.length, 9);
+for (const option of steamCommentOptions) assert(Object.hasOwn(catalogs.en, option), `Missing OPN comment category translation: ${option}`);
+
 assert.equal(Object.keys(qualities).length, 19);
 for (const quality of Object.values(qualities)) {
   checkStrings({ name: quality.name, definition: quality.definition, ratings: quality.ratings });
