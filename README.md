@@ -38,3 +38,9 @@ For optional browser checks, install `playwright-core` locally and run `node tes
 
 In the repository settings, open **Pages**, select **Deploy from a branch**, and choose the `main` branch and `/ (root)` folder.
 
+
+## Steam report routing
+
+The profile-report guide mirrors the player-report choices shown in Steam's current UI: inappropriate avatar, inappropriate profile name, inappropriate/offensive content, spam/harassment, malicious activity (impersonation, item theft/scams, account theft, compromised account, suspicious links), and cheating in a game. When the profile flow permits only one submission, choose the closest single category, include other relevant facts briefly in the description, and retain the complete multi-category evidence record in OPN. Treat this one-submission limit as an observed UI constraint, not a universal technical guarantee.
+
+Comments and posts have a separate content-report route. The comment categories in the tool are OPN's internal classification aid, not official Steam comment-report categories. For AFK, griefing, team damage, throwing and similar match conduct that does not fit a profile category, use the game's in-game reporting route where available rather than misclassifying it as harassment.
