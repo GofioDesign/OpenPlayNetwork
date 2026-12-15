@@ -64,6 +64,7 @@
             <div class="filter-bar" role="group" aria-label="Filter report categories">
               <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>
               <button class="filter-chip" type="button" data-filter="cheating" aria-pressed="false">Cheating</button>
+              <button class="filter-chip" type="button" data-filter="matchmaking" aria-pressed="false">Matchmaking integrity</button>
               <button class="filter-chip" type="button" data-filter="automation" aria-pressed="false">Bots &amp; automation</button>
               <button class="filter-chip" type="button" data-filter="conduct" aria-pressed="false">Communication &amp; conduct</button>
               <button class="filter-chip" type="button" data-filter="profile" aria-pressed="false">Profile content</button>
@@ -115,6 +116,12 @@
             </button>
             <button class="category" type="button" aria-pressed="false" data-category="macroAutomation" data-area="automation">
               <span class="category-icon">MAC</span><span>Macro / Automated input</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="smurfing" data-area="matchmaking">
+              <span class="category-icon">SM</span><span>Smurfing</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="rankManipulation" data-area="matchmaking">
+              <span class="category-icon">MMR</span><span>Rank manipulation</span>
             </button>
             <button class="category" type="button" aria-pressed="false" data-category="abusiveCommunication" data-area="conduct">
               <span class="category-icon">!!</span><span>Abusive communication</span>
@@ -316,9 +323,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261124.2"></script>
+    <script src="locales.js?v=20261215.1"></script>
     <script src="i18n.js?v=20261124.1"></script>
-    <script src="script.js?v=20261124.1"></script>
+    <script src="script.js?v=20261215.1"></script>
   </body>
 </html>
 
