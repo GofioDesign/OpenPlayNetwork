@@ -572,5 +572,6 @@
   "OPN evidence area": "Раздел доказательств OPN",
   "Filter OPN evidence categories": "Фильтр категорий доказательств OPN",
   "Select all behaviours you observed.": "Выберите все замеченные вами действия.",
-  "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN."
+  "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN.",
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, саботаж, урон союзникам или намеренный слив могут не соответствовать этим вариантам жалобы на профиль. Если доступно, используйте внутриигровую жалобу, а не относите их ошибочно к преследованию."
 }
