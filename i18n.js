@@ -35,8 +35,8 @@ const opnI18n = (() => {
     const node = walker.currentNode;
     if (!node.parentElement.closest('script, style, svg, .language-switcher') && node.textContent.trim()) staticTexts.push([node, node.textContent]);
   }
-  document.querySelectorAll('[aria-label], [placeholder], [alt], meta[name="description"], meta[property="og:description"]').forEach(element => {
-    for (const attribute of ['aria-label', 'placeholder', 'alt', 'content']) {
+  document.querySelectorAll('[aria-label], [placeholder], [alt], [label], meta[name="description"], meta[property="og:description"]').forEach(element => {
+    for (const attribute of ['aria-label', 'placeholder', 'alt', 'label', 'content']) {
       if (element.hasAttribute(attribute)) staticAttributes.push([element, attribute, element.getAttribute(attribute)]);
     }
   });
