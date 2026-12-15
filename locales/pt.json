@@ -541,5 +541,11 @@
   "Filter OPN evidence categories": "Filtrar categorias de evidências OPN",
   "Select all behaviours you observed.": "Selecione todos os comportamentos que observou.",
   "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Escolha a via de denúncia adequada no Steam, prepare uma denúncia para um jogador ou um comentário específico e documente na OPN todos os comportamentos observados.",
-  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotagem, dano a colegas ou perder deliberadamente podem não corresponder a estas opções de perfil; utilize a denúncia dentro do jogo, quando disponível, em vez de os classificar como assédio."
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotagem, dano a colegas ou perder deliberadamente podem não corresponder a estas opções de perfil; utilize a denúncia dentro do jogo, quando disponível, em vez de os classificar como assédio.",
+  "Evidence status for {name}": "Grau de certeza para {name}",
+  "Evidence level: {status}": "Nível de evidência: {status}",
+  "Confirmed — directly verifiable": "Confirmado — verificável diretamente",
+  "Suspected — indicators, not conclusive": "Suspeita — indícios não conclusivos",
+  "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Define o grau de certeza separadamente para cada categoria selecionada. Usa «Confirmado» apenas quando o comportamento específico puder ser verificado diretamente; caso contrário, escolhe «Suspeita».",
+  "I would like to report the following farming-bot accounts observed on {date}:": "Gostaria de comunicar as seguintes contas com comportamento de farming observadas em {date}:"
 }
