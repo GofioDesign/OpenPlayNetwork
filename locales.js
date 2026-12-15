@@ -574,7 +574,8 @@ const opnTranslations = {
     "OPN evidence area": "OPN evidence area",
     "Filter OPN evidence categories": "Filter OPN evidence categories",
     "Select all behaviours you observed.": "Select all behaviours you observed.",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN."
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment."
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1150,7 +1151,8 @@ const opnTranslations = {
     "OPN evidence area": "Área de evidencias OPN",
     "Filter OPN evidence categories": "Filtrar categorías de evidencias OPN",
     "Select all behaviours you observed.": "Selecciona todas las conductas que hayas observado.",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Elige la vía de denuncia adecuada en Steam, prepara una denuncia para un jugador o un comentario concreto y documenta en OPN todas las conductas observadas."
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Elige la vía de denuncia adecuada en Steam, prepara una denuncia para un jugador o un comentario concreto y documenta en OPN todas las conductas observadas.",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotaje, daño a compañeros o perder deliberadamente pueden no encajar en estas opciones de perfil; utiliza la denuncia dentro del juego cuando esté disponible, en lugar de clasificarlos como acoso."
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1726,7 +1728,8 @@ const opnTranslations = {
     "OPN evidence area": "Área de evidências OPN",
     "Filter OPN evidence categories": "Filtrar categorias de evidências OPN",
     "Select all behaviours you observed.": "Selecione todos os comportamentos que observou.",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Escolha a via de denúncia adequada no Steam, prepare uma denúncia para um jogador ou um comentário específico e documente na OPN todos os comportamentos observados."
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Escolha a via de denúncia adequada no Steam, prepare uma denúncia para um jogador ou um comentário específico e documente na OPN todos os comportamentos observados.",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotagem, dano a colegas ou perder deliberadamente podem não corresponder a estas opções de perfil; utilize a denúncia dentro do jogo, quando disponível, em vez de os classificar como assédio."
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2302,7 +2305,8 @@ const opnTranslations = {
     "OPN evidence area": "Domaine des preuves OPN",
     "Filter OPN evidence categories": "Filtrer les catégories de preuves OPN",
     "Select all behaviours you observed.": "Sélectionnez tous les comportements que vous avez observés.",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choisissez la procédure de signalement appropriée sur Steam, préparez un signalement pour un joueur ou un commentaire précis et consignez dans OPN tous les comportements observés."
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choisissez la procédure de signalement appropriée sur Steam, préparez un signalement pour un joueur ou un commentaire précis et consignez dans OPN tous les comportements observés.",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "L’AFK, le sabotage, les dégâts aux coéquipiers ou la défaite volontaire peuvent ne pas correspondre à ces options de profil ; utilisez le signalement en jeu lorsqu’il existe plutôt que de les classer comme du harcèlement."
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2878,7 +2882,8 @@ const opnTranslations = {
     "OPN evidence area": "OPN-Beweisbereich",
     "Filter OPN evidence categories": "OPN-Beweiskategorien filtern",
     "Select all behaviours you observed.": "Wähle alle beobachteten Verhaltensweisen aus.",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Wähle den passenden Meldeweg auf Steam, erstelle eine Meldung zu einem Spieler oder einem einzelnen Kommentar und dokumentiere alle beobachteten Verhaltensweisen in OPN."
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Wähle den passenden Meldeweg auf Steam, erstelle eine Meldung zu einem Spieler oder einem einzelnen Kommentar und dokumentiere alle beobachteten Verhaltensweisen in OPN.",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, Griefing, Teamschaden oder absichtliches Verlieren passen möglicherweise nicht zu diesen Profiloptionen. Nutze, sofern verfügbar, die Meldung im Spiel, statt sie fälschlich als Belästigung einzuordnen."
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3454,7 +3459,8 @@ const opnTranslations = {
     "OPN evidence area": "Раздел доказательств OPN",
     "Filter OPN evidence categories": "Фильтр категорий доказательств OPN",
     "Select all behaviours you observed.": "Выберите все замеченные вами действия.",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN."
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN.",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, саботаж, урон союзникам или намеренный слив могут не соответствовать этим вариантам жалобы на профиль. Если доступно, используйте внутриигровую жалобу, а не относите их ошибочно к преследованию."
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -4030,6 +4036,7 @@ const opnTranslations = {
     "OPN evidence area": "OPN 证据领域",
     "Filter OPN evidence categories": "筛选 OPN 证据类别",
     "Select all behaviours you observed.": "选择你观察到的所有行为。",
-    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "选择合适的 Steam 举报途径，为玩家或具体评论准备举报，并在 OPN 中记录所有观察到的行为。"
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "选择合适的 Steam 举报途径，为玩家或具体评论准备举报，并在 OPN 中记录所有观察到的行为。",
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "挂机、恶意破坏、伤害队友或故意输掉比赛可能不适用于这些个人资料举报选项；如有游戏内举报途径，请使用该途径，而不要将其错误归类为骚扰。"
   }
 };
