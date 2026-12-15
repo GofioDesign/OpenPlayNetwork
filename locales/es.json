@@ -541,5 +541,11 @@
   "Filter OPN evidence categories": "Filtrar categorías de evidencias OPN",
   "Select all behaviours you observed.": "Selecciona todas las conductas que hayas observado.",
   "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Elige la vía de denuncia adecuada en Steam, prepara una denuncia para un jugador o un comentario concreto y documenta en OPN todas las conductas observadas.",
-  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotaje, daño a compañeros o perder deliberadamente pueden no encajar en estas opciones de perfil; utiliza la denuncia dentro del juego cuando esté disponible, en lugar de clasificarlos como acoso."
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotaje, daño a compañeros o perder deliberadamente pueden no encajar en estas opciones de perfil; utiliza la denuncia dentro del juego cuando esté disponible, en lugar de clasificarlos como acoso.",
+  "Evidence status for {name}": "Grado de certeza para {name}",
+  "Evidence level: {status}": "Nivel de evidencia: {status}",
+  "Confirmed — directly verifiable": "Confirmado — verificable directamente",
+  "Suspected — indicators, not conclusive": "Sospecha — indicios no concluyentes",
+  "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Establece el grado de certeza por separado para cada categoría seleccionada. Usa «Confirmado» solo cuando la conducta concreta sea verificable directamente; en los demás casos, selecciona «Sospecha».",
+  "I would like to report the following farming-bot accounts observed on {date}:": "Quisiera informar de las siguientes cuentas con comportamiento de farmeo observadas el {date}:"
 }
