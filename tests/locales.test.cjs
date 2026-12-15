@@ -45,6 +45,7 @@ const guideStrings = [
   'Open the player\'s profile, select the ... menu, choose Report Player, choose one category, add a brief factual description and submit. For cheating, use the dedicated cheating route.',
   'Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.',
   'This is an OPN classification aid, not a list of official Steam comment-report categories.',
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.",
   'OPN evidence categories', 'OPN evidence area', 'Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.'
 ];
 for (const value of guideStrings) assert(Object.hasOwn(catalogs.en, value), `Missing Steam guide translation: ${value}`);
