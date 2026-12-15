@@ -567,5 +567,10 @@
   "Possible disruptive or match-related misconduct observed.": "观察到可能存在破坏比赛或干扰比赛的行为。",
   "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "此类别涵盖上述行为，即其超出正常游戏范围并干扰比赛或损害队友利益时。",
   "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "记录具体行为、受影响的玩家、回合和持续时间。观察是否反复发生以及是否有故意迹象；区分故意行为、技术问题、失误和战术选择。",
-  "ONE PROFILE, ONE REPORT": "一个个人资料，一次举报"
+  "ONE PROFILE, ONE REPORT": "一个个人资料，一次举报",
+  "OPN evidence categories": "OPN 证据类别",
+  "OPN evidence area": "OPN 证据领域",
+  "Filter OPN evidence categories": "筛选 OPN 证据类别",
+  "Select all behaviours you observed.": "选择你观察到的所有行为。",
+  "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "选择合适的 Steam 举报途径，为玩家或具体评论准备举报，并在 OPN 中记录所有观察到的行为。"
 }
