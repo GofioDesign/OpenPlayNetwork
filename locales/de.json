@@ -547,5 +547,6 @@
   "Confirmed — directly verifiable": "Bestätigt — direkt nachweisbar",
   "Suspected — indicators, not conclusive": "Verdacht — Hinweise, aber nicht schlüssig",
   "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Lege die Belegstufe für jede ausgewählte Kategorie einzeln fest. Wähle «Bestätigt» nur, wenn das konkrete Verhalten direkt nachweisbar ist; andernfalls «Verdacht».",
-  "I would like to report the following farming-bot accounts observed on {date}:": "Ich möchte die folgenden Farming-Bot-Konten melden, die am {date} beobachtet wurden:"
+  "I would like to report the following farming-bot accounts observed on {date}:": "Ich möchte die folgenden Farming-Bot-Konten melden, die am {date} beobachtet wurden:",
+  "This describes the evidence available, not a formal finding by Steam.": "Dies beschreibt die vorhandenen Belege, nicht eine offizielle Feststellung durch Steam."
 }
