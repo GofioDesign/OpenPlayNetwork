@@ -567,5 +567,10 @@
   "Possible disruptive or match-related misconduct observed.": "Possible comportement perturbateur ou antisportif observé.",
   "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Cette catégorie couvre le comportement indiqué lorsqu’il perturbe une partie ou nuit aux coéquipiers au-delà du jeu normal.",
   "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Consignez les actions précises, les joueurs concernés, les manches et la durée. Recherchez la répétition et les signes d’intention ; distinguez un acte délibéré des problèmes techniques, erreurs et décisions tactiques.",
-  "ONE PROFILE, ONE REPORT": "UN PROFIL, UN SIGNALEMENT"
+  "ONE PROFILE, ONE REPORT": "UN PROFIL, UN SIGNALEMENT",
+  "OPN evidence categories": "Catégories de preuves OPN",
+  "OPN evidence area": "Domaine des preuves OPN",
+  "Filter OPN evidence categories": "Filtrer les catégories de preuves OPN",
+  "Select all behaviours you observed.": "Sélectionnez tous les comportements que vous avez observés.",
+  "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choisissez la procédure de signalement appropriée sur Steam, préparez un signalement pour un joueur ou un commentaire précis et consignez dans OPN tous les comportements observés."
 }
