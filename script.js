@@ -372,17 +372,24 @@ function evidenceStatusText(category, certainty = null) {
   return t(getEvidenceStatus(category, certainty) === "confirmed" ? "Confirmed" : "Suspected");
 }
 
+function reportTextForEvidence(category, certainty = null) {
+  const report = templates[category].report;
+  return getEvidenceStatus(category, certainty) === "confirmed"
+    ? report.replace(/^(?:Suspected|Possible)\\s+/i, "")
+    : report;
+}
+
 function composePrivateReport(categories, certainty = null) {
   const ordered = orderedCategories(categories);
   if (!ordered.length) return "";
   const griefing = ordered.filter((category) => ["afkInactivity", "matchAbandonment", "intentionalTeamDamage", "teamSabotage", "utilityGriefing", "deliberateThrowing", "trolling", "voteKickAbuse"].includes(category));
   const other = ordered.filter((category) => !griefing.includes(category));
   const parts = other.map((category) =>
-    `${templates[category].report} (${t("Evidence level: {status}", { status: evidenceStatusText(category, certainty) })})`
+    `${reportTextForEvidence(category, certainty)} (${t("Evidence level: {status}", { status: evidenceStatusText(category, certainty) })})`
   );
   if (griefing.length) {
     const labels = griefing.map((category) => `${categoryHelp[category].name} (${evidenceStatusText(category, certainty)})`).join(", ");
-    parts.push(`${labels}: ${templates[griefing[0]].report}`);
+    parts.push(`${labels}: ${templates[griefing[0]].report.replace(/^(?:Suspected|Possible)\\s+/i, "")}`);
   }
   return `${parts.join(" ")} ${t("Please review the available account, communication and match data as relevant.")}`;
 }
