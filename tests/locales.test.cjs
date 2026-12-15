@@ -49,6 +49,7 @@ const guideStrings = [
   'OPN evidence categories', 'OPN evidence area', 'Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.',
   'Evidence status for {name}', 'Evidence level: {status}', 'Confirmed — directly verifiable',
   'Suspected — indicators, not conclusive', 'Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.',
+  'This describes the evidence available, not a formal finding by Steam.',
   'I would like to report the following farming-bot accounts observed on {date}:'
 ];
 for (const value of guideStrings) assert(Object.hasOwn(catalogs.en, value), `Missing Steam guide translation: ${value}`);
