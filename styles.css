@@ -716,3 +716,19 @@ footer {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
+
+/* Steam profile and individual-content reporting guidance */
+.steam-report-guide { margin-bottom: 28px; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); backdrop-filter: blur(22px); }
+.steam-report-guide > .section-heading { margin-bottom: 22px; }
+.steam-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.steam-guide-card { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(5, 11, 22, .55); }
+.steam-guide-card h3 { margin: 0; font-size: 1rem; }
+.steam-guide-card p, .steam-guide-card small { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.steam-guide-kicker { color: var(--cyan); font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+.steam-guide-card label { margin-top: 5px; color: #b9c9dc; font-size: .72rem; font-weight: 750; }
+.steam-guide-card select, .steam-guide-card textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #070f1d; color: var(--text); font: inherit; }
+.steam-guide-card select { min-height: 44px; padding: 10px 12px; }
+.steam-guide-card textarea { min-height: 142px; padding: 12px; resize: vertical; font-size: .8rem; line-height: 1.6; }
+.steam-copy-button { align-self: flex-start; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 9px; background: rgba(36, 198, 255, .1); color: #bfeeff; font-size: .76rem; font-weight: 750; cursor: pointer; }
+.steam-copy-button:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 760px) { .steam-guide-grid { grid-template-columns: 1fr; } }
