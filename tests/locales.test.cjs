@@ -36,7 +36,7 @@ assert(html.includes('data-filter="griefing"'));
 const steamPlayerOptions = [...html.matchAll(/<option value="(They [^"]+)">/g)].map(match => match[1]);
 assert.equal(steamPlayerOptions.length, 11);
 for (const option of steamPlayerOptions) assert(Object.hasOwn(catalogs.en, option), `Missing Steam player category translation: ${option}`);
-const steamCommentOptions = [...html.matchAll(/<option>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
+const steamCommentOptions = [...html.matchAll(/<option(?: value="[^"]+")?>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
 assert.equal(steamCommentOptions.length, 9);
 
 const guideStrings = [
