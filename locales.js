@@ -569,7 +569,12 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "Possible disruptive or match-related misconduct observed.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.",
-    "ONE PROFILE, ONE REPORT": "ONE PROFILE, ONE REPORT"
+    "ONE PROFILE, ONE REPORT": "ONE PROFILE, ONE REPORT",
+    "OPN evidence categories": "OPN evidence categories",
+    "OPN evidence area": "OPN evidence area",
+    "Filter OPN evidence categories": "Filter OPN evidence categories",
+    "Select all behaviours you observed.": "Select all behaviours you observed.",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN."
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1140,7 +1145,12 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "Замечено возможное деструктивное поведение или нарушение хода матча.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Esta categoría abarca la conducta indicada cuando interrumpe una partida o perjudica a compañeros más allá del juego normal.",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Registra las acciones exactas, los jugadores afectados, las rondas y la duración. Busca repetición e indicios de intencionalidad; distingue la conducta deliberada de problemas técnicos, errores y decisiones tácticas.",
-    "ONE PROFILE, ONE REPORT": "UN PERFIL, UNA DENUNCIA"
+    "ONE PROFILE, ONE REPORT": "UN PERFIL, UNA DENUNCIA",
+    "OPN evidence categories": "Categorías de evidencias OPN",
+    "OPN evidence area": "Área de evidencias OPN",
+    "Filter OPN evidence categories": "Filtrar categorías de evidencias OPN",
+    "Select all behaviours you observed.": "Selecciona todas las conductas que hayas observado.",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Elige la vía de denuncia adecuada en Steam, prepara una denuncia para un jugador o un comentario concreto y documenta en OPN todas las conductas observadas."
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1711,7 +1721,12 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "Foi observado possível comportamento perturbador ou antidesportivo.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Esta categoria abrange o comportamento indicado quando perturba uma partida ou prejudica colegas para além do jogo normal.",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Registe as ações exatas, os jogadores afetados, as rondas e a duração. Procure repetição e indícios de intenção; distinga a conduta deliberada de problemas técnicos, erros e decisões táticas.",
-    "ONE PROFILE, ONE REPORT": "UM PERFIL, UMA DENÚNCIA"
+    "ONE PROFILE, ONE REPORT": "UM PERFIL, UMA DENÚNCIA",
+    "OPN evidence categories": "Categorias de evidências OPN",
+    "OPN evidence area": "Área de evidências OPN",
+    "Filter OPN evidence categories": "Filtrar categorias de evidências OPN",
+    "Select all behaviours you observed.": "Selecione todos os comportamentos que observou.",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Escolha a via de denúncia adequada no Steam, prepare uma denúncia para um jogador ou um comentário específico e documente na OPN todos os comportamentos observados."
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2282,7 +2297,12 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "Possible comportement perturbateur ou antisportif observé.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Cette catégorie couvre le comportement indiqué lorsqu’il perturbe une partie ou nuit aux coéquipiers au-delà du jeu normal.",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Consignez les actions précises, les joueurs concernés, les manches et la durée. Recherchez la répétition et les signes d’intention ; distinguez un acte délibéré des problèmes techniques, erreurs et décisions tactiques.",
-    "ONE PROFILE, ONE REPORT": "UN PROFIL, UN SIGNALEMENT"
+    "ONE PROFILE, ONE REPORT": "UN PROFIL, UN SIGNALEMENT",
+    "OPN evidence categories": "Catégories de preuves OPN",
+    "OPN evidence area": "Domaine des preuves OPN",
+    "Filter OPN evidence categories": "Filtrer les catégories de preuves OPN",
+    "Select all behaviours you observed.": "Sélectionnez tous les comportements que vous avez observés.",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choisissez la procédure de signalement appropriée sur Steam, préparez un signalement pour un joueur ou un commentaire précis et consignez dans OPN tous les comportements observés."
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2853,7 +2873,12 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "Mögliches störendes oder unsportliches Verhalten beobachtet.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Diese Kategorie umfasst das oben genannte Verhalten, wenn es ein Match stört oder Teammitglieder über das normale Spiel hinaus beeinträchtigt.",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Dokumentiere die genauen Handlungen, betroffenen Spieler, Runden und Dauer. Achte auf Wiederholungen und Hinweise auf Absicht; unterscheide absichtliches Verhalten von technischen Problemen, Fehlern und taktischen Entscheidungen.",
-    "ONE PROFILE, ONE REPORT": "EIN PROFIL, EINE MELDUNG"
+    "ONE PROFILE, ONE REPORT": "EIN PROFIL, EINE MELDUNG",
+    "OPN evidence categories": "OPN-Beweiskategorien",
+    "OPN evidence area": "OPN-Beweisbereich",
+    "Filter OPN evidence categories": "OPN-Beweiskategorien filtern",
+    "Select all behaviours you observed.": "Wähle alle beobachteten Verhaltensweisen aus.",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Wähle den passenden Meldeweg auf Steam, erstelle eine Meldung zu einem Spieler oder einem einzelnen Kommentar und dokumentiere alle beobachteten Verhaltensweisen in OPN."
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3424,7 +3449,12 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "Замечено возможное деструктивное поведение или нарушение хода матча.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Эта категория охватывает указанное выше поведение, если оно мешает матчу или вредит союзникам сверх обычного игрового процесса.",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Зафиксируйте конкретные действия, затронутых игроков, раунды и продолжительность. Ищите повторяемость и признаки умысла; отличайте намеренное поведение от технических проблем, ошибок и тактических решений.",
-    "ONE PROFILE, ONE REPORT": "ОДИН ПРОФИЛЬ — ОДНА ЖАЛОБА"
+    "ONE PROFILE, ONE REPORT": "ОДИН ПРОФИЛЬ — ОДНА ЖАЛОБА",
+    "OPN evidence categories": "Категории доказательств OPN",
+    "OPN evidence area": "Раздел доказательств OPN",
+    "Filter OPN evidence categories": "Фильтр категорий доказательств OPN",
+    "Select all behaviours you observed.": "Выберите все замеченные вами действия.",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN."
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -3995,6 +4025,11 @@ const opnTranslations = {
     "Possible disruptive or match-related misconduct observed.": "观察到可能存在破坏比赛或干扰比赛的行为。",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "此类别涵盖上述行为，即其超出正常游戏范围并干扰比赛或损害队友利益时。",
     "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "记录具体行为、受影响的玩家、回合和持续时间。观察是否反复发生以及是否有故意迹象；区分故意行为、技术问题、失误和战术选择。",
-    "ONE PROFILE, ONE REPORT": "一个个人资料，一次举报"
+    "ONE PROFILE, ONE REPORT": "一个个人资料，一次举报",
+    "OPN evidence categories": "OPN 证据类别",
+    "OPN evidence area": "OPN 证据领域",
+    "Filter OPN evidence categories": "筛选 OPN 证据类别",
+    "Select all behaviours you observed.": "选择你观察到的所有行为。",
+    "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "选择合适的 Steam 举报途径，为玩家或具体评论准备举报，并在 OPN 中记录所有观察到的行为。"
   }
 };
