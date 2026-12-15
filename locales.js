@@ -549,7 +549,8 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "Confirmed — directly verifiable",
     "Suspected — indicators, not conclusive": "Suspected — indicators, not conclusive",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.",
-    "I would like to report the following farming-bot accounts observed on {date}:": "I would like to report the following farming-bot accounts observed on {date}:"
+    "I would like to report the following farming-bot accounts observed on {date}:": "I would like to report the following farming-bot accounts observed on {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam."
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1100,7 +1101,8 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "Confirmado — verificable directamente",
     "Suspected — indicators, not conclusive": "Sospecha — indicios no concluyentes",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Establece el grado de certeza por separado para cada categoría seleccionada. Usa «Confirmado» solo cuando la conducta concreta sea verificable directamente; en los demás casos, selecciona «Sospecha».",
-    "I would like to report the following farming-bot accounts observed on {date}:": "Quisiera informar de las siguientes cuentas con comportamiento de farmeo observadas el {date}:"
+    "I would like to report the following farming-bot accounts observed on {date}:": "Quisiera informar de las siguientes cuentas con comportamiento de farmeo observadas el {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "Esto describe la evidencia disponible, no una resolución oficial de Steam."
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1651,7 +1653,8 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "Confirmado — verificável diretamente",
     "Suspected — indicators, not conclusive": "Suspeita — indícios não conclusivos",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Define o grau de certeza separadamente para cada categoria selecionada. Usa «Confirmado» apenas quando o comportamento específico puder ser verificado diretamente; caso contrário, escolhe «Suspeita».",
-    "I would like to report the following farming-bot accounts observed on {date}:": "Gostaria de comunicar as seguintes contas com comportamento de farming observadas em {date}:"
+    "I would like to report the following farming-bot accounts observed on {date}:": "Gostaria de comunicar as seguintes contas com comportamento de farming observadas em {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "Isto descreve as provas disponíveis, não uma decisão oficial da Steam."
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2202,7 +2205,8 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "Confirmé — directement vérifiable",
     "Suspected — indicators, not conclusive": "Suspecté — indices non concluants",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Définissez le degré de certitude séparément pour chaque catégorie sélectionnée. Choisissez « Confirmé » uniquement lorsque le comportement précis est directement vérifiable ; sinon, choisissez « Suspecté ».",
-    "I would like to report the following farming-bot accounts observed on {date}:": "Je souhaite signaler les comptes suivants présentant un comportement de farming, observés le {date} :"
+    "I would like to report the following farming-bot accounts observed on {date}:": "Je souhaite signaler les comptes suivants présentant un comportement de farming, observés le {date} :",
+    "This describes the evidence available, not a formal finding by Steam.": "Cela décrit les éléments disponibles, et non une décision officielle de Steam."
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2753,7 +2757,8 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "Bestätigt — direkt nachweisbar",
     "Suspected — indicators, not conclusive": "Verdacht — Hinweise, aber nicht schlüssig",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Lege die Belegstufe für jede ausgewählte Kategorie einzeln fest. Wähle «Bestätigt» nur, wenn das konkrete Verhalten direkt nachweisbar ist; andernfalls «Verdacht».",
-    "I would like to report the following farming-bot accounts observed on {date}:": "Ich möchte die folgenden Farming-Bot-Konten melden, die am {date} beobachtet wurden:"
+    "I would like to report the following farming-bot accounts observed on {date}:": "Ich möchte die folgenden Farming-Bot-Konten melden, die am {date} beobachtet wurden:",
+    "This describes the evidence available, not a formal finding by Steam.": "Dies beschreibt die vorhandenen Belege, nicht eine offizielle Feststellung durch Steam."
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3304,7 +3309,8 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "Подтверждено — можно проверить напрямую",
     "Suspected — indicators, not conclusive": "Подозрение — признаки, но доказательств недостаточно",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Указывайте степень подтверждения отдельно для каждой выбранной категории. Выбирайте «Подтверждено» только если конкретное поведение можно проверить напрямую; в остальных случаях — «Подозрение».",
-    "I would like to report the following farming-bot accounts observed on {date}:": "Я хотел(а) бы сообщить о следующих аккаунтах с признаками фарминга, замеченных {date}:"
+    "I would like to report the following farming-bot accounts observed on {date}:": "Я хотел(а) бы сообщить о следующих аккаунтах с признаками фарминга, замеченных {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "Это описывает имеющиеся доказательства, а не официальное решение Steam."
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -3855,6 +3861,7 @@ const opnTranslations = {
     "Confirmed — directly verifiable": "已确认 — 可直接核实",
     "Suspected — indicators, not conclusive": "疑似 — 有迹象但证据尚不充分",
     "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "请为每个选中的类别单独设置证据等级。只有在具体行为可以直接核实时才选择“已确认”；否则请选择“疑似”。",
-    "I would like to report the following farming-bot accounts observed on {date}:": "我想举报以下于 {date} 观察到的刷奖励机器人账号："
+    "I would like to report the following farming-bot accounts observed on {date}:": "我想举报以下于 {date} 观察到的刷奖励机器人账号：",
+    "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。"
   }
 };
