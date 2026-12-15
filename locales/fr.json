@@ -548,5 +548,20 @@
   "Suspected — indicators, not conclusive": "Suspecté — indices non concluants",
   "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Définissez le degré de certitude séparément pour chaque catégorie sélectionnée. Choisissez « Confirmé » uniquement lorsque le comportement précis est directement vérifiable ; sinon, choisissez « Suspecté ».",
   "I would like to report the following farming-bot accounts observed on {date}:": "Je souhaite signaler les comptes suivants présentant un comportement de farming, observés le {date} :",
-  "This describes the evidence available, not a formal finding by Steam.": "Cela décrit les éléments disponibles, et non une décision officielle de Steam."
+  "This describes the evidence available, not a formal finding by Steam.": "Cela décrit les éléments disponibles, et non une décision officielle de Steam.",
+  "OPN suggestion": "Suggestion OPN",
+  "Report in the game": "Signaler dans le jeu",
+  "Use this category": "Utiliser cette catégorie",
+  "Local reports": "Signalements locaux",
+  "Save report": "Enregistrer le signalement",
+  "Stored only in this browser. Saving does not submit a report.": "Stocké uniquement dans ce navigateur. Aucun signalement envoyé.",
+  "Enter a valid SteamID64 or numeric profile URL.": "Saisissez un SteamID64 valide ou une URL de profil numérique.",
+  "Storage unavailable": "Stockage indisponible",
+  "Export JSON": "Exporter en JSON",
+  "Delete report": "Supprimer le signalement",
+  "Delete this report?": "Supprimer ce signalement ?",
+  "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Les faits confirmés sont prioritaires. À égalité, le harcèlement passe avant le profil puis le jeu.",
+  "SteamID64 pending": "SteamID64 en attente",
+  "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Pour les URL personnalisées, seul le pseudonyme est envoyé au service de résolution et à Steam.",
+  "Open Steam XML and paste the steamID64 value": "Ouvrez le XML Steam et collez la valeur steamID64"
 }

@@ -44,3 +44,11 @@ In the repository settings, open **Pages**, select **Deploy from a branch**, and
 The profile-report guide mirrors the player-report choices shown in Steam's current UI: inappropriate avatar, inappropriate profile name, inappropriate/offensive content, spam/harassment, malicious activity (impersonation, item theft/scams, account theft, compromised account, suspicious links), and cheating in a game. When the profile flow permits only one submission, choose the closest single category, include other relevant facts briefly in the description, and retain the complete multi-category evidence record in OPN. Treat this one-submission limit as an observed UI constraint, not a universal technical guarantee.
 
 Comments and posts have a separate content-report route. The comment categories in the tool are OPN's internal classification aid, not official Steam comment-report categories. For AFK, griefing, team damage, throwing and similar match conduct that does not fit a profile category, use the game's in-game reporting route where available rather than misclassifying it as harassment.
+
+## Local report history
+
+Serve over HTTPS. Explicit saves use IndexedDB (opn-reports, version 1), separate from the daily bot queue. Export JSON before clearing browser data. The file contains player identifiers and allegations. No automatic sharing or synchronization is enabled.
+
+Each report has an immutable UUID. SteamID64 is a decimal string, never a JavaScript number. Preserve separate reports for the same player. Never merge by vanity alias. A null steamId64 means unresolved. Aliases can change owners, so check the identity at the time of the incident before manually assigning an ID.
+
+For automatic vanity lookup, serve steam-profile.php alongside index.html with PHP 8 and cURL. Only the alias is posted. The endpoint requests the public Steam Community profile XML. Rate-limit the endpoint on a public server. On static hosting or lookup failure, open the pending entry and paste the numeric SteamID64 or a CSStats player URL. External CSStats navigation is optional.

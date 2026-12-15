@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
     <link rel="icon" href="assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20261215.2" />
+    <link rel="stylesheet" href="styles.css?v=20261215.10" />
     <title>OPN Report Kit</title>
   </head>
   <body>
@@ -240,6 +240,24 @@
             </div>
           </div>
 
+          <aside class="steam-guide-card opn-records" id="opnAdvice" hidden>
+            <h3>OPN suggestion</h3>
+            <strong id="opnReason" role="status"></strong>
+            <small>Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.</small>
+            <button type="button" id="applyRoute">Use this category</button>
+          </aside>
+          <section class="steam-guide-card opn-records">
+            <label for="steamId64">Steam profile URL</label>
+            <input id="steamId64" placeholder="https://steamcommunity.com/id/… · SteamID64" maxlength="256" autocomplete="off">
+            <button type="button" id="saveLocal" disabled>Save report</button>
+            <small>Stored only in this browser. Saving does not submit a report.</small>
+            <small>For custom URLs, OPN sends only the alias to the resolver and Steam.</small><span role="status" id="recordStatus"></span>
+            <details>
+              <summary><span>Local reports</span> (<span id="recordCount">0</span>)</summary>
+              <button type="button" id="exportLocal" disabled>Export JSON</button>
+              <div id="recordList"></div>
+            </details>
+          </section>
           <article class="copy-card" data-copy-target="reportText" tabindex="0" role="button" aria-label="Copy Steam report">
             <div class="card-header">
               <div>
@@ -412,9 +430,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261215.7"></script>
+    <script src="locales.js?v=20261215.10"></script>
     <script src="i18n.js?v=20261215.2"></script>
-    <script src="script.js?v=20261215.5"></script>
+    <script src="script.js?v=20261215.10"></script>
   </body>
 </html>
 

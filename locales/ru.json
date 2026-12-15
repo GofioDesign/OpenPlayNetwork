@@ -548,5 +548,20 @@
   "Suspected — indicators, not conclusive": "Подозрение — признаки, но доказательств недостаточно",
   "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Указывайте степень подтверждения отдельно для каждой выбранной категории. Выбирайте «Подтверждено» только если конкретное поведение можно проверить напрямую; в остальных случаях — «Подозрение».",
   "I would like to report the following farming-bot accounts observed on {date}:": "Я хотел(а) бы сообщить о следующих аккаунтах с признаками фарминга, замеченных {date}:",
-  "This describes the evidence available, not a formal finding by Steam.": "Это описывает имеющиеся доказательства, а не официальное решение Steam."
+  "This describes the evidence available, not a formal finding by Steam.": "Это описывает имеющиеся доказательства, а не официальное решение Steam.",
+  "OPN suggestion": "Совет OPN",
+  "Report in the game": "Пожаловаться в игре",
+  "Use this category": "Выбрать категорию",
+  "Local reports": "Локальные жалобы",
+  "Save report": "Сохранить жалобу",
+  "Stored only in this browser. Saving does not submit a report.": "Только в этом браузере. Жалоба не отправляется.",
+  "Enter a valid SteamID64 or numeric profile URL.": "Введите SteamID64 или числовой URL профиля.",
+  "Storage unavailable": "Хранилище недоступно",
+  "Export JSON": "Экспорт JSON",
+  "Delete report": "Удалить жалобу",
+  "Delete this report?": "Удалить эту жалобу?",
+  "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Сначала подтверждённые случаи. При равенстве — преследование, затем профиль и игра.",
+  "SteamID64 pending": "Ожидается SteamID64",
+  "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Для персональных ссылок только псевдоним передаётся сервису поиска и Steam.",
+  "Open Steam XML and paste the steamID64 value": "Откройте XML Steam и вставьте значение steamID64"
 }

@@ -548,5 +548,20 @@
   "Suspected — indicators, not conclusive": "疑似 — 有迹象但证据尚不充分",
   "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "请为每个选中的类别单独设置证据等级。只有在具体行为可以直接核实时才选择“已确认”；否则请选择“疑似”。",
   "I would like to report the following farming-bot accounts observed on {date}:": "我想举报以下于 {date} 观察到的刷奖励机器人账号：",
-  "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。"
+  "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。",
+  "OPN suggestion": "OPN 建议",
+  "Report in the game": "在游戏内举报",
+  "Use this category": "使用此类别",
+  "Local reports": "本地举报记录",
+  "Save report": "保存举报",
+  "Stored only in this browser. Saving does not submit a report.": "仅保存在此浏览器中。保存不会提交举报。",
+  "Enter a valid SteamID64 or numeric profile URL.": "请输入有效的 SteamID64 或数字个人资料网址。",
+  "Storage unavailable": "存储不可用",
+  "Export JSON": "导出 JSON",
+  "Delete report": "删除举报",
+  "Delete this report?": "删除这条举报？",
+  "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "优先考虑已确认的事件。同等情况下，依次优先考虑骚扰、个人资料和游戏行为。",
+  "SteamID64 pending": "待获取 SteamID64",
+  "For custom URLs, OPN sends only the alias to the resolver and Steam.": "使用自定义网址时，仅向查询服务和 Steam 发送别名。",
+  "Open Steam XML and paste the steamID64 value": "打开 Steam XML 并粘贴 steamID64 的值"
 }

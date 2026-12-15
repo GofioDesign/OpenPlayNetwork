@@ -548,5 +548,20 @@
   "Suspected — indicators, not conclusive": "Verdacht — Hinweise, aber nicht schlüssig",
   "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Lege die Belegstufe für jede ausgewählte Kategorie einzeln fest. Wähle «Bestätigt» nur, wenn das konkrete Verhalten direkt nachweisbar ist; andernfalls «Verdacht».",
   "I would like to report the following farming-bot accounts observed on {date}:": "Ich möchte die folgenden Farming-Bot-Konten melden, die am {date} beobachtet wurden:",
-  "This describes the evidence available, not a formal finding by Steam.": "Dies beschreibt die vorhandenen Belege, nicht eine offizielle Feststellung durch Steam."
+  "This describes the evidence available, not a formal finding by Steam.": "Dies beschreibt die vorhandenen Belege, nicht eine offizielle Feststellung durch Steam.",
+  "OPN suggestion": "OPN-Empfehlung",
+  "Report in the game": "Im Spiel melden",
+  "Use this category": "Kategorie übernehmen",
+  "Local reports": "Lokale Meldungen",
+  "Save report": "Meldung speichern",
+  "Stored only in this browser. Saving does not submit a report.": "Nur in diesem Browser gespeichert. Es wird keine Meldung gesendet.",
+  "Enter a valid SteamID64 or numeric profile URL.": "Gültige SteamID64 oder numerische Profil-URL eingeben.",
+  "Storage unavailable": "Speicher nicht verfügbar",
+  "Export JSON": "JSON exportieren",
+  "Delete report": "Meldung löschen",
+  "Delete this report?": "Diese Meldung löschen?",
+  "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Bestätigte Vorfälle haben Vorrang. Bei Gleichstand zuerst Belästigung, dann Profil und Spiel.",
+  "SteamID64 pending": "SteamID64 ausstehend",
+  "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Bei Profil-URLs mit Alias wird nur der Alias an den Abfragedienst und Steam gesendet.",
+  "Open Steam XML and paste the steamID64 value": "Steam-XML öffnen und steamID64 einfügen"
 }

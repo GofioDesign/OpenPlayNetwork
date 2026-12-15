@@ -611,6 +611,197 @@ function renderEvidenceControls() {
   });
 }
 
+const localButton = document.querySelector("#saveLocal");
+const localStatus = document.querySelector("#recordStatus");
+const applyRoute = document.querySelector("#applyRoute");
+const gameRoute = "Report in the game";
+let suggestion = "";
+let saving = false;
+
+function recommendRoute(selected) {
+  document.querySelector("#opnAdvice").hidden = !selected.length;
+  localButton.disabled = saving || !selected.length;
+  if (!selected.length) return;
+  const priority = new Map([
+    ["harassment", "They are harassing me or someone I know"],
+    ["abusiveCommunication", "They are harassing me or someone I know"],
+    ["improperImage", "They have an inappropriate avatar image"],
+    ["improperNickname", "They have an inappropriate profile name"]
+  ]);
+  const confirmed = selected.filter(id => getEvidenceStatus(id) === "confirmed");
+  const pool = confirmed.length ? confirmed : selected;
+  const main = [...priority.keys()].find(id => pool.includes(id)) || pool[0];
+  const area = document.querySelector('[data-category="' + main + '"]').dataset.area;
+  suggestion = priority.get(main) || (["cheating", "automation"].includes(area)
+    ? "They are cheating in a game" : gameRoute);
+  document.querySelector("#opnReason").textContent =
+    t(suggestion) + " · " + categoryHelp[main].name + " (" + evidenceStatusText(main) + ")";
+  applyRoute.hidden = suggestion === gameRoute;
+}
+
+applyRoute.addEventListener("click", () => {
+  steamPlayerCategory.value = suggestion;
+  updateSteamReportGuides();
+  steamPlayerCategory.focus();
+});
+
+// Each write is a separate transaction so concurrent tabs cannot overwrite a list.
+async function reportStore(mode, operation) {
+  const db = await new Promise((resolve, reject) => {
+    const open = indexedDB.open("opn-reports", 1);
+    open.onupgradeneeded = () => {
+      const store = open.result.createObjectStore("reports", { keyPath: "id" });
+      store.createIndex("steamId64", "steamId64");
+    };
+    open.onsuccess = () => resolve(open.result);
+    open.onerror = () => reject(open.error);
+  });
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction("reports", mode);
+      const request = operation(tx.objectStore("reports"));
+      tx.oncomplete = () => resolve(request.result);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally { db.close(); }
+}
+
+function storageError() {
+  localStatus.textContent = t("Storage unavailable");
+}
+
+const exportLocal = document.querySelector("#exportLocal");
+const readReports = () => reportStore("readonly", store => store.getAll());
+
+async function renderReports() {
+  const records = await readReports();
+  const list = document.querySelector("#recordList");
+  list.replaceChildren();
+  document.querySelector("#recordCount").textContent = records.length;
+  exportLocal.disabled = !records.length;
+  for (const record of records.sort((a,b) => b.createdAt.localeCompare(a.createdAt))) {
+    const row = document.createElement("details");
+    const title = document.createElement("summary");
+    title.textContent = (record.steamId64 || record.profileUrl + " · " + t("SteamID64 pending")) + " · " + new Date(record.createdAt).toLocaleString(opnI18n.language);
+    const body = document.createElement("p");
+    body.textContent = t(record.suggestion) + "\n" + record.text;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = t("Delete report");
+    remove.onclick = () => {
+      if (confirm(t("Delete this report?"))) {
+        reportStore("readwrite", store => store.delete(record.id)).then(renderReports).catch(storageError);
+      }
+    };
+    row.append(title, body);
+    if (!record.steamId64) {
+      const xml = document.createElement("a");
+      xml.href = record.profileUrl + "?xml=1";
+      xml.target = "_blank";
+      xml.rel = "noopener noreferrer";
+      xml.textContent = t("Open Steam XML and paste the steamID64 value");
+      const stats = xml.cloneNode();
+      stats.href = record.profileUrl.replace("steamcommunity.com/", "steamcommunity.rip/");
+      stats.textContent = "CSStats ↗ (steamcommunity.rip)";
+      const field = document.createElement("input");
+      field.placeholder = "SteamID64 / https://csstats.gg/player/…";
+      field.setAttribute("aria-label", "SteamID64");
+      const save = document.createElement("button");
+      save.textContent = t("Save report");
+      save.onclick = async () => {
+        const id = parseSteamProfile(field.value)?.steamId64;
+        if (!id) { field.focus(); field.setCustomValidity(t("Enter a valid SteamID64 or numeric profile URL.")); field.reportValidity(); return; }
+        try {
+          await reportStore("readwrite", store => {
+            const read = store.get(record.id);
+            read.onsuccess = () => {
+              if (read.result && !read.result.steamId64) store.put({ ...read.result, steamId64: id, source: "manual" });
+            };
+            return read;
+          });
+          await renderReports();
+        } catch { storageError(); }
+      };
+      field.oninput = () => field.setCustomValidity("");
+      row.append(xml, stats, field, save);
+    }
+    row.append(remove);
+    list.append(row);
+  }
+}
+
+function validSteamId(value) {
+  return typeof value === "string" && /^\d{17}$/.test(value) &&
+    BigInt(value) > 76561197960265728n && BigInt(value) <= 76561202255233023n;
+}
+
+function parseSteamProfile(value) {
+  const raw = value.trim();
+  const numeric = raw.match(/^(?:(?:https?:\/\/)?(?:www\.)?(?:steamcommunity\.(?:com|rip)\/profiles|csstats\.gg\/player)\/)?(\d{17})\/?(?:[?#].*)?$/i)?.[1];
+  if (validSteamId(numeric)) return { steamId64: numeric, profileUrl: "https://steamcommunity.com/profiles/" + numeric, source: "numeric" };
+  const alias = raw.match(/^(?:https?:\/\/)?(?:www\.)?steamcommunity\.(?:com|rip)\/id\/([\w-]{1,64})\/?(?:[?#].*)?$/i)?.[1];
+  if (alias) return { steamId64: null, profileUrl: "https://steamcommunity.com/id/" + alias, alias, source: "pending" };
+}
+
+async function resolveProfile(record) {
+  if (!record.alias) return;
+  try {
+    const response = await fetch("steam-profile.php", {
+      method: "POST", body: new URLSearchParams({ alias: record.alias }),
+      credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return;
+    const { steamId64 } = await response.json();
+    if (validSteamId(steamId64)) Object.assign(record, { steamId64, source: "steam" });
+  } catch { /* Offline and static hosts keep an unresolved observation. */ }
+}
+
+localButton.onclick = async () => {
+  const input = document.querySelector("#steamId64");
+  const profile = parseSteamProfile(input.value);
+  if (!profile) {
+    localStatus.textContent = t("Enter a valid SteamID64 or numeric profile URL.");
+    input.focus();
+    return;
+  }
+  if (saving || !selectedCategories.size) return;
+  saving = localButton.disabled = true;
+  input.disabled = true;
+  localStatus.textContent = "…";
+  try {
+    const categories = [...selectedCategories];
+    const record = {
+      id: crypto.randomUUID(), ...profile, createdAt: new Date().toISOString(),
+      language: opnI18n.language, categories, suggestion, text: reportText.value,
+      certainty: Object.fromEntries(categories.map(key => [key, getEvidenceStatus(key)]))
+    };
+    await resolveProfile(record);
+    await reportStore("readwrite", store => store.add(record));
+    input.value = "";
+    localStatus.textContent = "✓ " + (record.steamId64 || t("SteamID64 pending"));
+    await renderReports();
+  } catch { storageError(); }
+  finally {
+    saving = false;
+    input.disabled = false;
+    localButton.disabled = !selectedCategories.size;
+  }
+};
+
+exportLocal.onclick = async () => {
+  try {
+    const data = { schemaVersion: 1, reports: await readReports() };
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    link.download = "opn-reports.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  } catch { storageError(); }
+};
+
+opnI18n.onChange(() => renderReports().catch(storageError));
+renderReports().catch(storageError);
+
 function updateOutput() {
   const selected = Array.from(categoryButtons)
     .map((button) => button.dataset.category)
@@ -618,6 +809,7 @@ function updateOutput() {
 
   const hasSelection = selected.length > 0;
 
+  recommendRoute(selected);
   renderEvidenceControls();
   reportText.value = composePrivateReport(selected);
 

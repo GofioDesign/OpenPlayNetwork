@@ -548,5 +548,20 @@
   "Suspected — indicators, not conclusive": "Suspected — indicators, not conclusive",
   "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.",
   "I would like to report the following farming-bot accounts observed on {date}:": "I would like to report the following farming-bot accounts observed on {date}:",
-  "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam."
+  "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam.",
+  "OPN suggestion": "OPN suggestion",
+  "Report in the game": "Report in the game",
+  "Use this category": "Use this category",
+  "Local reports": "Local reports",
+  "Save report": "Save report",
+  "Stored only in this browser. Saving does not submit a report.": "Stored only in this browser. Saving does not submit a report.",
+  "Enter a valid SteamID64 or numeric profile URL.": "Enter a valid SteamID64 or numeric profile URL.",
+  "Storage unavailable": "Storage unavailable",
+  "Export JSON": "Export JSON",
+  "Delete report": "Delete report",
+  "Delete this report?": "Delete this report?",
+  "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.",
+  "SteamID64 pending": "SteamID64 pending",
+  "For custom URLs, OPN sends only the alias to the resolver and Steam.": "For custom URLs, OPN sends only the alias to the resolver and Steam.",
+  "Open Steam XML and paste the steamID64 value": "Open Steam XML and paste the steamID64 value"
 }
