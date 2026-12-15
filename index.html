@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
     <link rel="icon" href="assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20261124.1" />
+    <link rel="stylesheet" href="styles.css?v=20261215.2" />
     <title>OPN Report Kit</title>
   </head>
   <body>
@@ -47,6 +47,66 @@
         <p>
           Ready-to-use wording for clear, neutral Steam reports. Combine any categories and click either field to copy it.
         </p>
+      </section>
+
+
+      <section class="steam-report-guide" aria-labelledby="steam-guide-title">
+        <div class="section-heading">
+          <span class="step">00</span>
+          <div><h2 id="steam-guide-title">Steam reporting guide</h2><p>Choose the correct route before preparing your report.</p></div>
+        </div>
+        <div class="steam-guide-grid">
+          <article class="steam-guide-card">
+            <h3>Player profile report</h3>
+            <span class="steam-guide-kicker">ONE PROFILE, ONE REPORT</span>
+            <p>When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.</p>
+            <label for="steamPlayerCategory">Steam category</label>
+            <select id="steamPlayerCategory">
+              <option value="">Choose the closest match</option>
+              <optgroup label="Profile content">
+                <option>They have an inappropriate avatar image</option>
+                <option>They have an inappropriate profile name</option>
+                <option>They are posting inappropriate or offensive content</option>
+              </optgroup>
+              <optgroup label="Spam and harassment">
+                <option>They are sending unsolicited invitations, advertisements or links</option>
+                <option>They are harassing me or someone I know</option>
+              </optgroup>
+              <optgroup label="Malicious activity">
+                <option>They are impersonating me or someone I know</option>
+                <option>They are involved in item theft or scams</option>
+                <option>They are trying to steal my account or information</option>
+                <option>Their account security appears to be compromised</option>
+                <option>They are sending suspicious links</option>
+              </optgroup>
+              <optgroup label="Cheating"><option>They are cheating in a game</option></optgroup>
+            </select>
+            <label for="steamPlayerDraft">Player report draft</label>
+            <textarea id="steamPlayerDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
+            <button class="steam-copy-button" id="copySteamPlayerDraft" type="button" disabled>Copy player report draft</button>
+          </article>
+          <article class="steam-guide-card">
+            <h3>Comment report</h3>
+            <p>Report the specific comment or post using its own Report option where available. Keep the exact wording and enough thread context. A content report is separate from the profile report.</p>
+            <label for="steamCommentCategory">Comment category</label>
+            <select id="steamCommentCategory">
+              <option value="">Choose the closest match</option>
+              <option>Harassment or targeted abuse</option>
+              <option>Threats or encouragement of violence</option>
+              <option>Racism, xenophobia or discrimination</option>
+              <option>Sexual harassment or sexual content</option>
+              <option>Spam or unsolicited advertising</option>
+              <option>Scams, phishing or malicious links</option>
+              <option>Personal information or doxxing</option>
+              <option>Trolling or deliberate provocation</option>
+              <option>Other inappropriate or offensive content</option>
+            </select>
+            <label for="steamCommentDraft">Comment report draft</label>
+            <textarea id="steamCommentDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
+            <button class="steam-copy-button" id="copySteamCommentDraft" type="button" disabled>Copy comment report draft</button>
+            <small>This is an OPN classification aid, not a list of official Steam comment-report categories.</small>
+          </article>
+        </div>
       </section>
 
       <section class="report-tool" aria-label="Report template generator">
@@ -348,9 +408,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261215.2"></script>
+    <script src="locales.js?v=20261215.3"></script>
     <script src="i18n.js?v=20261124.1"></script>
-    <script src="script.js?v=20261215.2"></script>
+    <script src="script.js?v=20261215.3"></script>
   </body>
 </html>
 
