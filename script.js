@@ -361,9 +361,15 @@ function orderedCategories(categories) {
 
 function composePrivateReport(categories) {
   const ordered = orderedCategories(categories);
-  return ordered.length
-    ? `${ordered.map((category) => templates[category].report).join(" ")} ${t("Please review the available account, communication and match data as relevant.")}`
-    : "";
+  if (!ordered.length) return "";
+  const griefing = ordered.filter((category) => ["afkInactivity", "matchAbandonment", "intentionalTeamDamage", "teamSabotage", "utilityGriefing", "deliberateThrowing", "trolling", "voteKickAbuse"].includes(category));
+  const other = ordered.filter((category) => !griefing.includes(category));
+  const parts = other.map((category) => templates[category].report);
+  if (griefing.length) {
+    const labels = griefing.map((category) => categoryHelp[category].name).join(", ");
+    parts.push(`${labels}: ${templates[griefing[0]].report}`);
+  }
+  return `${parts.join(" ")} ${t("Please review the available account, communication and match data as relevant.")}`;
 }
 
 function loadBotDailyEntries() {
@@ -548,7 +554,7 @@ function updateOutput() {
   reportText.value = composePrivateReport(selected);
 
   commentText.value = hasSelection
-    ? `${selected.map((category) => templates[category].comment).join(" ")} ${t("Evidence has been reported for review. OPN documents suspected cheating, smurfing, matchmaking manipulation, farming bots, griefing and disruptive behaviour without encouraging harassment or mass reporting.")}\n\n${t("Join OpenPlay Network — a community for fair play and better matches:")} ${groupUrl}`
+    ? `${Array.from(new Set(selected.map((category) => templates[category].comment))).join(" ")}${selected.length > 1 ? ` (${selected.map((category) => categoryHelp[category].name).join(", ")})` : ""} ${t("Evidence has been reported for review. OPN documents suspected cheating, smurfing, matchmaking manipulation, farming bots, griefing and disruptive behaviour without encouraging harassment or mass reporting.")}\n\n${t("Join OpenPlay Network — a community for fair play and better matches:")} ${groupUrl}`
     : "";
 
   reportText.classList.toggle("empty", !hasSelection);
