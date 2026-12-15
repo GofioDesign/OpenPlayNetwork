@@ -541,5 +541,11 @@
   "Filter OPN evidence categories": "Фильтр категорий доказательств OPN",
   "Select all behaviours you observed.": "Выберите все замеченные вами действия.",
   "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN.",
-  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, саботаж, урон союзникам или намеренный слив могут не соответствовать этим вариантам жалобы на профиль. Если доступно, используйте внутриигровую жалобу, а не относите их ошибочно к преследованию."
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, саботаж, урон союзникам или намеренный слив могут не соответствовать этим вариантам жалобы на профиль. Если доступно, используйте внутриигровую жалобу, а не относите их ошибочно к преследованию.",
+  "Evidence status for {name}": "Степень подтверждения для {name}",
+  "Evidence level: {status}": "Уровень доказательности: {status}",
+  "Confirmed — directly verifiable": "Подтверждено — можно проверить напрямую",
+  "Suspected — indicators, not conclusive": "Подозрение — признаки, но доказательств недостаточно",
+  "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Указывайте степень подтверждения отдельно для каждой выбранной категории. Выбирайте «Подтверждено» только если конкретное поведение можно проверить напрямую; в остальных случаях — «Подозрение».",
+  "I would like to report the following farming-bot accounts observed on {date}:": "Я хотел(а) бы сообщить о следующих аккаунтах с признаками фарминга, замеченных {date}:"
 }
