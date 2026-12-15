@@ -47,9 +47,9 @@ fs.mkdirSync('.qa', {recursive:true});
    await page.locator('[data-copy-button="reportText"]').click();
    assert.equal(await page.evaluate(()=>window.copied.at(-1)),await page.locator('#reportText').inputValue());checks++;
   }
-  await page.locator('#steamPlayerCategory').selectOption({label:'They are cheating in a game'});
+  await page.locator('#steamPlayerCategory').selectOption('They are cheating in a game');
   assert((await page.locator('#steamPlayerDraft').inputValue()).includes('They are cheating in a game'));
-  await page.locator('#steamCommentCategory').selectOption({label:'Threats or encouragement of violence'});
+  await page.locator('#steamCommentCategory').selectOption('Threats or encouragement of violence');
   assert((await page.locator('#steamCommentDraft').inputValue()).includes('Threats or encouragement of violence'));
   await page.locator('[data-filter="griefing"]').click();
   assert.equal(await page.locator('.category-item:visible').count(),8);checks++;
