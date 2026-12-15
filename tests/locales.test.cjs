@@ -38,6 +38,18 @@ assert.equal(steamPlayerOptions.length, 11);
 for (const option of steamPlayerOptions) assert(Object.hasOwn(catalogs.en, option), `Missing Steam player category translation: ${option}`);
 const steamCommentOptions = [...html.matchAll(/<option>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
 assert.equal(steamCommentOptions.length, 9);
+
+const guideStrings = [
+  'Steam reporting guide', 'Player profile report', 'One profile, one report',
+  'When Steam\'s profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.',
+  'Open the player\'s profile, select the ... menu, choose Report Player, choose one category, add a brief factual description and submit. For cheating, use the dedicated cheating route.',
+  'Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.',
+  'This is an OPN classification aid, not a list of official Steam comment-report categories.',
+  'OPN evidence categories', 'OPN evidence area', 'Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.'
+];
+for (const value of guideStrings) assert(Object.hasOwn(catalogs.en, value), `Missing Steam guide translation: ${value}`);
+assert(html.includes('value="Threats or encouragement of violence"'));
+
 for (const option of steamCommentOptions) assert(Object.hasOwn(catalogs.en, option), `Missing OPN comment category translation: ${option}`);
 
 assert.equal(Object.keys(qualities).length, 19);
