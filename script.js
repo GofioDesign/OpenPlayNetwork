@@ -325,6 +325,24 @@ function localizeReportData() {
 }
 localizeReportData();
 
+
+const steamPlayerCategory = document.querySelector("#steamPlayerCategory");
+const steamPlayerDraft = document.querySelector("#steamPlayerDraft");
+const steamCommentCategory = document.querySelector("#steamCommentCategory");
+const steamCommentDraft = document.querySelector("#steamCommentDraft");
+const copySteamPlayerDraft = document.querySelector("#copySteamPlayerDraft");
+const copySteamCommentDraft = document.querySelector("#copySteamCommentDraft");
+function updateSteamReportGuides() {
+  steamPlayerDraft.value = steamPlayerCategory.value
+    ? `${t("I am reporting this Steam profile for: {category}.", { category: t(steamPlayerCategory.value) })}\n\n${t("Relevant details: [describe what happened, when and where; include match or content links if available].")}\n\n${t("Other related observations (if relevant): [briefly mention additional evidence].")}`
+    : "";
+  steamCommentDraft.value = steamCommentCategory.value
+    ? `${t("I am reporting this specific comment for: {category}.", { category: t(steamCommentCategory.value) })}\n\n${t("Comment: [quote the relevant wording exactly].")}\n\n${t("Context: [briefly explain who or what it targets and where it appears; include the thread URL if available].")}`
+    : "";
+  copySteamPlayerDraft.disabled = !steamPlayerDraft.value;
+  copySteamCommentDraft.disabled = !steamCommentDraft.value;
+}
+
 const reportText = document.querySelector("#reportText");
 const commentText = document.querySelector("#commentText");
 const categoryButtons = document.querySelectorAll(".category");
@@ -845,9 +863,16 @@ nativeShare.addEventListener("click", async () => {
   }
 });
 
+
+steamPlayerCategory.addEventListener("change", updateSteamReportGuides);
+steamCommentCategory.addEventListener("change", updateSteamReportGuides);
+copySteamPlayerDraft.addEventListener("click", () => copyPlainText(steamPlayerDraft.value, t("Copy player report draft")));
+copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value, t("Copy comment report draft")));
+
 applyFilter("all");
 renderBotDailyEntries();
 updateOutput();
+updateSteamReportGuides();
 prepareShareOptions();
 
 
@@ -858,6 +883,7 @@ opnI18n.onChange(() => {
   document.querySelectorAll('.copy-card').forEach(card => card.classList.remove('copied'));
   document.querySelectorAll('.copy-button span').forEach(label => { label.textContent = t('Copy'); });
   localizeReportData();
+  updateSteamReportGuides();
   document.querySelectorAll('.category-info-button').forEach(button => {
     button.setAttribute('aria-label', t('About {name}', { name: categoryHelp[button.dataset.infoCategory].name }));
   });
