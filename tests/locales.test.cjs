@@ -16,6 +16,7 @@ for (const language of languages) {
   }
 }
 const report = read('script.js');
+const html = read('index.html');
 const reportData = vm.runInNewContext(report.slice(0, report.indexOf('const reportSourceData')) + '\n({templates, categoryHelp})');
 const kudos = read('kudos/kudos.js');
 const qualities = vm.runInNewContext(kudos.slice(0, kudos.indexOf('const qualitySourceData')) + '\nqualities');
@@ -43,8 +44,9 @@ for (const language of languages) {
     assert(!explicitSubjects[language].test(catalogs[language][rating.comment]), `${language}: repeated explicit subject: ${rating.comment}`);
   }
 }
-const html = read('index.html');
 assert(html.includes('value="cs2team@valvesoftware.com"'));
+for (const id of ['steamPlayerCategory','steamPlayerDraft','steamCommentCategory','steamCommentDraft']) assert(html.includes(`id="${id}"`));
+assert(report.includes('updateSteamReportGuides'));
 assert(html.includes('value="boosting report"'));
 assert(report.includes('https://gofiodesign.eu/OpenPlayNetwork/'));
 for (const file of ['index.html', 'script.js', 'kudos/index.html']) assert(!read(file).includes('gofiodesign.github.io'));
