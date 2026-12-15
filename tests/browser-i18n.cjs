@@ -29,21 +29,27 @@ fs.mkdirSync('.qa', {recursive:true});
   for(const language of languages){
    await page.locator(`[data-language="${language}"]`).click();
    assert(await page.evaluate(()=>document.querySelector('.copy-button span').textContent===t('Copy')&&!toast.classList.contains('show')));checks++;
+   const wallhackItem=page.locator('.category-item').filter({has:page.locator('[data-category="wallhack"]')});
+   await wallhackItem.locator('select').selectOption('confirmed');
    const result=await page.evaluate(()=>{
     const categories=Array.from(selectedCategories);
-    const expected=orderedCategories(categories).map(k=>templates[k].report).join(' ')+' '+t('Please review the available account, communication and match data as relevant.');
+    const suspected=t('Evidence level: {status}',{status:t('Suspected')});
+    const confirmed=t('Evidence level: {status}',{status:t('Confirmed')});
+    const expected=orderedCategories(categories).map(k=>templates[k].report+' ('+(k==='wallhack'?confirmed:suspected)+')').join(' ')+' '+t('Please review the available account, communication and match data as relevant.');
     const before=selectedCategories.size;
     const individual=Object.keys(templates).every(key=>{
      selectedCategories.clear();selectedCategories.add(key);updateOutput();
-     return reportText.value===templates[key].report+' '+t('Please review the available account, communication and match data as relevant.')&&commentText.value.startsWith(templates[key].comment);
+     const expectedStatus=t(getEvidenceStatus(key)==='confirmed'?'Confirmed':'Suspected');
+     const hasEvidenceLevel=reportText.value.includes(expectedStatus);
+     return hasEvidenceLevel&&commentText.value.startsWith(templates[key].comment);
     });
     selectedCategories.clear();categories.forEach(k=>selectedCategories.add(k));updateOutput();
     openCategoryInfo('softAim');
     const info=categoryInfoDefinition.textContent===categoryHelp.softAim.definition&&categoryInfoTitle.textContent===categoryHelp.softAim.name;
     categoryInfoDialog.close();
-    return {language:document.documentElement.lang,output:reportText.value===expected,individual,info,count:before,queue:botDailyEntries.length,body:botEmailBody.value,bodyExpected:botEmailBody.value.includes(templates.farmingBot.report)&&botEmailBody.value.includes(templates.wallhack.report),recipient:document.querySelector('#botEmailRecipient').value,subject:document.querySelector('#botEmailSubject').value,share:steamShareText.value,stored:localStorage.getItem('opnLanguage'),flags:[...document.querySelectorAll('.language-flag img')].every(img=>img.complete&&img.naturalWidth>0),logo:document.querySelector('.brand img').naturalWidth};
+    return {language:document.documentElement.lang,output:reportText.value===expected,individual,info,count:before,queue:botDailyEntries.length,body:botEmailBody.value,bodyExpected:botEmailBody.value.includes(templates.farmingBot.report)&&botEmailBody.value.includes(templates.wallhack.report),recipient:document.querySelector('#botEmailRecipient').value,subject:document.querySelector('#botEmailSubject').value,share:steamShareText.value,stored:localStorage.getItem('opnLanguage'),flags:[...document.querySelectorAll('.language-flag img')].every(img=>img.complete&&img.naturalWidth>0),logo:document.querySelector('.brand img').naturalWidth,certainty:reportText.value.includes(confirmed)&&reportText.value.includes(suspected)};
    });
-   assert.equal(result.language,language);assert(result.output&&result.individual&&result.info&&result.bodyExpected&&result.flags&&result.logo>0);assert.equal(result.count,2);assert.equal(result.queue,1);assert.equal(result.recipient,'cs2team@valvesoftware.com');assert.equal(result.subject,'boosting report');assert(result.share.endsWith('https://gofiodesign.eu/OpenPlayNetwork/'));assert.equal(result.stored,language);checks+=10;
+   assert.equal(result.language,language);assert(result.output&&result.individual&&result.info&&result.bodyExpected&&result.flags&&result.logo>0&&result.certainty);assert.equal(result.count,2);assert.equal(result.queue,1);assert.equal(result.recipient,'cs2team@valvesoftware.com');assert.equal(result.subject,'boosting report');assert(result.share.endsWith('https://gofiodesign.eu/OpenPlayNetwork/'));assert.equal(result.stored,language);checks+=10;
    await page.locator('[data-copy-button="reportText"]').click();
    assert.equal(await page.evaluate(()=>window.copied.at(-1)),await page.locator('#reportText').inputValue());checks++;
   }

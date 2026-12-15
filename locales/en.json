@@ -541,5 +541,12 @@
   "Filter OPN evidence categories": "Filter OPN evidence categories",
   "Select all behaviours you observed.": "Select all behaviours you observed.",
   "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.",
-  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment."
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.",
+  "Evidence status for {name}": "Evidence status for {name}",
+  "Evidence level: {status}": "Evidence level: {status}",
+  "Confirmed — directly verifiable": "Confirmed — directly verifiable",
+  "Suspected — indicators, not conclusive": "Suspected — indicators, not conclusive",
+  "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.",
+  "I would like to report the following farming-bot accounts observed on {date}:": "I would like to report the following farming-bot accounts observed on {date}:",
+  "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam."
 }

@@ -732,3 +732,14 @@ footer {
 .steam-copy-button { align-self: flex-start; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 9px; background: rgba(36, 198, 255, .1); color: #bfeeff; font-size: .76rem; font-weight: 750; cursor: pointer; }
 .steam-copy-button:disabled { opacity: .4; cursor: not-allowed; }
 @media (max-width: 760px) { .steam-guide-grid { grid-template-columns: 1fr; } }
+
+
+/* Per-category evidence certainty */
+.category-item { display: flex; flex-direction: column; gap: 8px; }
+.category { height: auto; flex: 1 1 auto; }
+.evidence-certainty-guide { margin: 0 0 14px; color: var(--muted); font-size: .76rem; line-height: 1.55; }
+.certainty-control { display: grid; gap: 5px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(5, 11, 22, .58); }
+.certainty-control[hidden] { display: none; }
+.certainty-control label { color: #b9c9dc; font-size: .64rem; font-weight: 750; line-height: 1.35; }
+.certainty-control select { width: 100%; min-width: 0; min-height: 36px; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: #070f1d; color: var(--text); font: inherit; font-size: .72rem; }
+.certainty-control select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }

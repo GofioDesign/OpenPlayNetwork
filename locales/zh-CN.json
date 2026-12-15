@@ -541,5 +541,12 @@
   "Filter OPN evidence categories": "筛选 OPN 证据类别",
   "Select all behaviours you observed.": "选择你观察到的所有行为。",
   "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "选择合适的 Steam 举报途径，为玩家或具体评论准备举报，并在 OPN 中记录所有观察到的行为。",
-  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "挂机、恶意破坏、伤害队友或故意输掉比赛可能不适用于这些个人资料举报选项；如有游戏内举报途径，请使用该途径，而不要将其错误归类为骚扰。"
+  "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "挂机、恶意破坏、伤害队友或故意输掉比赛可能不适用于这些个人资料举报选项；如有游戏内举报途径，请使用该途径，而不要将其错误归类为骚扰。",
+  "Evidence status for {name}": "{name}的证据等级",
+  "Evidence level: {status}": "证据等级：{status}",
+  "Confirmed — directly verifiable": "已确认 — 可直接核实",
+  "Suspected — indicators, not conclusive": "疑似 — 有迹象但证据尚不充分",
+  "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "请为每个选中的类别单独设置证据等级。只有在具体行为可以直接核实时才选择“已确认”；否则请选择“疑似”。",
+  "I would like to report the following farming-bot accounts observed on {date}:": "我想举报以下于 {date} 观察到的刷奖励机器人账号：",
+  "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。"
 }

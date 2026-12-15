@@ -46,7 +46,11 @@ const guideStrings = [
   'Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.',
   'This is an OPN classification aid, not a list of official Steam comment-report categories.',
   "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.",
-  'OPN evidence categories', 'OPN evidence area', 'Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.'
+  'OPN evidence categories', 'OPN evidence area', 'Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.',
+  'Evidence status for {name}', 'Evidence level: {status}', 'Confirmed — directly verifiable',
+  'Suspected — indicators, not conclusive', 'Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.',
+  'This describes the evidence available, not a formal finding by Steam.',
+  'I would like to report the following farming-bot accounts observed on {date}:'
 ];
 for (const value of guideStrings) assert(Object.hasOwn(catalogs.en, value), `Missing Steam guide translation: ${value}`);
 assert(html.includes('value="Threats or encouragement of violence"'));
@@ -68,6 +72,9 @@ for (const language of languages) {
 assert(html.includes('value="cs2team@valvesoftware.com"'));
 for (const id of ['steamPlayerCategory','steamPlayerDraft','steamCommentCategory','steamCommentDraft']) assert(html.includes(`id="${id}"`));
 assert(report.includes('updateSteamReportGuides'));
+assert(report.includes('renderEvidenceControls'));
+assert(report.includes('evidenceStatusByCategory'));
+assert(html.includes('evidence-certainty-guide'));
 assert(html.includes('value="boosting report"'));
 assert(report.includes('https://gofiodesign.eu/OpenPlayNetwork/'));
 for (const file of ['index.html', 'script.js', 'kudos/index.html']) assert(!read(file).includes('gofiodesign.github.io'));

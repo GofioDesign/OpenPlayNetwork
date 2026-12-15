@@ -543,7 +543,14 @@ const opnTranslations = {
     "Filter OPN evidence categories": "Filter OPN evidence categories",
     "Select all behaviours you observed.": "Select all behaviours you observed.",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment."
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.",
+    "Evidence status for {name}": "Evidence status for {name}",
+    "Evidence level: {status}": "Evidence level: {status}",
+    "Confirmed — directly verifiable": "Confirmed — directly verifiable",
+    "Suspected — indicators, not conclusive": "Suspected — indicators, not conclusive",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.",
+    "I would like to report the following farming-bot accounts observed on {date}:": "I would like to report the following farming-bot accounts observed on {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam."
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1088,7 +1095,14 @@ const opnTranslations = {
     "Filter OPN evidence categories": "Filtrar categorías de evidencias OPN",
     "Select all behaviours you observed.": "Selecciona todas las conductas que hayas observado.",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Elige la vía de denuncia adecuada en Steam, prepara una denuncia para un jugador o un comentario concreto y documenta en OPN todas las conductas observadas.",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotaje, daño a compañeros o perder deliberadamente pueden no encajar en estas opciones de perfil; utiliza la denuncia dentro del juego cuando esté disponible, en lugar de clasificarlos como acoso."
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotaje, daño a compañeros o perder deliberadamente pueden no encajar en estas opciones de perfil; utiliza la denuncia dentro del juego cuando esté disponible, en lugar de clasificarlos como acoso.",
+    "Evidence status for {name}": "Grado de certeza para {name}",
+    "Evidence level: {status}": "Nivel de evidencia: {status}",
+    "Confirmed — directly verifiable": "Confirmado — verificable directamente",
+    "Suspected — indicators, not conclusive": "Sospecha — indicios no concluyentes",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Establece el grado de certeza por separado para cada categoría seleccionada. Usa «Confirmado» solo cuando la conducta concreta sea verificable directamente; en los demás casos, selecciona «Sospecha».",
+    "I would like to report the following farming-bot accounts observed on {date}:": "Quisiera informar de las siguientes cuentas con comportamiento de farmeo observadas el {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "Esto describe la evidencia disponible, no una resolución oficial de Steam."
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1633,7 +1647,14 @@ const opnTranslations = {
     "Filter OPN evidence categories": "Filtrar categorias de evidências OPN",
     "Select all behaviours you observed.": "Selecione todos os comportamentos que observou.",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Escolha a via de denúncia adequada no Steam, prepare uma denúncia para um jogador ou um comentário específico e documente na OPN todos os comportamentos observados.",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotagem, dano a colegas ou perder deliberadamente podem não corresponder a estas opções de perfil; utilize a denúncia dentro do jogo, quando disponível, em vez de os classificar como assédio."
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, sabotagem, dano a colegas ou perder deliberadamente podem não corresponder a estas opções de perfil; utilize a denúncia dentro do jogo, quando disponível, em vez de os classificar como assédio.",
+    "Evidence status for {name}": "Grau de certeza para {name}",
+    "Evidence level: {status}": "Nível de evidência: {status}",
+    "Confirmed — directly verifiable": "Confirmado — verificável diretamente",
+    "Suspected — indicators, not conclusive": "Suspeita — indícios não conclusivos",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Define o grau de certeza separadamente para cada categoria selecionada. Usa «Confirmado» apenas quando o comportamento específico puder ser verificado diretamente; caso contrário, escolhe «Suspeita».",
+    "I would like to report the following farming-bot accounts observed on {date}:": "Gostaria de comunicar as seguintes contas com comportamento de farming observadas em {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "Isto descreve as provas disponíveis, não uma decisão oficial da Steam."
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2178,7 +2199,14 @@ const opnTranslations = {
     "Filter OPN evidence categories": "Filtrer les catégories de preuves OPN",
     "Select all behaviours you observed.": "Sélectionnez tous les comportements que vous avez observés.",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Choisissez la procédure de signalement appropriée sur Steam, préparez un signalement pour un joueur ou un commentaire précis et consignez dans OPN tous les comportements observés.",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "L’AFK, le sabotage, les dégâts aux coéquipiers ou la défaite volontaire peuvent ne pas correspondre à ces options de profil ; utilisez le signalement en jeu lorsqu’il existe plutôt que de les classer comme du harcèlement."
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "L’AFK, le sabotage, les dégâts aux coéquipiers ou la défaite volontaire peuvent ne pas correspondre à ces options de profil ; utilisez le signalement en jeu lorsqu’il existe plutôt que de les classer comme du harcèlement.",
+    "Evidence status for {name}": "Degré de certitude pour {name}",
+    "Evidence level: {status}": "Niveau de preuve : {status}",
+    "Confirmed — directly verifiable": "Confirmé — directement vérifiable",
+    "Suspected — indicators, not conclusive": "Suspecté — indices non concluants",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Définissez le degré de certitude séparément pour chaque catégorie sélectionnée. Choisissez « Confirmé » uniquement lorsque le comportement précis est directement vérifiable ; sinon, choisissez « Suspecté ».",
+    "I would like to report the following farming-bot accounts observed on {date}:": "Je souhaite signaler les comptes suivants présentant un comportement de farming, observés le {date} :",
+    "This describes the evidence available, not a formal finding by Steam.": "Cela décrit les éléments disponibles, et non une décision officielle de Steam."
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2723,7 +2751,14 @@ const opnTranslations = {
     "Filter OPN evidence categories": "OPN-Beweiskategorien filtern",
     "Select all behaviours you observed.": "Wähle alle beobachteten Verhaltensweisen aus.",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Wähle den passenden Meldeweg auf Steam, erstelle eine Meldung zu einem Spieler oder einem einzelnen Kommentar und dokumentiere alle beobachteten Verhaltensweisen in OPN.",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, Griefing, Teamschaden oder absichtliches Verlieren passen möglicherweise nicht zu diesen Profiloptionen. Nutze, sofern verfügbar, die Meldung im Spiel, statt sie fälschlich als Belästigung einzuordnen."
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, Griefing, Teamschaden oder absichtliches Verlieren passen möglicherweise nicht zu diesen Profiloptionen. Nutze, sofern verfügbar, die Meldung im Spiel, statt sie fälschlich als Belästigung einzuordnen.",
+    "Evidence status for {name}": "Sicherheitsgrad für {name}",
+    "Evidence level: {status}": "Belegstufe: {status}",
+    "Confirmed — directly verifiable": "Bestätigt — direkt nachweisbar",
+    "Suspected — indicators, not conclusive": "Verdacht — Hinweise, aber nicht schlüssig",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Lege die Belegstufe für jede ausgewählte Kategorie einzeln fest. Wähle «Bestätigt» nur, wenn das konkrete Verhalten direkt nachweisbar ist; andernfalls «Verdacht».",
+    "I would like to report the following farming-bot accounts observed on {date}:": "Ich möchte die folgenden Farming-Bot-Konten melden, die am {date} beobachtet wurden:",
+    "This describes the evidence available, not a formal finding by Steam.": "Dies beschreibt die vorhandenen Belege, nicht eine offizielle Feststellung durch Steam."
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3268,7 +3303,14 @@ const opnTranslations = {
     "Filter OPN evidence categories": "Фильтр категорий доказательств OPN",
     "Select all behaviours you observed.": "Выберите все замеченные вами действия.",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "Выберите подходящий способ жалобы в Steam, подготовьте жалобу на игрока или отдельный комментарий и зафиксируйте все замеченные действия в OPN.",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, саботаж, урон союзникам или намеренный слив могут не соответствовать этим вариантам жалобы на профиль. Если доступно, используйте внутриигровую жалобу, а не относите их ошибочно к преследованию."
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "AFK, саботаж, урон союзникам или намеренный слив могут не соответствовать этим вариантам жалобы на профиль. Если доступно, используйте внутриигровую жалобу, а не относите их ошибочно к преследованию.",
+    "Evidence status for {name}": "Степень подтверждения для {name}",
+    "Evidence level: {status}": "Уровень доказательности: {status}",
+    "Confirmed — directly verifiable": "Подтверждено — можно проверить напрямую",
+    "Suspected — indicators, not conclusive": "Подозрение — признаки, но доказательств недостаточно",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "Указывайте степень подтверждения отдельно для каждой выбранной категории. Выбирайте «Подтверждено» только если конкретное поведение можно проверить напрямую; в остальных случаях — «Подозрение».",
+    "I would like to report the following farming-bot accounts observed on {date}:": "Я хотел(а) бы сообщить о следующих аккаунтах с признаками фарминга, замеченных {date}:",
+    "This describes the evidence available, not a formal finding by Steam.": "Это описывает имеющиеся доказательства, а не официальное решение Steam."
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -3813,6 +3855,13 @@ const opnTranslations = {
     "Filter OPN evidence categories": "筛选 OPN 证据类别",
     "Select all behaviours you observed.": "选择你观察到的所有行为。",
     "Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.": "选择合适的 Steam 举报途径，为玩家或具体评论准备举报，并在 OPN 中记录所有观察到的行为。",
-    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "挂机、恶意破坏、伤害队友或故意输掉比赛可能不适用于这些个人资料举报选项；如有游戏内举报途径，请使用该途径，而不要将其错误归类为骚扰。"
+    "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.": "挂机、恶意破坏、伤害队友或故意输掉比赛可能不适用于这些个人资料举报选项；如有游戏内举报途径，请使用该途径，而不要将其错误归类为骚扰。",
+    "Evidence status for {name}": "{name}的证据等级",
+    "Evidence level: {status}": "证据等级：{status}",
+    "Confirmed — directly verifiable": "已确认 — 可直接核实",
+    "Suspected — indicators, not conclusive": "疑似 — 有迹象但证据尚不充分",
+    "Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.": "请为每个选中的类别单独设置证据等级。只有在具体行为可以直接核实时才选择“已确认”；否则请选择“疑似”。",
+    "I would like to report the following farming-bot accounts observed on {date}:": "我想举报以下于 {date} 观察到的刷奖励机器人账号：",
+    "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。"
   }
 };

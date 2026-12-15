@@ -319,6 +319,7 @@ const categoryInfoDetection = document.querySelector("#categoryInfoDetection");
 const closeCategoryInfo = document.querySelector("#closeCategoryInfo");
 const toast = document.querySelector(".toast");
 const selectedCategories = new Set();
+const evidenceStatusByCategory = new Map();
 const botQueueStoragePrefix = "opnBotReports:";
 let activeFilter = "all";
 let toastTimer;
@@ -359,14 +360,28 @@ function orderedCategories(categories) {
     .filter((category) => categories.includes(category));
 }
 
-function composePrivateReport(categories) {
+function getEvidenceStatus(category, certainty = null) {
+  if (certainty && Object.hasOwn(certainty, category)) {
+    return certainty[category] === "confirmed" ? "confirmed" : "suspected";
+  }
+  if (certainty) return "suspected";
+  return evidenceStatusByCategory.get(category) === "confirmed" ? "confirmed" : "suspected";
+}
+
+function evidenceStatusText(category, certainty = null) {
+  return t(getEvidenceStatus(category, certainty) === "confirmed" ? "Confirmed" : "Suspected");
+}
+
+function composePrivateReport(categories, certainty = null) {
   const ordered = orderedCategories(categories);
   if (!ordered.length) return "";
   const griefing = ordered.filter((category) => ["afkInactivity", "matchAbandonment", "intentionalTeamDamage", "teamSabotage", "utilityGriefing", "deliberateThrowing", "trolling", "voteKickAbuse"].includes(category));
   const other = ordered.filter((category) => !griefing.includes(category));
-  const parts = other.map((category) => templates[category].report);
+  const parts = other.map((category) =>
+    `${templates[category].report} (${t("Evidence level: {status}", { status: evidenceStatusText(category, certainty) })})`
+  );
   if (griefing.length) {
-    const labels = griefing.map((category) => categoryHelp[category].name).join(", ");
+    const labels = griefing.map((category) => `${categoryHelp[category].name} (${evidenceStatusText(category, certainty)})`).join(", ");
     parts.push(`${labels}: ${templates[griefing[0]].report}`);
   }
   return `${parts.join(" ")} ${t("Please review the available account, communication and match data as relevant.")}`;
@@ -377,11 +392,19 @@ function loadBotDailyEntries() {
     const parsed = JSON.parse(localStorage.getItem(botQueueStorageKey()) || "[]");
     if (!Array.isArray(parsed)) return [];
 
-    return parsed.filter((entry) => entry && isSteamProfileUrl(entry.url)).map((entry) => ({
-      url: normalizeSteamProfileUrl(entry.url),
-      categories: orderedCategories(Array.isArray(entry.categories) ? entry.categories : ["farmingBot"]),
-      addedAt: entry.addedAt || new Date().toISOString(),
-    }));
+    return parsed.filter((entry) => entry && isSteamProfileUrl(entry.url)).map((entry) => {
+      const categories = orderedCategories(Array.isArray(entry.categories) ? entry.categories : ["farmingBot"]);
+      const certainty = Object.fromEntries(categories.map((category) => [
+        category,
+        entry.certainty?.[category] === "confirmed" ? "confirmed" : "suspected",
+      ]));
+      return {
+        url: normalizeSteamProfileUrl(entry.url),
+        categories,
+        certainty,
+        addedAt: entry.addedAt || new Date().toISOString(),
+      };
+    });
   } catch {
     return [];
   }
@@ -417,14 +440,14 @@ function composeDailyBotEmail() {
   const entries = botDailyEntries.flatMap((entry, index) => [
     `${index + 1}. ${t("Steam profile:")} ${entry.url}`,
     t("Observed behaviour:"),
-    composePrivateReport(entry.categories),
+    composePrivateReport(entry.categories, entry.certainty),
     "",
   ]);
 
   return [
     t("Hello Counter-Strike Team,"),
     "",
-    t("I would like to report the following suspected farming bot accounts observed on {date}:", { date: localDateStamp() }),
+    t("I would like to report the following farming-bot accounts observed on {date}:", { date: localDateStamp() }),
     "",
     ...entries,
     t("Thank you."),
@@ -445,7 +468,7 @@ function renderBotDailyEntries() {
 
     const categories = document.createElement("span");
     categories.className = "bot-daily-categories";
-    categories.textContent = entry.categories.map((category) => categoryHelp[category].name).join(" · ");
+    categories.textContent = entry.categories.map((category) => `${categoryHelp[category].name} (${evidenceStatusText(category, entry.certainty)})`).join(" · ");
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -497,12 +520,14 @@ function addCurrentBotToDailyList() {
 
   const url = normalizeSteamProfileUrl(rawUrl);
   const categories = orderedCategories(Array.from(selectedCategories));
+  const certainty = Object.fromEntries(categories.map((category) => [category, getEvidenceStatus(category)]));
   const existing = botDailyEntries.find((entry) => entry.url === url);
 
   if (existing) {
     existing.categories = orderedCategories([...new Set([...existing.categories, ...categories])]);
+    existing.certainty = { ...(existing.certainty || {}), ...certainty };
   } else {
-    botDailyEntries.push({ url, categories, addedAt: new Date().toISOString() });
+    botDailyEntries.push({ url, categories, certainty, addedAt: new Date().toISOString() });
   }
 
   if (!saveBotDailyEntries()) return;
@@ -544,6 +569,48 @@ function openCategoryInfo(category) {
   categoryInfoDialog.showModal();
 }
 
+function renderEvidenceControls() {
+  categoryItems.forEach((item) => {
+    const category = item.querySelector(".category").dataset.category;
+    let control = item.querySelector(".certainty-control");
+
+    if (!selectedCategories.has(category)) {
+      if (control) control.hidden = true;
+      return;
+    }
+
+    if (!control) {
+      control = document.createElement("div");
+      control.className = "certainty-control";
+      const label = document.createElement("label");
+      const select = document.createElement("select");
+      select.className = "certainty-select";
+
+      const suspected = document.createElement("option");
+      suspected.value = "suspected";
+      const confirmed = document.createElement("option");
+      confirmed.value = "confirmed";
+      select.append(suspected, confirmed);
+      select.addEventListener("change", () => {
+        evidenceStatusByCategory.set(category, select.value === "confirmed" ? "confirmed" : "suspected");
+        updateOutput();
+      });
+
+      control.append(label, select);
+      item.appendChild(control);
+    }
+
+    control.hidden = false;
+    const label = control.querySelector("label");
+    const select = control.querySelector("select");
+    label.textContent = t("Evidence status for {name}", { name: categoryHelp[category].name });
+    select.setAttribute("aria-label", label.textContent);
+    select.options[0].textContent = t("Suspected — indicators, not conclusive");
+    select.options[1].textContent = t("Confirmed — directly verifiable");
+    select.value = getEvidenceStatus(category);
+  });
+}
+
 function updateOutput() {
   const selected = Array.from(categoryButtons)
     .map((button) => button.dataset.category)
@@ -551,6 +618,7 @@ function updateOutput() {
 
   const hasSelection = selected.length > 0;
 
+  renderEvidenceControls();
   reportText.value = composePrivateReport(selected);
 
   commentText.value = hasSelection
@@ -590,6 +658,7 @@ function toggleCategory(category) {
 
 function clearSelection() {
   selectedCategories.clear();
+  evidenceStatusByCategory.clear();
   botProfileUrl.value = "";
   categoryButtons.forEach((button) => {
     button.classList.remove("active");
