@@ -67,6 +67,7 @@
               <button class="filter-chip" type="button" data-filter="matchmaking" aria-pressed="false">Matchmaking integrity</button>
               <button class="filter-chip" type="button" data-filter="automation" aria-pressed="false">Bots &amp; automation</button>
               <button class="filter-chip" type="button" data-filter="conduct" aria-pressed="false">Communication &amp; conduct</button>
+              <button class="filter-chip" type="button" data-filter="griefing" aria-pressed="false">Griefing &amp; match conduct</button>
               <button class="filter-chip" type="button" data-filter="profile" aria-pressed="false">Profile content</button>
               <button class="filter-chip selected-filter" type="button" data-filter="selected" aria-pressed="false">
                 Selected <span id="selectedCount">0</span>
@@ -116,6 +117,30 @@
             </button>
             <button class="category" type="button" aria-pressed="false" data-category="macroAutomation" data-area="automation">
               <span class="category-icon">MAC</span><span>Macro / Automated input</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="afkInactivity" data-area="griefing">
+              <span class="category-icon">AFK</span><span>AFK / Inactivity</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="matchAbandonment" data-area="griefing">
+              <span class="category-icon">ABN</span><span>Match abandonment</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="intentionalTeamDamage" data-area="griefing">
+              <span class="category-icon">TD</span><span>Intentional team damage</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="teamSabotage" data-area="griefing">
+              <span class="category-icon">SAB</span><span>Team sabotage</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="utilityGriefing" data-area="griefing">
+              <span class="category-icon">UTIL</span><span>Utility griefing</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="deliberateThrowing" data-area="griefing">
+              <span class="category-icon">THROW</span><span>Deliberate throwing</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="trolling" data-area="griefing">
+              <span class="category-icon">TROLL</span><span>Trolling / Disruptive play</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="voteKickAbuse" data-area="griefing">
+              <span class="category-icon">VOTE</span><span>Vote-kick abuse</span>
             </button>
             <button class="category" type="button" aria-pressed="false" data-category="smurfing" data-area="matchmaking">
               <span class="category-icon">SM</span><span>Smurfing</span>
@@ -323,9 +348,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261215.1"></script>
+    <script src="locales.js?v=20261215.2"></script>
     <script src="i18n.js?v=20261124.1"></script>
-    <script src="script.js?v=20261215.1"></script>
+    <script src="script.js?v=20261215.2"></script>
   </body>
 </html>
 
