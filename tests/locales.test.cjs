@@ -24,7 +24,7 @@ function checkStrings(value) {
   else Object.values(value).forEach(checkStrings);
 }
 checkStrings(reportData);
-assert.equal(Object.keys(reportData.templates).length, 18);
+assert.equal(Object.keys(reportData.templates).length, 20);
 assert.equal(Object.keys(qualities).length, 19);
 for (const quality of Object.values(qualities)) {
   checkStrings({ name: quality.name, definition: quality.definition, ratings: quality.ratings });
@@ -43,4 +43,4 @@ assert(html.includes('value="boosting report"'));
 assert(report.includes('https://gofiodesign.eu/OpenPlayNetwork/'));
 for (const file of ['index.html', 'script.js', 'kudos/index.html']) assert(!read(file).includes('gofiodesign.github.io'));
 for (const language of languages) assert(fs.existsSync(path.join(root, 'assets', 'flags', language + '.svg')));
-console.log(`PASS: ${keys.length} strings × 7 languages; 18 report categories; 19 Kudos qualities × 6 ratings; exact email route and base URL.`);
+console.log(`PASS: ${keys.length} strings × 7 languages; 20 report categories; 19 Kudos qualities × 6 ratings; exact email route and base URL.`);
