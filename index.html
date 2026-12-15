@@ -60,26 +60,27 @@
             <h3>Player profile report</h3>
             <span class="steam-guide-kicker">ONE PROFILE, ONE REPORT</span>
             <p>When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.</p>
+<p>Open the player's profile, select the ... menu, choose Report Player, choose one category, add a brief factual description and submit. For cheating, use the dedicated cheating route.</p>
             <label for="steamPlayerCategory">Steam category</label>
             <select id="steamPlayerCategory">
               <option value="">Choose the closest match</option>
               <optgroup label="Profile content">
-                <option>They have an inappropriate avatar image</option>
-                <option>They have an inappropriate profile name</option>
-                <option>They are posting inappropriate or offensive content</option>
+                <option value="They have an inappropriate avatar image">They have an inappropriate avatar image</option>
+                <option value="They have an inappropriate profile name">They have an inappropriate profile name</option>
+                <option value="They are posting inappropriate or offensive content">They are posting inappropriate or offensive content</option>
               </optgroup>
               <optgroup label="Spam and harassment">
-                <option>They are sending unsolicited invitations, advertisements or links</option>
-                <option>They are harassing me or someone I know</option>
+                <option value="They are sending unsolicited invitations, advertisements or links">They are sending unsolicited invitations, advertisements or links</option>
+                <option value="They are harassing me or someone I know">They are harassing me or someone I know</option>
               </optgroup>
               <optgroup label="Malicious activity">
-                <option>They are impersonating me or someone I know</option>
-                <option>They are involved in item theft or scams</option>
-                <option>They are trying to steal my account or information</option>
-                <option>Their account security appears to be compromised</option>
-                <option>They are sending suspicious links</option>
+                <option value="They are impersonating me or someone I know">They are impersonating me or someone I know</option>
+                <option value="They are involved in item theft or scams">They are involved in item theft or scams</option>
+                <option value="They are trying to steal my account or information">They are trying to steal my account or information</option>
+                <option value="Their account security appears to be compromised">Their account security appears to be compromised</option>
+                <option value="They are sending suspicious links">They are sending suspicious links</option>
               </optgroup>
-              <optgroup label="Cheating"><option>They are cheating in a game</option></optgroup>
+              <optgroup label="Cheating"><option value="They are cheating in a game">They are cheating in a game</option></optgroup>
             </select>
             <label for="steamPlayerDraft">Player report draft</label>
             <textarea id="steamPlayerDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
@@ -88,6 +89,7 @@
           <article class="steam-guide-card">
             <h3>Comment report</h3>
             <p>Report the specific comment or post using its own Report option where available. Keep the exact wording and enough thread context. A content report is separate from the profile report.</p>
+<p>Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.</p>
             <label for="steamCommentCategory">Comment category</label>
             <select id="steamCommentCategory">
               <option value="">Choose the closest match</option>
@@ -408,9 +410,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261215.3"></script>
+    <script src="locales.js?v=20261215.4"></script>
     <script src="i18n.js?v=20261124.1"></script>
-    <script src="script.js?v=20261215.3"></script>
+    <script src="script.js?v=20261215.4"></script>
   </body>
 </html>
 
