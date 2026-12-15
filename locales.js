@@ -568,7 +568,8 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.",
     "Possible disruptive or match-related misconduct observed.": "Possible disruptive or match-related misconduct observed.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions."
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.",
+    "ONE PROFILE, ONE REPORT": "ONE PROFILE, ONE REPORT"
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1138,7 +1139,8 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "Sospecha de conducta disruptiva o antideportiva: describe la conducta exacta, los jugadores afectados, las rondas y el contexto. Revisa las pruebas y distingue la conducta deliberada de problemas técnicos, errores normales o decisiones tácticas.",
     "Possible disruptive or match-related misconduct observed.": "Замечено возможное деструктивное поведение или нарушение хода матча.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Esta categoría abarca la conducta indicada cuando interrumpe una partida o perjudica a compañeros más allá del juego normal.",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Registra las acciones exactas, los jugadores afectados, las rondas y la duración. Busca repetición e indicios de intencionalidad; distingue la conducta deliberada de problemas técnicos, errores y decisiones tácticas."
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Registra las acciones exactas, los jugadores afectados, las rondas y la duración. Busca repetición e indicios de intencionalidad; distingue la conducta deliberada de problemas técnicos, errores y decisiones tácticas.",
+    "ONE PROFILE, ONE REPORT": "UN PERFIL, UNA DENUNCIA"
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1708,7 +1710,8 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "Suspeita de comportamento perturbador ou antidesportivo: descreva a conduta exata, os jogadores afetados, as rondas e o contexto. Analise as provas e distinga a conduta deliberada de problemas técnicos, erros normais ou decisões táticas.",
     "Possible disruptive or match-related misconduct observed.": "Foi observado possível comportamento perturbador ou antidesportivo.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Esta categoria abrange o comportamento indicado quando perturba uma partida ou prejudica colegas para além do jogo normal.",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Registe as ações exatas, os jogadores afetados, as rondas e a duração. Procure repetição e indícios de intenção; distinga a conduta deliberada de problemas técnicos, erros e decisões táticas."
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Registe as ações exatas, os jogadores afetados, as rondas e a duração. Procure repetição e indícios de intenção; distinga a conduta deliberada de problemas técnicos, erros e decisões táticas.",
+    "ONE PROFILE, ONE REPORT": "UM PERFIL, UMA DENÚNCIA"
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2278,7 +2281,8 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "Suspicion de comportement perturbateur ou antisportif : décrivez précisément le comportement, les joueurs concernés, les manches et le contexte. Examinez les preuves et distinguez un acte délibéré d’un problème technique, d’une erreur ordinaire ou d’un choix tactique.",
     "Possible disruptive or match-related misconduct observed.": "Possible comportement perturbateur ou antisportif observé.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Cette catégorie couvre le comportement indiqué lorsqu’il perturbe une partie ou nuit aux coéquipiers au-delà du jeu normal.",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Consignez les actions précises, les joueurs concernés, les manches et la durée. Recherchez la répétition et les signes d’intention ; distinguez un acte délibéré des problèmes techniques, erreurs et décisions tactiques."
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Consignez les actions précises, les joueurs concernés, les manches et la durée. Recherchez la répétition et les signes d’intention ; distinguez un acte délibéré des problèmes techniques, erreurs et décisions tactiques.",
+    "ONE PROFILE, ONE REPORT": "UN PROFIL, UN SIGNALEMENT"
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2848,7 +2852,8 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "Verdacht auf störendes oder unsportliches Verhalten: Beschreibe das genaue Verhalten, betroffene Spieler, Runden und Kontext. Prüfe die Belege und unterscheide absichtliches Verhalten von technischen Problemen, normalen Fehlern oder taktischen Entscheidungen.",
     "Possible disruptive or match-related misconduct observed.": "Mögliches störendes oder unsportliches Verhalten beobachtet.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Diese Kategorie umfasst das oben genannte Verhalten, wenn es ein Match stört oder Teammitglieder über das normale Spiel hinaus beeinträchtigt.",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Dokumentiere die genauen Handlungen, betroffenen Spieler, Runden und Dauer. Achte auf Wiederholungen und Hinweise auf Absicht; unterscheide absichtliches Verhalten von technischen Problemen, Fehlern und taktischen Entscheidungen."
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Dokumentiere die genauen Handlungen, betroffenen Spieler, Runden und Dauer. Achte auf Wiederholungen und Hinweise auf Absicht; unterscheide absichtliches Verhalten von technischen Problemen, Fehlern und taktischen Entscheidungen.",
+    "ONE PROFILE, ONE REPORT": "EIN PROFIL, EINE MELDUNG"
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3418,7 +3423,8 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "Подозрение на деструктивное или неспортивное поведение: опишите конкретные действия, затронутых игроков, раунды и контекст. Проверьте доказательства и отличайте намеренное поведение от технических проблем, обычных ошибок или тактических решений.",
     "Possible disruptive or match-related misconduct observed.": "Замечено возможное деструктивное поведение или нарушение хода матча.",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "Эта категория охватывает указанное выше поведение, если оно мешает матчу или вредит союзникам сверх обычного игрового процесса.",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Зафиксируйте конкретные действия, затронутых игроков, раунды и продолжительность. Ищите повторяемость и признаки умысла; отличайте намеренное поведение от технических проблем, ошибок и тактических решений."
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "Зафиксируйте конкретные действия, затронутых игроков, раунды и продолжительность. Ищите повторяемость и признаки умысла; отличайте намеренное поведение от технических проблем, ошибок и тактических решений.",
+    "ONE PROFILE, ONE REPORT": "ОДИН ПРОФИЛЬ — ОДНА ЖАЛОБА"
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -3988,6 +3994,7 @@ const opnTranslations = {
     "Suspected disruptive or match-related misconduct: describe the exact behaviour, affected players, rounds and context. Please review the match evidence and distinguish deliberate conduct from technical issues, ordinary mistakes or normal tactical play.": "疑似破坏比赛或违反体育精神的行为：请描述具体行为、受影响的玩家、回合和背景。核查比赛证据，并区分故意行为、技术问题、普通失误和正常战术选择。",
     "Possible disruptive or match-related misconduct observed.": "观察到可能存在破坏比赛或干扰比赛的行为。",
     "This category covers the behaviour named above when it disrupts a match or harms teammates beyond ordinary gameplay.": "此类别涵盖上述行为，即其超出正常游戏范围并干扰比赛或损害队友利益时。",
-    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "记录具体行为、受影响的玩家、回合和持续时间。观察是否反复发生以及是否有故意迹象；区分故意行为、技术问题、失误和战术选择。"
+    "Record the exact actions, affected players, rounds and duration. Look for repetition and evidence of intent; distinguish deliberate conduct from technical problems, mistakes and tactical decisions.": "记录具体行为、受影响的玩家、回合和持续时间。观察是否反复发生以及是否有故意迹象；区分故意行为、技术问题、失误和战术选择。",
+    "ONE PROFILE, ONE REPORT": "一个个人资料，一次举报"
   }
 };
