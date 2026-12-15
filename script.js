@@ -375,7 +375,7 @@ function evidenceStatusText(category, certainty = null) {
 function reportTextForEvidence(category, certainty = null) {
   const report = templates[category].report;
   return getEvidenceStatus(category, certainty) === "confirmed"
-    ? report.replace(/^(?:Suspected|Possible)\\s+/i, "")
+    ? report.replace(/^(?:Suspected|Possible)\s+/i, "")
     : report;
 }
 
@@ -389,7 +389,7 @@ function composePrivateReport(categories, certainty = null) {
   );
   if (griefing.length) {
     const labels = griefing.map((category) => `${categoryHelp[category].name} (${evidenceStatusText(category, certainty)})`).join(", ");
-    parts.push(`${labels}: ${templates[griefing[0]].report.replace(/^(?:Suspected|Possible)\\s+/i, "")}`);
+    parts.push(`${labels}: ${templates[griefing[0]].report.replace(/^(?:Suspected|Possible)\s+/i, "")}`);
   }
   return `${parts.join(" ")} ${t("Please review the available account, communication and match data as relevant.")}`;
 }
