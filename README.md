@@ -6,6 +6,8 @@ Steam group: https://steamcommunity.com/groups/OpenPlayNetwork
 
 Selecting **Farming bot** reveals a daily, browser-local queue for Steam profile URLs. Duplicate profiles are merged, their selected report categories are retained, and one consolidated email can be copied at the end of the day for use outside Steam's browser.
 
+The report categories distinguish **smurfing** from **matchmaking-rank manipulation** (including deliberate deranking and artificial boosting). Steam's [Online Conduct Rules](https://store.steampowered.com/online_conduct/) list smurfing under prohibited cheating conduct; Valve's [CS2 game-ban guidance](https://help.steampowered.com/en/faqs/view/4E54-0B96-D0A4-1557) separately names deranking and falsely increasing Skill Group or Counter-Strike Rating as examples of matchmaking-rank manipulation. A second account, a new account, a high K/D, one standout match or a single skill gap alone does not establish either behaviour.
+
 The sharing section provides prepared Steam-comment and Discord messages, direct links for supported services, link copying, and the device's native share menu where available.
 
 `/kudos/` contains **OPN Player Feedback**, an additive generator grouped into Individual, Team and Match families. Each quality uses an ordered six-level scale: top, positive, neutral, completely absent, negative or severely negative. Participation and AFK behaviour are included as a separate quality. The generated comment can optionally invite the player to the OpenPlay Network Steam group.
