@@ -39,7 +39,8 @@ fs.mkdirSync('.qa', {recursive:true});
     const before=selectedCategories.size;
     const individual=Object.keys(templates).every(key=>{
      selectedCategories.clear();selectedCategories.add(key);updateOutput();
-     const hasEvidenceLevel=reportText.value.includes(t('Suspected'))||reportText.value.includes(t('Evidence level: {status}',{status:t('Suspected')}));
+     const expectedStatus=t(getEvidenceStatus(key)==='confirmed'?'Confirmed':'Suspected');
+     const hasEvidenceLevel=reportText.value.includes(expectedStatus);
      return hasEvidenceLevel&&commentText.value.startsWith(templates[key].comment);
     });
     selectedCategories.clear();categories.forEach(k=>selectedCategories.add(k));updateOutput();
