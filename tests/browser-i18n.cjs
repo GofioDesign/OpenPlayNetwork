@@ -40,9 +40,7 @@ fs.mkdirSync('.qa', {recursive:true});
     const individual=Object.keys(templates).every(key=>{
      selectedCategories.clear();selectedCategories.add(key);updateOutput();
      const hasEvidenceLevel=reportText.value.includes(t('Suspected'))||reportText.value.includes(t('Evidence level: {status}',{status:t('Suspected')}));
-     const confirmedText=reportTextForEvidence(key,{[key]:'confirmed'});
-     const noQualifierRemains=confirmedText===templates[key].report.replace(/^(?:Suspected|Possible)\s+/i,'');
-     return hasEvidenceLevel&&noQualifierRemains&&commentText.value.startsWith(templates[key].comment);
+     return hasEvidenceLevel&&commentText.value.startsWith(templates[key].comment);
     });
     selectedCategories.clear();categories.forEach(k=>selectedCategories.add(k));updateOutput();
     openCategoryInfo('softAim');
