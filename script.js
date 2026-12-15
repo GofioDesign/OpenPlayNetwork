@@ -101,6 +101,54 @@ const templates = {
     comment:
       "Possible deliberate matchmaking-rank manipulation observed.",
   },
+  afkInactivity: {
+    report:
+      "Suspected AFK or inactivity: the player remained idle or unresponsive during significant parts of the match, reducing the team's ability to play. Please review the match evidence and distinguish deliberate inactivity from a disconnect or technical issue.",
+    comment:
+      "Possible repeated AFK or disruptive inactivity observed.",
+  },
+  matchAbandonment: {
+    report:
+      "Suspected match abandonment: the player left an ongoing match before it was completed. Please review the match record and distinguish deliberate abandonment from a crash, connection failure or an allowed end-of-match exit.",
+    comment:
+      "Possible abandonment of an ongoing match observed.",
+  },
+  intentionalTeamDamage: {
+    report:
+      "Suspected intentional team damage: the player repeatedly damaged or killed teammates through deliberate shots or attacks. Please review the relevant rounds and distinguish intentional attacks from accidental crossfire or utility damage.",
+    comment:
+      "Possible intentional damage to teammates observed.",
+  },
+  teamSabotage: {
+    report:
+      "Suspected team sabotage: the player deliberately obstructed teammates or interfered with essential team actions, such as blocking movement, firing positions, bomb planting or defusing. Please review the match context and repeated behaviour.",
+    comment:
+      "Possible deliberate sabotage of teammates observed.",
+  },
+  utilityGriefing: {
+    report:
+      "Suspected utility griefing: the player deliberately used flashbangs, smoke, HE grenades or incendiaries to blind, damage or obstruct teammates. Please review the relevant rounds and distinguish intentional misuse from tactical mistakes.",
+    comment:
+      "Possible deliberate misuse of utility against teammates observed.",
+  },
+  deliberateThrowing: {
+    report:
+      "Suspected deliberate throwing: the player appeared to intentionally undermine their team's chance of winning, for example by helping opponents, giving away critical information or sabotaging objectives. Please review repeated actions and match context; poor performance alone is not proof.",
+    comment:
+      "Possible deliberate match throwing observed.",
+  },
+  trolling: {
+    report:
+      "Suspected disruptive trolling: the player repeatedly disrupted teammates' play through deliberate provocation or actions with no reasonable gameplay purpose. Please review the specific incidents and their impact on the match.",
+    comment:
+      "Repeated disruptive behaviour toward teammates observed.",
+  },
+  voteKickAbuse: {
+    report:
+      "Suspected vote-kick abuse: the player initiated or coordinated an unjustified kick vote to remove a teammate, or repeatedly used the vote system to disrupt the match. Please review the reason and surrounding match context.",
+    comment:
+      "Possible abuse of the vote-kick system observed.",
+  },
   abusiveCommunication: {
     report:
       "Abusive communication: the player used hostile, harassing or discriminatory language through in-game voice or text chat.",
@@ -207,6 +255,46 @@ const categoryHelp = {
     name: "Rank manipulation",
     definition: "Deliberately altering a matchmaking rank or rating through deranking or artificial boosting, rather than normal play. Valve's CS2 ban guidance specifically names deranking and falsely increasing Skill Group or Counter-Strike Rating as examples.",
     detection: "Look for repeated intentional losses, coordinated win-trading, arranged results, account boosting or other patterns that artificially change rank. A few losses, a bad streak, playing with stronger friends or uneven performance alone do not prove manipulation.",
+  },
+  afkInactivity: {
+    name: "AFK / Inactivity",
+    definition: "Remaining idle or unresponsive during an active match, beyond a brief pause or ordinary tactical hold.",
+    detection: "Record the affected rounds and approximate duration. Look for repeated inactivity while the match continues. A disconnect, lag spike, menu delay or single quiet round is not proof of deliberate AFK behaviour.",
+  },
+  matchAbandonment: {
+    name: "Match abandonment",
+    definition: "Leaving an active match before its completion, without a clear technical or game-related explanation.",
+    detection: "Record when the player left and whether they returned. A single disconnect can result from network or client problems; avoid claiming intent without a repeated pattern or supporting context.",
+  },
+  intentionalTeamDamage: {
+    name: "Intentional team damage",
+    definition: "Deliberately shooting, attacking or killing teammates rather than causing accidental damage during normal play.",
+    detection: "Record the rounds, targets and repeated actions. Look for deliberate targeting, continued attacks after warnings or damage with no plausible tactical explanation. Accidental crossfire alone is not proof.",
+  },
+  teamSabotage: {
+    name: "Team sabotage",
+    definition: "Intentionally obstructing teammates or preventing them from carrying out normal team actions and objectives.",
+    detection: "Record what was blocked, who was affected and the round or timing. Look for repeated obstruction with no reasonable tactical purpose. Crowded movement or a single positioning mistake is not enough.",
+  },
+  utilityGriefing: {
+    name: "Utility griefing",
+    definition: "Using grenades or other utility deliberately to impair teammates instead of helping the team.",
+    detection: "Record the utility type, affected teammates and timing. Repeated flashes or damage aimed at allies, especially after objections, may support the report. One badly placed grenade is not proof.",
+  },
+  deliberateThrowing: {
+    name: "Deliberate throwing",
+    definition: "Intentionally undermining the team's chance of winning or helping the opposing team, rather than simply playing badly.",
+    detection: "Look for repeated, clearly intentional actions that benefit opponents or damage the team's objective, such as giving away positions or deliberately handing over critical resources. Low scores, mistakes or unusual strategies alone are not proof.",
+  },
+  trolling: {
+    name: "Trolling / Disruptive play",
+    definition: "Repeatedly disrupting teammates' ability to play through deliberate provocation or pointless interference.",
+    detection: "Describe the specific actions, affected teammates and repetition. Distinguish targeted disruption from banter, disagreement or an isolated mistake.",
+  },
+  voteKickAbuse: {
+    name: "Vote-kick abuse",
+    definition: "Misusing the team vote system to remove a teammate without a legitimate reason or to disrupt the match.",
+    detection: "Record who initiated the vote, the stated reason and the surrounding events. Distinguish coordinated or retaliatory kick attempts from legitimate votes to remove a disruptive or cheating player.",
   },
   abusiveCommunication: {
     name: "Abusive communication",
@@ -514,7 +602,7 @@ function updateOutput() {
   reportText.value = composePrivateReport(selected);
 
   commentText.value = hasSelection
-    ? `${selected.map((category) => templates[category].comment).join(" ")} ${t("Evidence has been reported for review. OPN documents suspected cheating, smurfing, matchmaking manipulation, farming bots and abusive behaviour without encouraging harassment or mass reporting.")}\n\n${t("Join OpenPlay Network — a community for fair play and better matches:")} ${groupUrl}`
+    ? `${selected.map((category) => templates[category].comment).join(" ")} ${t("Evidence has been reported for review. OPN documents suspected cheating, smurfing, matchmaking manipulation, farming bots, griefing and disruptive behaviour without encouraging harassment or mass reporting.")}\n\n${t("Join OpenPlay Network — a community for fair play and better matches:")} ${groupUrl}`
     : "";
 
   reportText.classList.toggle("empty", !hasSelection);
