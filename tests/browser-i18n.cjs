@@ -1,6 +1,6 @@
 const {chromium}=require(process.env.OPN_PLAYWRIGHT_MODULE || 'playwright-core');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const languages=['es','en','pt','fr','de','ru','zh-CN'];
+const languages=['es','en','pt','fr','de','ru','zh-CN','ja','tr'];
 fs.mkdirSync('.qa', {recursive:true});
 (async()=>{
  const executablePath=process.env.OPN_BROWSER_PATH || (process.platform==='win32' ? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' : undefined);
@@ -21,7 +21,7 @@ fs.mkdirSync('.qa', {recursive:true});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto('https://opn.test/');
   assert.equal(await page.locator('html').getAttribute('lang'),'es');checks++;
-  assert.equal(await page.locator('.language-flag').count(),7);checks++;
+  assert.equal(await page.locator('.language-flag').count(),languages.length);checks++;
   await page.click('[data-category="wallhack"]');
   await page.click('[data-category="harassment"]');
   await page.selectOption('.category-item:has([data-category="wallhack"]) select','confirmed');
@@ -138,14 +138,15 @@ fs.mkdirSync('.qa', {recursive:true});
   assert.equal(await page.inputValue('#steamPlayerCategory'),'They are cheating in a game');checks++;
   const playerCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['They are cheating in a game']);
   assert((await page.locator('#steamPlayerDraft').inputValue()).includes(playerCategoryLabel));checks++;
-  await page.locator('#steamCommentCategory').selectOption('Threats or encouragement of violence');
-  const commentCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['Threats or encouragement of violence']);
-  assert((await page.locator('#steamCommentDraft').inputValue()).includes(commentCategoryLabel));checks++;
+  await page.locator('#steamCommentCategory').selectOption('violence');
+  const content=await page.evaluate(()=>({lang:document.documentElement.lang,label:t('Promoting violence'),help:document.querySelector('#steamCommentHelp').textContent,first:document.querySelector('#steamCommentCategory').options[1].textContent,selected:document.querySelector('#steamCommentCategory').selectedOptions[0].textContent,order:steamContentOrder[opnI18n.language]}));
+  assert((await page.locator('#steamCommentDraft').inputValue()).includes(content.label));checks++;
+  assert.equal(content.selected,`${content.order.indexOf('violence')+1}. ${content.label}`);assert(content.help.length>20);checks++;
   await page.locator('#copySteamCommentDraft').click();assert.equal(await page.evaluate(()=>window.copied.at(-1)),await page.locator('#steamCommentDraft').inputValue());checks++;
   for(const width of [360,1280]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;await page.screenshot({path:`.qa/guide-${width}.png`,fullPage:true});}
   await page.goto('https://opn.test/');assert.equal(await page.locator('html').getAttribute('lang'),'fr');checks++;
-  const detect=await page.evaluate(()=>['es-MX','en-GB','pt-BR','fr-CA','de-DE','ru-RU','zh','zh-CN','zh-SG','zh-Hans','zh-Hans-CN','it-IT'].map(opnI18n.resolveLanguage));
-  assert.deepEqual(detect,['es','en','pt','fr','de','ru','zh-CN','zh-CN','zh-CN','zh-CN','zh-CN',null]);checks++;
+  const detect=await page.evaluate(()=>['es-MX','en-GB','pt-BR','fr-CA','de-DE','ru-RU','zh','zh-CN','zh-SG','zh-Hans','zh-Hans-CN','ja-JP','tr-TR','it-IT'].map(opnI18n.resolveLanguage));
+  assert.deepEqual(detect,['es','en','pt','fr','de','ru','zh-CN','zh-CN','zh-CN','zh-CN','zh-CN','ja','tr',null]);checks++;
   await page.evaluate(()=>{localStorage.clear();Object.defineProperty(navigator,'languages',{value:['it-IT'],configurable:true});});
   await context.addInitScript(()=>{Object.defineProperty(navigator,'languages',{value:['it-IT'],configurable:true});});
   await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),'es');checks++;

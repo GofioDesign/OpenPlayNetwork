@@ -1,6 +1,6 @@
 /* Shared, synchronous localization: works from file:// and on any static host. */
 const opnI18n = (() => {
-  const languageNames = { es: 'Español (ES)', en: 'English (EN)', pt: 'Português (PT)', fr: 'Français (FR)', de: 'Deutsch (DE)', ru: 'Русский (RU)', 'zh-CN': '简体中文 (ZH-CN)' };
+  const languageNames = { es: 'Español (ES)', en: 'English (EN)', pt: 'Português (PT)', fr: 'Français (FR)', de: 'Deutsch (DE)', ru: 'Русский (RU)', 'zh-CN': '简体中文 (ZH-CN)', ja: '日本語 (JA)', tr: 'Türkçe (TR)' };
   const storageKey = 'opnLanguage';
   function resolveLanguage(value) {
     const tag = String(value || '').toLowerCase().replace(/_/g, '-');
@@ -80,7 +80,7 @@ const opnI18n = (() => {
       const form = new Intl.PluralRules('ru').select(count);
       return `${count} ${{ one: 'профиль', few: 'профиля', many: 'профилей', other: 'профиля' }[form]}`;
     }
-    return `${count}${language === 'zh-CN' ? '' : ' '}${translate(count === 1 ? 'profile' : 'profiles')}`;
+    return `${count}${['zh-CN', 'ja'].includes(language) ? '' : ' '}${translate(count === 1 ? 'profile' : 'profiles')}`;
   }
   renderStatic();
   return { translate, translateData, resolveLanguage, setLanguage, profileCount, onChange(callback) { listeners.push(callback); }, get language() { return language; } };
