@@ -261,8 +261,17 @@ const steamCommentDraft = document.querySelector("#steamCommentDraft");
 const copySteamPlayerDraft = document.querySelector("#copySteamPlayerDraft");
 const copySteamCommentDraft = document.querySelector("#copySteamCommentDraft");
 function updateSteamReportGuides() {
+  // Fill the draft from the selected behaviours: those matching the chosen category, then the rest as related observations.
+  const selected = [...categoryButtons].map(button => button.dataset.category).filter(id => selectedCategories.has(id));
+  const matching = selected.filter(id => (profileRule(id)?.route || gameRoute) === steamPlayerCategory.value);
+  const related = selected.filter(id => !matching.includes(id));
   steamPlayerDraft.value = steamPlayerCategory.value
-    ? `${t("I am reporting this Steam profile for: {category}.", { category: t(steamPlayerCategory.value) })}\n\n${t("Relevant details: [describe what happened, when and where; include match or content links if available].")}\n\n${t("Other related observations (if relevant): [briefly mention additional evidence].")}`
+    ? [
+      t("I am reporting this Steam profile for: {category}.", { category: t(steamPlayerCategory.value) }),
+      matching.length ? t("Observed behaviour: {list}.", { list: labelWithEvidence(matching) }) : "",
+      t("Relevant details: [describe what happened, when and where; include match or content links if available]."),
+      related.length ? t("Other related observations: {list}.", { list: labelWithEvidence(related) }) : t("Other related observations (if relevant): [briefly mention additional evidence]."),
+    ].filter(Boolean).join("\n\n")
     : "";
   steamCommentDraft.value = steamCommentCategory.value
     ? `${t("I am reporting this specific comment for: {category}.", { category: t(steamCommentCategory.value) })}\n\n${t("Comment: [quote the relevant wording exactly].")}\n\n${t("Context: [briefly explain who or what it targets and where it appears; include the thread URL if available].")}`
@@ -616,27 +625,98 @@ const localStatus = document.querySelector("#recordStatus");
 const applyRoute = document.querySelector("#applyRoute");
 const gameRoute = "Report in the game";
 let suggestion = "";
+let guidedProfile = null;
+let manualSteamCategory = false;
+let guidedTextCopied = false;
 let saving = false;
+
+const steamRoutes = {
+  cheating: "They are cheating in a game",
+  harassment: "They are harassing me or someone I know",
+  avatar: "They have an inappropriate avatar image",
+  name: "They have an inappropriate profile name",
+};
+// OPN's own guidance, not a Valve ranking. Severity decides only between equal evidence levels;
+// in-game behaviours (griefing, matchmaking) have no profile category and never take the one profile report.
+const profileRouteRules = {
+  harassment: { route: steamRoutes.harassment, severity: 4, why: "Harassment targets a person directly, and Steam's harassment option is the profile category that covers it." },
+  cheating: { route: steamRoutes.cheating, severity: 3, why: "Cheating or automation affects every match this account plays, and Steam has a dedicated route for it." },
+  abusiveCommunication: { route: steamRoutes.harassment, severity: 2, why: "Abusive messages aimed at players fit Steam's harassment option better than any other profile category." },
+  improperImage: { route: steamRoutes.avatar, severity: 2, why: "The avatar is visible on the profile, so Steam can review it directly." },
+  improperNickname: { route: steamRoutes.name, severity: 1, why: "The profile name is visible on the profile, so Steam can review it directly." },
+};
+
+function profileRule(category) {
+  if (profileRouteRules[category]) return profileRouteRules[category];
+  const area = document.querySelector('[data-category="' + category + '"]').dataset.area;
+  return ["cheating", "automation"].includes(area) ? profileRouteRules.cheating : null;
+}
+
+function labelWithEvidence(categories) {
+  return categories.map(id => categoryHelp[id].name + " (" + evidenceStatusText(id) + ")").join(", ");
+}
+
+// Pick the one profile category from the strongest single behaviour: confirmed evidence first, then severity.
+// Counting how many behaviours point to a category never changes the choice.
+function chooseProfileRoute(selected) {
+  const strength = id => (getEvidenceStatus(id) === "confirmed" ? 10 : 0) + profileRule(id).severity;
+  const ranked = selected.filter(profileRule).sort((a, b) => strength(b) - strength(a));
+  const main = ranked[0];
+  const route = main ? profileRule(main).route : gameRoute;
+  const coveredBy = id => (profileRule(id)?.route || gameRoute) === route;
+  return { main, route, covered: selected.filter(coveredBy), others: selected.filter(id => !coveredBy(id)) };
+}
+
+// The visible preferred order, built from the same rules the recommendation uses.
+function renderPriorityOrder(activeRoute, main) {
+  const steps = [
+    ["harassment", categoryHelp.harassment.name, profileRouteRules.harassment.route],
+    ["cheating", t("Cheating and automation"), profileRouteRules.cheating.route],
+    ["abusiveCommunication", categoryHelp.abusiveCommunication.name, profileRouteRules.abusiveCommunication.route],
+    ["improperImage", categoryHelp.improperImage.name, profileRouteRules.improperImage.route],
+    ["improperNickname", categoryHelp.improperNickname.name, profileRouteRules.improperNickname.route],
+    ["inGame", t("Griefing, AFK and matchmaking abuse"), gameRoute],
+  ];
+  const mainStep = !main ? "inGame" : profileRouteRules[main] ? main : "cheating";
+  document.querySelector("#opnPriority").replaceChildren(...steps.map(([id, behaviour, route]) => {
+    const item = document.createElement("li");
+    item.textContent = behaviour + " → " + t(route);
+    if (id === mainStep && route === activeRoute) {
+      item.className = "active";
+      item.setAttribute("aria-current", "true");
+    }
+    return item;
+  }));
+}
+
+function setAdviceLine(id, key, categories) {
+  const line = document.querySelector(id);
+  line.hidden = !categories.length;
+  line.textContent = categories.length ? t(key, { list: labelWithEvidence(categories) }) : "";
+}
 
 function recommendRoute(selected) {
   document.querySelector("#opnAdvice").hidden = !selected.length;
   localButton.disabled = saving || !selected.length;
   if (!selected.length) return;
-  const priority = new Map([
-    ["harassment", "They are harassing me or someone I know"],
-    ["abusiveCommunication", "They are harassing me or someone I know"],
-    ["improperImage", "They have an inappropriate avatar image"],
-    ["improperNickname", "They have an inappropriate profile name"]
-  ]);
-  const confirmed = selected.filter(id => getEvidenceStatus(id) === "confirmed");
-  const pool = confirmed.length ? confirmed : selected;
-  const main = [...priority.keys()].find(id => pool.includes(id)) || pool[0];
-  const area = document.querySelector('[data-category="' + main + '"]').dataset.area;
-  suggestion = priority.get(main) || (["cheating", "automation"].includes(area)
-    ? "They are cheating in a game" : gameRoute);
-  document.querySelector("#opnReason").textContent =
-    t(suggestion) + " · " + categoryHelp[main].name + " (" + evidenceStatusText(main) + ")";
-  applyRoute.hidden = suggestion === gameRoute;
+  const { main, route, covered, others } = chooseProfileRoute(selected);
+  suggestion = route;
+  document.querySelector("#opnReason").textContent = t(route);
+  const anyConfirmed = selected.some(id => getEvidenceStatus(id) === "confirmed");
+  let why;
+  if (!main) why = t("None of the selected behaviours matches a Steam profile category. Report them in the game instead of labelling them as harassment.");
+  else if (getEvidenceStatus(main) === "confirmed") why = t(profileRule(main).why) + " " + t("{name} is your strongest evidence: it is marked as confirmed.", { name: categoryHelp[main].name });
+  else if (anyConfirmed) why = t(profileRule(main).why) + " " + t("Your confirmed behaviours have no profile category, so they belong in the in-game report.");
+  else why = t(profileRule(main).why) + " " + t("All selected behaviours are suspected, so OPN chose the most serious one: {name}.", { name: categoryHelp[main].name });
+  document.querySelector("#opnWhy").textContent = why;
+  setAdviceLine("#opnCovered", main ? "Covered by this category: {list}." : "Report in the game: {list}.", covered);
+  const mention = others.filter(id => profileRule(id));
+  setAdviceLine("#opnMention", "Mention in the description: {list}.", mention);
+  setAdviceLine("#opnInGame", "Also report in the game: {list}.", others.filter(id => !profileRule(id)));
+  applyRoute.hidden = route === gameRoute;
+  renderPriorityOrder(route, main);
+  // In the guided report, follow the recommendation until the person picks a category themselves.
+  if (guidedProfile && !manualSteamCategory) steamPlayerCategory.value = route === gameRoute ? "" : route;
 }
 
 applyRoute.addEventListener("click", () => {
@@ -777,7 +857,7 @@ localButton.onclick = async () => {
     };
     await resolveProfile(record);
     await reportStore("readwrite", store => store.add(record));
-    input.value = "";
+    input.value = guidedProfile ? guidedProfile.profileUrl : "";
     localStatus.textContent = "✓ " + (record.steamId64 || t("SteamID64 pending"));
     await renderReports();
   } catch { storageError(); }
@@ -810,6 +890,7 @@ function updateOutput() {
   const hasSelection = selected.length > 0;
 
   recommendRoute(selected);
+  updateSteamReportGuides();
   renderEvidenceControls();
   reportText.value = composePrivateReport(selected);
 
@@ -830,6 +911,7 @@ function updateOutput() {
   }
 
   updateBotProfileInput();
+  updateGuided();
   fitTextareaToContent(reportText);
   fitTextareaToContent(commentText);
   updateJumpToOutput(selected.length);
@@ -875,6 +957,8 @@ function toggleCategory(category) {
 
 function clearSelection() {
   selectedCategories.clear();
+  manualSteamCategory = false;
+  guidedTextCopied = false;
   evidenceStatusByCategory.clear();
   botProfileUrl.value = "";
   categoryButtons.forEach((button) => {
@@ -1079,9 +1163,17 @@ nativeShare.addEventListener("click", async () => {
 });
 
 
-steamPlayerCategory.addEventListener("change", updateSteamReportGuides);
+steamPlayerCategory.addEventListener("change", () => {
+  manualSteamCategory = Boolean(steamPlayerCategory.value);
+  updateSteamReportGuides();
+  updateGuided();
+});
 steamCommentCategory.addEventListener("change", updateSteamReportGuides);
-copySteamPlayerDraft.addEventListener("click", () => copyPlainText(steamPlayerDraft.value, t("Copied to clipboard")));
+copySteamPlayerDraft.addEventListener("click", () => {
+  copyPlainText(steamPlayerDraft.value, t("Copied to clipboard"));
+  guidedTextCopied = true;
+  updateGuided();
+});
 copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value, t("Copied to clipboard")));
 
 applyFilter("all");
@@ -1107,3 +1199,97 @@ opnI18n.onChange(() => {
   updateOutput();
   prepareShareOptions();
 });
+
+// Guided report: arrive with the reported player's profile link (form or ?player=) and follow one clean path.
+const playerStart = document.querySelector("#playerStart");
+const playerUrl = document.querySelector("#playerUrl");
+const playerStartError = document.querySelector("#playerStartError");
+const guidedBar = document.querySelector("#guidedBar");
+const guidedSubmit = document.querySelector("#guidedSubmit");
+const playerReportCard = document.querySelector("#playerReportCard");
+const playerReportHome = playerReportCard.parentNode;
+const playerReportNext = playerReportCard.nextElementSibling;
+
+function setGuidedUrl(profileUrl) {
+  const url = new URL(window.location.href);
+  if (profileUrl) url.searchParams.set("player", profileUrl); else url.searchParams.delete("player");
+  history.replaceState(null, "", url);
+}
+
+function startGuided(value, { scroll = true } = {}) {
+  const profile = parseSteamProfile(value || "");
+  if (!profile) {
+    playerStartError.textContent = t("Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.");
+    playerUrl.focus();
+    return false;
+  }
+  playerStartError.textContent = "";
+  guidedProfile = profile;
+  manualSteamCategory = false;
+  guidedTextCopied = false;
+  document.body.classList.add("guided");
+  guidedBar.hidden = false;
+  guidedSubmit.hidden = false;
+  document.querySelector("#opnAdvice").after(playerReportCard);
+  document.querySelector("#steamId64").value = profile.profileUrl;
+  for (const link of [document.querySelector("#guidedProfileLink"), document.querySelector("#guidedOpenProfile")]) link.href = profile.profileUrl;
+  document.querySelector("#guidedProfileLink").textContent = profile.steamId64 || profile.profileUrl.replace(/^https:\/\//, "");
+  setGuidedUrl(profile.profileUrl);
+  updateOutput();
+  if (scroll) guidedBar.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+}
+
+function exitGuided() {
+  guidedProfile = null;
+  document.body.classList.remove("guided");
+  guidedBar.hidden = true;
+  guidedSubmit.hidden = true;
+  playerReportHome.insertBefore(playerReportCard, playerReportNext);
+  document.querySelector("#steamId64").value = "";
+  setGuidedUrl(null);
+  updateOutput();
+  playerUrl.focus();
+}
+
+function updateGuided() {
+  if (!guidedProfile) return;
+  const hasSelection = selectedCategories.size > 0;
+  const inGameOnly = hasSelection && suggestion === gameRoute;
+  const states = {
+    behaviours: hasSelection,
+    category: hasSelection && (Boolean(steamPlayerCategory.value) || inGameOnly),
+    text: guidedTextCopied && Boolean(steamPlayerDraft.value),
+    submit: false,
+  };
+  const current = Object.keys(states).find(step => !states[step]);
+  guidedBar.querySelectorAll("[data-guided-step]").forEach(item => {
+    const step = item.dataset.guidedStep;
+    item.classList.toggle("done", states[step]);
+    item.classList.toggle("current", step === current);
+    if (step === current) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+  });
+  document.querySelector("#guidedChooseStep").textContent = steamPlayerCategory.value
+    ? t("Choose: {category}", { category: t(steamPlayerCategory.value) })
+    : inGameOnly
+      ? t("These behaviours have no profile category: report them in the game instead.")
+      : t("Choose the category recommended above.");
+}
+
+playerStart.addEventListener("submit", event => {
+  event.preventDefault();
+  startGuided(playerUrl.value);
+});
+playerUrl.addEventListener("input", () => { playerStartError.textContent = ""; });
+document.querySelector("#guidedExit").addEventListener("click", exitGuided);
+opnI18n.onChange(() => {
+  if (playerStartError.textContent) playerStartError.textContent = t("Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.");
+  updateGuided();
+});
+{
+  const incoming = new URLSearchParams(window.location.search).get("player");
+  if (incoming) {
+    playerUrl.value = incoming;
+    startGuided(incoming, { scroll: false });
+  }
+}

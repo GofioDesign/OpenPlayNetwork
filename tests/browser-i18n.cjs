@@ -40,7 +40,7 @@ fs.mkdirSync('.qa', {recursive:true});
   await saveProfile('https://steamcommunity.com/id/robin/?test');
   await page.waitForFunction(()=>document.querySelector('#recordCount').textContent==='1');
   await page.reload();
-  await page.click('.opn-records summary');
+  await page.click('.opn-records details:not(.opn-priority) summary');
   await page.waitForSelector('#recordList summary');
   assert((await page.textContent('#recordList')).includes(id));
   await page.click('[data-category="wallhack"]');
