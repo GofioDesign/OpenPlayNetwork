@@ -483,18 +483,9 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Если форма жалобы на профиль Steam позволяет отправить только одну жалобу, выберите единственную категорию, которая лучше всего соответствует наиболее веским доказательствам. Кратко укажите другие относящиеся к делу наблюдения в описании, а полную запись сохраните в OPN. Не отправляйте дублирующие или массовые жалобы.",
   "Steam category": "Категория Steam",
   "Choose the closest match": "Выберите наиболее подходящий вариант",
-  "Spam and harassment": "Спам и домогательства",
-  "Malicious activity": "Вредоносная деятельность",
   "They have an inappropriate avatar image": "У него неприемлемое изображение аватара",
   "They have an inappropriate profile name": "У него неприемлемое имя профиля",
   "They are posting inappropriate or offensive content": "Публикует неприемлемый или оскорбительный контент",
-  "They are sending unsolicited invitations, advertisements or links": "Рассылает нежелательные приглашения, рекламу или ссылки",
-  "They are harassing me or someone I know": "Преследует меня или знакомого мне человека",
-  "They are impersonating me or someone I know": "Выдаёт себя за меня или за знакомого мне человека",
-  "They are involved in item theft or scams": "Замешан в краже предметов или мошенничестве",
-  "They are trying to steal my account or information": "Пытается украсть мой аккаунт или информацию",
-  "Their account security appears to be compromised": "Похоже, безопасность его аккаунта нарушена",
-  "They are sending suspicious links": "Рассылает подозрительные ссылки",
   "They are cheating in a game": "Использует читы в игре",
   "Player report draft": "Черновик жалобы на профиль",
   "I am reporting this Steam profile for: {category}.": "Я сообщаю об этом профиле Steam по причине: {category}.",
@@ -605,5 +596,8 @@
   "Choose the category recommended above.": "Выберите категорию, рекомендованную выше.",
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Подготовьте общий текст жалобы со всеми замеченными нарушениями в OPN Report Kit.",
   "Open the Steam reporting guide with this category": "Открыть руководство по жалобам Steam с этой категорией",
-  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Какой способ жалобы Steam использовать для профиля игрока или отдельного комментария, с черновиком для каждой категории."
+  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Какой способ жалобы Steam использовать для профиля игрока или отдельного комментария, с черновиком для каждой категории.",
+  "They are spamming, bothering or harassing me": "Рассылает мне спам, донимает или преследует меня",
+  "They are involved in theft, scams, fraud or other malicious activity": "Замешан в краже, мошенничестве, обмане или другой злонамеренной деятельности",
+  "Option {number} of {total} in Steam's report menu": "Вариант {number} из {total} в меню жалоб Steam"
 }

@@ -482,18 +482,9 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.",
   "Steam category": "Steam category",
   "Choose the closest match": "Choose the closest match",
-  "Spam and harassment": "Spam and harassment",
-  "Malicious activity": "Malicious activity",
   "They have an inappropriate avatar image": "They have an inappropriate avatar image",
   "They have an inappropriate profile name": "They have an inappropriate profile name",
   "They are posting inappropriate or offensive content": "They are posting inappropriate or offensive content",
-  "They are sending unsolicited invitations, advertisements or links": "They are sending unsolicited invitations, advertisements or links",
-  "They are harassing me or someone I know": "They are harassing me or someone I know",
-  "They are impersonating me or someone I know": "They are impersonating me or someone I know",
-  "They are involved in item theft or scams": "They are involved in item theft or scams",
-  "They are trying to steal my account or information": "They are trying to steal my account or information",
-  "Their account security appears to be compromised": "Their account security appears to be compromised",
-  "They are sending suspicious links": "They are sending suspicious links",
   "They are cheating in a game": "They are cheating in a game",
   "Player report draft": "Player report draft",
   "I am reporting this Steam profile for: {category}.": "I am reporting this Steam profile for: {category}.",
@@ -605,5 +596,8 @@
   "Choose the category recommended above.": "Choose the category recommended above.",
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.",
   "Open the Steam reporting guide with this category": "Open the Steam reporting guide with this category",
-  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Which Steam report route to use for a player profile or a single comment, with a report draft for each category."
+  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.",
+  "They are spamming, bothering or harassing me": "They are spamming, bothering or harassing me",
+  "They are involved in theft, scams, fraud or other malicious activity": "They are involved in theft, scams, fraud or other malicious activity",
+  "Option {number} of {total} in Steam's report menu": "Option {number} of {total} in Steam's report menu"
 }

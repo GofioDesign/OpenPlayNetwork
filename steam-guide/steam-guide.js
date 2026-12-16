@@ -40,10 +40,19 @@ steamPlayerCategory.addEventListener("change", updateSteamReportGuides);
 steamCommentCategory.addEventListener("change", updateSteamReportGuides);
 copySteamPlayerDraft.addEventListener("click", () => copyPlainText(steamPlayerDraft.value));
 copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value));
+// Number the profile options as Steam shows them (1 to 6), in the current language.
+function numberSteamMenu() {
+  [...steamPlayerCategory.options].forEach((option, index) => {
+    if (option.value) option.textContent = `${index}. ${t(option.value)}`;
+  });
+}
+
 opnI18n.onChange(() => {
+  numberSteamMenu();
   clearTimeout(toastTimer);
   toast.classList.remove("show");
-  updateSteamReportGuides();
+  numberSteamMenu();
+updateSteamReportGuides();
 });
 
 // The Report Kit links here with ?category=<Steam option> to preselect its recommendation.
@@ -51,4 +60,5 @@ opnI18n.onChange(() => {
   const requested = new URLSearchParams(window.location.search).get("category");
   if ([...steamPlayerCategory.options].some(option => option.value && option.value === requested)) steamPlayerCategory.value = requested;
 }
+numberSteamMenu();
 updateSteamReportGuides();
