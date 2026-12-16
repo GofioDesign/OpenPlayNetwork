@@ -79,4 +79,17 @@ assert(html.includes('value="boosting report"'));
 assert(report.includes('https://gofiodesign.eu/OpenPlayNetwork/'));
 for (const file of ['index.html', 'script.js', 'kudos/index.html']) assert(!read(file).includes('gofiodesign.github.io'));
 for (const language of languages) assert(fs.existsSync(path.join(root, 'assets', 'flags', language + '.svg')));
+// Every visible static text node must have a catalog entry, or it stays English in every language.
+const staticTextAllowlist = new Set(['OPEN PLAY NETWORK', 'OPN · Open Play Network', 'WhatsApp', 'Telegram', 'Reddit', 'X', 'DISCORD', 'Report Kit', '0 profiles']);
+const untranslatedStatic = [];
+for (const file of ['index.html', 'kudos/index.html']) {
+  const body = read(file).split(/<body[^>]*>/)[1].replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, '');
+  for (const [, raw] of body.matchAll(/>([^<]+)</g)) {
+    const text = raw.trim().replace(/&amp;/g, '&');
+    if (!text || !/\p{L}{2}/u.test(text) || staticTextAllowlist.has(text) || /^[A-Z+!]{2,5}$/.test(text)) continue;
+    if (!Object.hasOwn(catalogs.en, text)) untranslatedStatic.push(`${file}: ${text}`);
+  }
+}
+assert.deepEqual(untranslatedStatic, [], 'Static text without a catalog entry');
+
 console.log(`PASS: ${keys.length} strings × 7 languages; 28 report categories; 19 Kudos qualities × 6 ratings; exact email route and base URL.`);

@@ -563,5 +563,6 @@
   "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.",
   "SteamID64 pending": "SteamID64 pending",
   "For custom URLs, OPN sends only the alias to the resolver and Steam.": "For custom URLs, OPN sends only the alias to the resolver and Steam.",
-  "Open Steam XML and paste the steamID64 value": "Open Steam XML and paste the steamID64 value"
+  "Open Steam XML and paste the steamID64 value": "Open Steam XML and paste the steamID64 value",
+  "Go to your text": "Go to your text"
 }

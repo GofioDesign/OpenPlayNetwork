@@ -563,5 +563,6 @@
   "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "优先考虑已确认的事件。同等情况下，依次优先考虑骚扰、个人资料和游戏行为。",
   "SteamID64 pending": "待获取 SteamID64",
   "For custom URLs, OPN sends only the alias to the resolver and Steam.": "使用自定义网址时，仅向查询服务和 Steam 发送别名。",
-  "Open Steam XML and paste the steamID64 value": "打开 Steam XML 并粘贴 steamID64 的值"
+  "Open Steam XML and paste the steamID64 value": "打开 Steam XML 并粘贴 steamID64 的值",
+  "Go to your text": "前往你的文本"
 }

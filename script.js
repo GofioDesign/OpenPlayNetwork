@@ -830,6 +830,31 @@ function updateOutput() {
   }
 
   updateBotProfileInput();
+  fitTextareaToContent(reportText);
+  fitTextareaToContent(commentText);
+  updateJumpToOutput(selected.length);
+}
+
+// Grow generated text to show it in full, up to a readable maximum; CSS keeps the minimum height.
+function fitTextareaToContent(textarea) {
+  textarea.style.height = "";
+  if (!textarea.value) return;
+  const maximum = Math.round(window.innerHeight * 0.6);
+  textarea.style.height = `${Math.min(textarea.scrollHeight + 2, maximum)}px`;
+}
+
+const jumpToOutput = document.querySelector("#jumpToOutput");
+const outputPanel = document.querySelector("#yourText");
+let outputPanelVisible = false;
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    outputPanelVisible = entry.isIntersecting;
+    updateJumpToOutput(selectedCategories.size);
+  }).observe(outputPanel);
+}
+function updateJumpToOutput(count) {
+  jumpToOutput.querySelector(".jump-count").textContent = String(count);
+  jumpToOutput.hidden = count === 0 || outputPanelVisible;
 }
 
 function toggleCategory(category) {
@@ -1029,14 +1054,9 @@ document.querySelectorAll("[data-bot-copy]").forEach((button) => {
 
 clearButton.addEventListener("click", clearSelection);
 
+// Mouse shortcut only: the Copy button inside each card is the keyboard and screen-reader control.
 copyCards.forEach((card) => {
   card.addEventListener("click", () => copyContent(card.dataset.copyTarget));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      copyContent(card.dataset.copyTarget);
-    }
-  });
 });
 
 document.querySelectorAll(".copy-button").forEach((button) => {
@@ -1061,8 +1081,8 @@ nativeShare.addEventListener("click", async () => {
 
 steamPlayerCategory.addEventListener("change", updateSteamReportGuides);
 steamCommentCategory.addEventListener("change", updateSteamReportGuides);
-copySteamPlayerDraft.addEventListener("click", () => copyPlainText(steamPlayerDraft.value, t("Copy player report draft")));
-copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value, t("Copy comment report draft")));
+copySteamPlayerDraft.addEventListener("click", () => copyPlainText(steamPlayerDraft.value, t("Copied to clipboard")));
+copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value, t("Copied to clipboard")));
 
 applyFilter("all");
 renderBotDailyEntries();

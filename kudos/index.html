@@ -20,8 +20,8 @@
     <meta name="twitter:image:alt" content="OPN Player Feedback - Give fair, specific feedback on Steam." />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/kudos/" />
     <link rel="icon" href="../assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="../styles.css?v=20261124.1" />
-    <link rel="stylesheet" href="kudos.css?v=20261124.1" />
+    <link rel="stylesheet" href="../styles.css?v=20261216.1" />
+    <link rel="stylesheet" href="kudos.css?v=20261216.1" />
     <title>OPN Player Feedback</title>
   </head>
   <body class="kudos-page">
@@ -85,7 +85,7 @@
           </button>
         </div>
 
-        <div class="copy-panel">
+        <div class="copy-panel" id="yourText" tabindex="-1">
           <div class="section-heading">
             <span class="step">02</span>
             <div>
@@ -94,7 +94,7 @@
             </div>
           </div>
 
-          <article class="copy-card kudos-copy-card" id="kudosCopyCard" tabindex="0" role="button" aria-label="Copy Steam profile feedback" aria-disabled="true">
+          <article class="copy-card kudos-copy-card" id="kudosCopyCard" aria-disabled="true">
             <div class="card-header">
               <div>
                 <span class="card-kicker public">PUBLIC</span>
@@ -149,14 +149,20 @@
       <span>Fair feedback is specific, proportionate and based on observation.</span>
     </footer>
 
+    <a class="jump-to-output" id="jumpToOutput" href="#yourText" hidden>
+      <span class="jump-count">0</span>
+      <span>Go to your text</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
+
     <div class="toast" role="status" aria-live="polite" aria-atomic="true">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
       <span>Feedback copied</span>
     </div>
 
-    <script src="../locales.js?v=20261124.2"></script>
+    <script src="../locales.js?v=20261216.1"></script>
     <script src="../i18n.js?v=20261124.1"></script>
-    <script src="kudos.js?v=20261124.1"></script>
+    <script src="kudos.js?v=20261216.1"></script>
   </body>
 </html>
 
