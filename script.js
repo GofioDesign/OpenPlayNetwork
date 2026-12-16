@@ -603,12 +603,24 @@ let guidedProfile = null;
 let guidedTextCopied = false;
 let saving = false;
 
+// Steam's profile report menu, in the order Steam shows it.
+const steamReportMenu = [
+  "They have an inappropriate avatar image",
+  "They have an inappropriate profile name",
+  "They are posting inappropriate or offensive content",
+  "They are spamming, bothering or harassing me",
+  "They are involved in theft, scams, fraud or other malicious activity",
+  "They are cheating in a game",
+];
 const steamRoutes = {
-  cheating: "They are cheating in a game",
-  harassment: "They are harassing me or someone I know",
-  avatar: "They have an inappropriate avatar image",
-  name: "They have an inappropriate profile name",
+  avatar: steamReportMenu[0],
+  name: steamReportMenu[1],
+  harassment: steamReportMenu[3],
+  cheating: steamReportMenu[5],
 };
+const steamMenuNumber = route => steamReportMenu.indexOf(route) + 1;
+// "4. They are spamming…" for a Steam option; in-game advice has no number.
+const steamOptionLabel = route => steamMenuNumber(route) ? steamMenuNumber(route) + ". " + t(route) : t(route);
 // OPN's own guidance, not a Valve ranking. Severity decides only between equal evidence levels;
 // in-game behaviours (griefing, matchmaking) have no profile category and never take the one profile report.
 const profileRouteRules = {
@@ -653,7 +665,7 @@ function renderPriorityOrder(activeRoute, main) {
   const mainStep = !main ? "inGame" : profileRouteRules[main] ? main : "cheating";
   document.querySelector("#opnPriority").replaceChildren(...steps.map(([id, behaviour, route]) => {
     const item = document.createElement("li");
-    item.textContent = behaviour + " → " + t(route);
+    item.textContent = behaviour + " → " + steamOptionLabel(route);
     if (id === mainStep && route === activeRoute) {
       item.className = "active";
       item.setAttribute("aria-current", "true");
@@ -674,7 +686,10 @@ function recommendRoute(selected) {
   if (!selected.length) return;
   const { main, route, covered, others } = chooseProfileRoute(selected);
   suggestion = route;
-  document.querySelector("#opnReason").textContent = t(route);
+  document.querySelector("#opnReason").textContent = steamOptionLabel(route);
+  const menuNote = document.querySelector("#opnMenuNumber");
+  menuNote.hidden = !steamMenuNumber(route);
+  menuNote.textContent = steamMenuNumber(route) ? t("Option {number} of {total} in Steam's report menu", { number: steamMenuNumber(route), total: steamReportMenu.length }) : "";
   const anyConfirmed = selected.some(id => getEvidenceStatus(id) === "confirmed");
   let why;
   if (!main) why = t("None of the selected behaviours matches a Steam profile category. Report them in the game instead of labelling them as harassment.");
@@ -1220,7 +1235,7 @@ function updateGuided() {
     if (step === current) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
   });
   document.querySelector("#guidedChooseStep").textContent = hasSelection && !inGameOnly
-    ? t("Choose: {category}", { category: t(suggestion) })
+    ? t("Choose: {category}", { category: steamOptionLabel(suggestion) })
     : inGameOnly
       ? t("These behaviours have no profile category: report them in the game instead.")
       : t("Choose the category recommended above.");
