@@ -261,8 +261,17 @@ const steamCommentDraft = document.querySelector("#steamCommentDraft");
 const copySteamPlayerDraft = document.querySelector("#copySteamPlayerDraft");
 const copySteamCommentDraft = document.querySelector("#copySteamCommentDraft");
 function updateSteamReportGuides() {
+  // Fill the draft from the selected behaviours: those matching the chosen category, then the rest as related observations.
+  const selected = [...categoryButtons].map(button => button.dataset.category).filter(id => selectedCategories.has(id));
+  const matching = selected.filter(id => (profileRule(id)?.route || gameRoute) === steamPlayerCategory.value);
+  const related = selected.filter(id => !matching.includes(id));
   steamPlayerDraft.value = steamPlayerCategory.value
-    ? `${t("I am reporting this Steam profile for: {category}.", { category: t(steamPlayerCategory.value) })}\n\n${t("Relevant details: [describe what happened, when and where; include match or content links if available].")}\n\n${t("Other related observations (if relevant): [briefly mention additional evidence].")}`
+    ? [
+      t("I am reporting this Steam profile for: {category}.", { category: t(steamPlayerCategory.value) }),
+      matching.length ? t("Observed behaviour: {list}.", { list: labelWithEvidence(matching) }) : "",
+      t("Relevant details: [describe what happened, when and where; include match or content links if available]."),
+      related.length ? t("Other related observations: {list}.", { list: labelWithEvidence(related) }) : t("Other related observations (if relevant): [briefly mention additional evidence]."),
+    ].filter(Boolean).join("\n\n")
     : "";
   steamCommentDraft.value = steamCommentCategory.value
     ? `${t("I am reporting this specific comment for: {category}.", { category: t(steamCommentCategory.value) })}\n\n${t("Comment: [quote the relevant wording exactly].")}\n\n${t("Context: [briefly explain who or what it targets and where it appears; include the thread URL if available].")}`
@@ -618,25 +627,91 @@ const gameRoute = "Report in the game";
 let suggestion = "";
 let saving = false;
 
+const steamRoutes = {
+  cheating: "They are cheating in a game",
+  harassment: "They are harassing me or someone I know",
+  avatar: "They have an inappropriate avatar image",
+  name: "They have an inappropriate profile name",
+};
+// OPN's own guidance, not a Valve ranking. Severity decides only between equal evidence levels;
+// in-game behaviours (griefing, matchmaking) have no profile category and never take the one profile report.
+const profileRouteRules = {
+  harassment: { route: steamRoutes.harassment, severity: 4, why: "Harassment targets a person directly, and Steam's harassment option is the profile category that covers it." },
+  cheating: { route: steamRoutes.cheating, severity: 3, why: "Cheating or automation affects every match this account plays, and Steam has a dedicated route for it." },
+  abusiveCommunication: { route: steamRoutes.harassment, severity: 2, why: "Abusive messages aimed at players fit Steam's harassment option better than any other profile category." },
+  improperImage: { route: steamRoutes.avatar, severity: 2, why: "The avatar is visible on the profile, so Steam can review it directly." },
+  improperNickname: { route: steamRoutes.name, severity: 1, why: "The profile name is visible on the profile, so Steam can review it directly." },
+};
+
+function profileRule(category) {
+  if (profileRouteRules[category]) return profileRouteRules[category];
+  const area = document.querySelector('[data-category="' + category + '"]').dataset.area;
+  return ["cheating", "automation"].includes(area) ? profileRouteRules.cheating : null;
+}
+
+function labelWithEvidence(categories) {
+  return categories.map(id => categoryHelp[id].name + " (" + evidenceStatusText(id) + ")").join(", ");
+}
+
+// Pick the one profile category from the strongest single behaviour: confirmed evidence first, then severity.
+// Counting how many behaviours point to a category never changes the choice.
+function chooseProfileRoute(selected) {
+  const strength = id => (getEvidenceStatus(id) === "confirmed" ? 10 : 0) + profileRule(id).severity;
+  const ranked = selected.filter(profileRule).sort((a, b) => strength(b) - strength(a));
+  const main = ranked[0];
+  const route = main ? profileRule(main).route : gameRoute;
+  const coveredBy = id => (profileRule(id)?.route || gameRoute) === route;
+  return { main, route, covered: selected.filter(coveredBy), others: selected.filter(id => !coveredBy(id)) };
+}
+
+// The visible preferred order, built from the same rules the recommendation uses.
+function renderPriorityOrder(activeRoute, main) {
+  const steps = [
+    ["harassment", categoryHelp.harassment.name, profileRouteRules.harassment.route],
+    ["cheating", t("Cheating and automation"), profileRouteRules.cheating.route],
+    ["abusiveCommunication", categoryHelp.abusiveCommunication.name, profileRouteRules.abusiveCommunication.route],
+    ["improperImage", categoryHelp.improperImage.name, profileRouteRules.improperImage.route],
+    ["improperNickname", categoryHelp.improperNickname.name, profileRouteRules.improperNickname.route],
+    ["inGame", t("Griefing, AFK and matchmaking abuse"), gameRoute],
+  ];
+  const mainStep = !main ? "inGame" : profileRouteRules[main] ? main : "cheating";
+  document.querySelector("#opnPriority").replaceChildren(...steps.map(([id, behaviour, route]) => {
+    const item = document.createElement("li");
+    item.textContent = behaviour + " → " + t(route);
+    if (id === mainStep && route === activeRoute) {
+      item.className = "active";
+      item.setAttribute("aria-current", "true");
+    }
+    return item;
+  }));
+}
+
+function setAdviceLine(id, key, categories) {
+  const line = document.querySelector(id);
+  line.hidden = !categories.length;
+  line.textContent = categories.length ? t(key, { list: labelWithEvidence(categories) }) : "";
+}
+
 function recommendRoute(selected) {
   document.querySelector("#opnAdvice").hidden = !selected.length;
   localButton.disabled = saving || !selected.length;
   if (!selected.length) return;
-  const priority = new Map([
-    ["harassment", "They are harassing me or someone I know"],
-    ["abusiveCommunication", "They are harassing me or someone I know"],
-    ["improperImage", "They have an inappropriate avatar image"],
-    ["improperNickname", "They have an inappropriate profile name"]
-  ]);
-  const confirmed = selected.filter(id => getEvidenceStatus(id) === "confirmed");
-  const pool = confirmed.length ? confirmed : selected;
-  const main = [...priority.keys()].find(id => pool.includes(id)) || pool[0];
-  const area = document.querySelector('[data-category="' + main + '"]').dataset.area;
-  suggestion = priority.get(main) || (["cheating", "automation"].includes(area)
-    ? "They are cheating in a game" : gameRoute);
-  document.querySelector("#opnReason").textContent =
-    t(suggestion) + " · " + categoryHelp[main].name + " (" + evidenceStatusText(main) + ")";
-  applyRoute.hidden = suggestion === gameRoute;
+  const { main, route, covered, others } = chooseProfileRoute(selected);
+  suggestion = route;
+  document.querySelector("#opnReason").textContent = t(route);
+  const anyConfirmed = selected.some(id => getEvidenceStatus(id) === "confirmed");
+  let why;
+  if (!main) why = t("None of the selected behaviours matches a Steam profile category. Report them in the game instead of labelling them as harassment.");
+  else if (getEvidenceStatus(main) === "confirmed") why = t(profileRule(main).why) + " " + t("{name} is your strongest evidence: it is marked as confirmed.", { name: categoryHelp[main].name });
+  else if (anyConfirmed) why = t(profileRule(main).why) + " " + t("Your confirmed behaviours have no profile category, so they belong in the in-game report.");
+  else why = t(profileRule(main).why) + " " + t("All selected behaviours are suspected, so OPN chose the most serious one: {name}.", { name: categoryHelp[main].name });
+  document.querySelector("#opnWhy").textContent = why;
+  setAdviceLine("#opnCovered", main ? "Covered by this category: {list}." : "Report in the game: {list}.", covered);
+  const mention = others.filter(id => profileRule(id));
+  setAdviceLine("#opnMention", "Mention in the description: {list}.", mention);
+  setAdviceLine("#opnInGame", "Also report in the game: {list}.", others.filter(id => !profileRule(id)));
+  applyRoute.hidden = route === gameRoute;
+  renderPriorityOrder(route, main);
 }
 
 applyRoute.addEventListener("click", () => {
@@ -810,6 +885,7 @@ function updateOutput() {
   const hasSelection = selected.length > 0;
 
   recommendRoute(selected);
+  updateSteamReportGuides();
   renderEvidenceControls();
   reportText.value = composePrivateReport(selected);
 

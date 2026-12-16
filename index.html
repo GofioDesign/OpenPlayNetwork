@@ -23,7 +23,7 @@
     <meta name="twitter:image:alt" content="OPN Report Kit - Write clear, factual reports for Steam." />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
     <link rel="icon" href="assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20261216.1" />
+    <link rel="stylesheet" href="styles.css?v=20261216.2" />
     <title>OPN Report Kit</title>
   </head>
   <body>
@@ -249,8 +249,18 @@
 
           <aside class="steam-guide-card opn-records" id="opnAdvice" hidden>
             <h3>OPN suggestion</h3>
+            <span class="steam-guide-kicker">Main Steam profile category</span>
             <strong id="opnReason" role="status"></strong>
-            <small>Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.</small>
+            <p id="opnWhy"></p>
+            <p id="opnCovered" hidden></p>
+            <p id="opnMention" hidden></p>
+            <p id="opnInGame" hidden></p>
+            <details class="opn-priority">
+              <summary>Preferred order of reports</summary>
+              <p>Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:</p>
+              <ol id="opnPriority"></ol>
+              <small>OPN guidance, not a Valve ranking: confirmed evidence comes first, then the most serious behaviour. Selecting more behaviours of the same kind does not change the choice.</small>
+            </details>
             <button type="button" id="applyRoute">Use this category</button>
           </aside>
           <section class="steam-guide-card opn-records">
@@ -443,9 +453,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261216.1"></script>
+    <script src="locales.js?v=20261216.2"></script>
     <script src="i18n.js?v=20261215.2"></script>
-    <script src="script.js?v=20261216.1"></script>
+    <script src="script.js?v=20261216.2"></script>
   </body>
 </html>
 

@@ -724,7 +724,7 @@ footer {
 .steam-guide-card { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(5, 11, 22, .55); }
 .steam-guide-card h3 { margin: 0; font-size: 1rem; }
 .steam-guide-card p, .steam-guide-card small { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
-.steam-guide-kicker { color: var(--cyan); font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+.steam-guide-kicker { color: var(--cyan); text-transform: uppercase; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
 .steam-guide-card label { margin-top: 5px; color: #b9c9dc; font-size: .72rem; font-weight: 750; }
 .steam-guide-card select, .steam-guide-card textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #070f1d; color: var(--text); font: inherit; }
 .steam-guide-card select { min-height: 44px; padding: 10px 12px; }
@@ -810,3 +810,10 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .copy-panel > .copy-card textarea { transition: none; }
 }
+
+/* Recommended Steam category: visible preferred order */
+.opn-priority { margin-top: 4px; }
+.opn-priority summary { color: var(--cyan); font-size: .8rem; font-weight: 750; }
+.opn-priority ol { margin: 8px 0; padding-left: 1.4em; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.opn-priority li.active { color: var(--text); font-weight: 750; }
+.opn-priority li.active::marker { color: var(--cyan); }
