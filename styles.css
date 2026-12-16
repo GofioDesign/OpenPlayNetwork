@@ -724,7 +724,7 @@ footer {
 .steam-guide-card { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(5, 11, 22, .55); }
 .steam-guide-card h3 { margin: 0; font-size: 1rem; }
 .steam-guide-card p, .steam-guide-card small { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
-.steam-guide-kicker { color: var(--cyan); font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+.steam-guide-kicker { color: var(--cyan); text-transform: uppercase; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
 .steam-guide-card label { margin-top: 5px; color: #b9c9dc; font-size: .72rem; font-weight: 750; }
 .steam-guide-card select, .steam-guide-card textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #070f1d; color: var(--text); font: inherit; }
 .steam-guide-card select { min-height: 44px; padding: 10px 12px; }
@@ -810,3 +810,49 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .copy-panel > .copy-card textarea { transition: none; }
 }
+
+/* Recommended Steam category: visible preferred order */
+.opn-priority { margin-top: 4px; }
+.opn-priority summary { color: var(--cyan); font-size: .8rem; font-weight: 750; }
+.opn-priority ol { margin: 8px 0; padding-left: 1.4em; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.opn-priority li.active { color: var(--text); font-weight: 750; }
+.opn-priority li.active::marker { color: var(--cyan); }
+
+/* Guided report: start from the reported player's profile link */
+.player-start { display: grid; gap: 8px; margin-top: 26px; padding: 18px; border: 1px solid var(--line-strong); border-radius: 16px; background: rgba(5, 11, 22, .7); }
+.player-start label { color: var(--text); font-size: .9rem; font-weight: 750; }
+.player-start-row { display: flex; gap: 10px; }
+.player-start input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #070f1d; color: var(--text); font: inherit; }
+.player-start button, .guided-bar button { min-height: 46px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(36, 198, 255, .14); color: #bfeeff; font: inherit; font-weight: 750; cursor: pointer; }
+.player-start small { color: var(--muted); font-size: .78rem; line-height: 1.5; }
+.player-start-error { color: #ff9b9b; font-size: .8rem; }
+.player-start-error:empty { display: none; }
+@media (max-width: 560px) { .player-start-row { flex-direction: column; } }
+
+.guided-bar { position: sticky; top: 0; z-index: 20; display: grid; gap: 12px; margin: 0 0 28px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 16px; background: rgba(3, 7, 17, .94); backdrop-filter: blur(10px); }
+.guided-bar[hidden] { display: none; }
+.guided-player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.guided-player a { min-width: 0; color: var(--text); font-weight: 750; overflow-wrap: anywhere; }
+.guided-player button { min-height: 36px; margin-left: auto; padding: 6px 12px; font-size: .78rem; }
+.guided-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: guided; }
+.guided-steps li { counter-increment: guided; }
+.guided-steps a { display: flex; align-items: center; gap: 8px; height: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
+.guided-steps a::before { content: counter(guided); display: grid; flex: 0 0 22px; height: 22px; place-items: center; border-radius: 50%; background: rgba(120, 181, 255, .12); font-size: .72rem; }
+.guided-steps li.done a { color: var(--success); }
+.guided-steps li.done a::before { content: "✓"; background: rgba(53, 229, 173, .16); }
+.guided-steps li.current a { border-color: var(--line-strong); color: var(--text); }
+.guided-steps li.current a::before { background: var(--cyan); color: #031020; }
+@media (max-width: 760px) { .guided-bar { position: static; } .guided-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+body.guided .intro, body.guided .share-section { display: none; }
+.guided-submit { margin-bottom: 16px; }
+.guided-submit[hidden] { display: none; }
+.guided-submit ol { display: grid; gap: 6px; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.guided-submit a { color: var(--cyan); font-weight: 750; }
+:where(#categoryPanel, #opnAdvice, #reportCard, #guidedSubmit) { scroll-margin-top: 150px; }
+.advice-guide-link { display: block; padding: 11px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--cyan); font-size: .86rem; font-weight: 700; text-align: center; text-decoration: none; }
+.advice-guide-link:hover { background: var(--surface-hover); }
+.advice-guide-link[hidden] { display: none; }
+.steam-guide-page .steam-report-guide { margin-bottom: 48px; }
+.steam-guide-page .report-route-note { margin-top: 16px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.steam-guide-page .report-route-note a { color: var(--cyan); }

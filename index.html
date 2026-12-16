@@ -23,7 +23,7 @@
     <meta name="twitter:image:alt" content="OPN Report Kit - Write clear, factual reports for Steam." />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
     <link rel="icon" href="assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20261216.1" />
+    <link rel="stylesheet" href="styles.css?v=20261216.4" />
     <title>OPN Report Kit</title>
   </head>
   <body>
@@ -40,6 +40,7 @@
       </a>
       <nav class="header-actions" aria-label="Open Play Network tools">
         <a class="tool-link" href="kudos/">Player Feedback</a>
+        <a class="tool-link guide-link" href="steam-guide/">Steam reporting guide</a>
         <a class="group-link" href="https://steamcommunity.com/groups/OpenPlayNetwork" target="_blank" rel="noreferrer">
           Steam group
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
@@ -54,73 +55,34 @@
         <p>
           Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.
         </p>
+        <form class="player-start" id="playerStart" novalidate>
+          <label for="playerUrl">Reporting a player? Paste their Steam profile link</label>
+          <div class="player-start-row">
+            <input id="playerUrl" type="text" inputmode="url" placeholder="https://steamcommunity.com/id/… · SteamID64" maxlength="256" autocomplete="off" aria-describedby="playerStartHint">
+            <button type="submit">Start guided report</button>
+          </div>
+          <small id="playerStartHint">OPN walks you through it: what you saw, the right Steam category and the text to paste.</small>
+          <span class="player-start-error" id="playerStartError" role="alert"></span>
+        </form>
       </section>
 
+      <nav class="guided-bar" id="guidedBar" aria-label="Guided report" hidden>
+        <div class="guided-player">
+          <span class="steam-guide-kicker">Reporting</span>
+          <a id="guidedProfileLink" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" id="guidedExit">Exit guided report</button>
+        </div>
+        <ol class="guided-steps">
+          <li data-guided-step="behaviours"><a href="#categoryPanel">What did you see?</a></li>
+          <li data-guided-step="category"><a href="#opnAdvice">Main Steam category</a></li>
+          <li data-guided-step="text"><a href="#reportCard">Copy the report text</a></li>
+          <li data-guided-step="submit"><a href="#guidedSubmit">Submit on Steam</a></li>
+        </ol>
+      </nav>
 
-      <section class="steam-report-guide" aria-labelledby="steam-guide-title">
-        <div class="section-heading">
-          <span class="step">00</span>
-          <div><h2 id="steam-guide-title">Steam reporting guide</h2><p>Choose the correct route before preparing your report.</p></div>
-        </div>
-        <div class="steam-guide-grid">
-          <article class="steam-guide-card">
-            <h3>Player profile report</h3>
-            <span class="steam-guide-kicker">ONE PROFILE, ONE REPORT</span>
-            <p>When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.</p>
-<p>Open the player's profile, select the ... menu, choose Report Player, choose one category, add a brief factual description and submit. For cheating, use the dedicated cheating route.</p>
-            <small>AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.</small>
-            <label for="steamPlayerCategory">Steam category</label>
-            <select id="steamPlayerCategory">
-              <option value="">Choose the closest match</option>
-              <optgroup label="Profile content">
-                <option value="They have an inappropriate avatar image">They have an inappropriate avatar image</option>
-                <option value="They have an inappropriate profile name">They have an inappropriate profile name</option>
-                <option value="They are posting inappropriate or offensive content">They are posting inappropriate or offensive content</option>
-              </optgroup>
-              <optgroup label="Spam and harassment">
-                <option value="They are sending unsolicited invitations, advertisements or links">They are sending unsolicited invitations, advertisements or links</option>
-                <option value="They are harassing me or someone I know">They are harassing me or someone I know</option>
-              </optgroup>
-              <optgroup label="Malicious activity">
-                <option value="They are impersonating me or someone I know">They are impersonating me or someone I know</option>
-                <option value="They are involved in item theft or scams">They are involved in item theft or scams</option>
-                <option value="They are trying to steal my account or information">They are trying to steal my account or information</option>
-                <option value="Their account security appears to be compromised">Their account security appears to be compromised</option>
-                <option value="They are sending suspicious links">They are sending suspicious links</option>
-              </optgroup>
-              <optgroup label="Cheating"><option value="They are cheating in a game">They are cheating in a game</option></optgroup>
-            </select>
-            <label for="steamPlayerDraft">Player report draft</label>
-            <textarea id="steamPlayerDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
-            <button class="steam-copy-button" id="copySteamPlayerDraft" type="button" disabled>Copy player report draft</button>
-          </article>
-          <article class="steam-guide-card">
-            <h3>Comment report</h3>
-            <p>Report the specific comment or post using its own Report option where available. Keep the exact wording and enough thread context. A content report is separate from the profile report.</p>
-<p>Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.</p>
-            <label for="steamCommentCategory">Comment category</label>
-            <select id="steamCommentCategory">
-              <option value="">Choose the closest match</option>
-              <option value="Harassment or targeted abuse">Harassment or targeted abuse</option>
-              <option value="Threats or encouragement of violence">Threats or encouragement of violence</option>
-              <option value="Racism, xenophobia or discrimination">Racism, xenophobia or discrimination</option>
-              <option value="Sexual harassment or sexual content">Sexual harassment or sexual content</option>
-              <option value="Spam or unsolicited advertising">Spam or unsolicited advertising</option>
-              <option value="Scams, phishing or malicious links">Scams, phishing or malicious links</option>
-              <option value="Personal information or doxxing">Personal information or doxxing</option>
-              <option value="Trolling or deliberate provocation">Trolling or deliberate provocation</option>
-              <option value="Other inappropriate or offensive content">Other inappropriate or offensive content</option>
-            </select>
-            <label for="steamCommentDraft">Comment report draft</label>
-            <textarea id="steamCommentDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
-            <button class="steam-copy-button" id="copySteamCommentDraft" type="button" disabled>Copy comment report draft</button>
-            <small>This is an OPN classification aid, not a list of official Steam comment-report categories.</small>
-          </article>
-        </div>
-      </section>
 
       <section class="report-tool" aria-label="Report template generator">
-        <div class="category-panel">
+        <div class="category-panel" id="categoryPanel">
           <div class="section-heading">
             <span class="step">01</span>
             <div>
@@ -249,10 +211,31 @@
 
           <aside class="steam-guide-card opn-records" id="opnAdvice" hidden>
             <h3>OPN suggestion</h3>
+            <span class="steam-guide-kicker">Main Steam profile category</span>
             <strong id="opnReason" role="status"></strong>
-            <small>Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.</small>
-            <button type="button" id="applyRoute">Use this category</button>
+            <p id="opnWhy"></p>
+            <p id="opnCovered" hidden></p>
+            <p id="opnMention" hidden></p>
+            <p id="opnInGame" hidden></p>
+            <details class="opn-priority">
+              <summary>Preferred order of reports</summary>
+              <p>Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:</p>
+              <ol id="opnPriority"></ol>
+              <small>OPN guidance, not a Valve ranking: confirmed evidence comes first, then the most serious behaviour. Selecting more behaviours of the same kind does not change the choice.</small>
+            </details>
+            <a class="advice-guide-link" id="applyRoute" href="steam-guide/">Open the Steam reporting guide with this category</a>
           </aside>
+          <section class="steam-guide-card guided-submit" id="guidedSubmit" hidden>
+            <h3>Submit on Steam</h3>
+            <ol>
+              <li><a id="guidedOpenProfile" target="_blank" rel="noopener noreferrer">Open the player's Steam profile ↗</a></li>
+              <li>Select the ... menu and choose Report Player.</li>
+              <li id="guidedChooseStep"></li>
+              <li>Paste the copied report text and submit.</li>
+              <li>Save the report below to keep your own record.</li>
+            </ol>
+            <small>One report per profile. Do not submit duplicate or mass reports.</small>
+          </section>
           <section class="steam-guide-card opn-records">
             <label for="steamId64">Steam profile URL</label>
             <input id="steamId64" placeholder="https://steamcommunity.com/id/… · SteamID64" maxlength="256" autocomplete="off">
@@ -265,7 +248,7 @@
               <div id="recordList"></div>
             </details>
           </section>
-          <article class="copy-card" data-copy-target="reportText">
+          <article class="copy-card" id="reportCard" data-copy-target="reportText">
             <div class="card-header">
               <div>
                 <span class="card-kicker">PRIVATE</span>
@@ -443,9 +426,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261216.1"></script>
+    <script src="locales.js?v=20261216.4"></script>
     <script src="i18n.js?v=20261215.2"></script>
-    <script src="script.js?v=20261216.1"></script>
+    <script src="script.js?v=20261216.4"></script>
   </body>
 </html>
 

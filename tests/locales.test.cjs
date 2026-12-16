@@ -17,6 +17,8 @@ for (const language of languages) {
 }
 const report = read('script.js');
 const html = read('index.html');
+const guideHtml = read('steam-guide/index.html');
+const guideScript = read('steam-guide/steam-guide.js');
 const reportData = vm.runInNewContext(report.slice(0, report.indexOf('const reportSourceData')) + '\n({templates, categoryHelp})');
 const kudos = read('kudos/kudos.js');
 const qualities = vm.runInNewContext(kudos.slice(0, kudos.indexOf('const qualitySourceData')) + '\nqualities');
@@ -33,10 +35,10 @@ for (const category of griefingCategories) {
 }
 assert(html.includes('data-filter="griefing"'));
 
-const steamPlayerOptions = [...html.matchAll(/<option value="((?:They |Their )[^"]+)">/g)].map(match => match[1]);
+const steamPlayerOptions = [...guideHtml.matchAll(/<option value="((?:They |Their )[^"]+)">/g)].map(match => match[1]);
 assert.equal(steamPlayerOptions.length, 11);
 for (const option of steamPlayerOptions) assert(Object.hasOwn(catalogs.en, option), `Missing Steam player category translation: ${option}`);
-const steamCommentOptions = [...html.matchAll(/<option(?: value="[^"]+")?>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
+const steamCommentOptions = [...guideHtml.matchAll(/<option(?: value="[^"]+")?>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
 assert.equal(steamCommentOptions.length, 9);
 
 const guideStrings = [
@@ -53,7 +55,7 @@ const guideStrings = [
   'I would like to report the following farming-bot accounts observed on {date}:'
 ];
 for (const value of guideStrings) assert(Object.hasOwn(catalogs.en, value), `Missing Steam guide translation: ${value}`);
-assert(html.includes('value="Threats or encouragement of violence"'));
+assert(guideHtml.includes('value="Threats or encouragement of violence"'));
 
 for (const option of steamCommentOptions) assert(Object.hasOwn(catalogs.en, option), `Missing OPN comment category translation: ${option}`);
 
@@ -70,19 +72,24 @@ for (const language of languages) {
   }
 }
 assert(html.includes('value="cs2team@valvesoftware.com"'));
-for (const id of ['steamPlayerCategory','steamPlayerDraft','steamCommentCategory','steamCommentDraft']) assert(html.includes(`id="${id}"`));
-assert(report.includes('updateSteamReportGuides'));
+for (const id of ['steamPlayerCategory','steamPlayerDraft','steamCommentCategory','steamCommentDraft']) assert(guideHtml.includes(`id="${id}"`));
+assert(guideScript.includes('updateSteamReportGuides'));
+// The Steam guide is its own page with its own Open Graph card; the Report Kit links to it.
+assert(html.includes('href="steam-guide/"'));
+assert(!html.includes('id="steamPlayerCategory"'));
+assert(guideHtml.includes('assets/og-guide.png'));
+assert(fs.existsSync(path.join(root, 'assets', 'og-guide.png')));
 assert(report.includes('renderEvidenceControls'));
 assert(report.includes('evidenceStatusByCategory'));
 assert(html.includes('evidence-certainty-guide'));
 assert(html.includes('value="boosting report"'));
 assert(report.includes('https://gofiodesign.eu/OpenPlayNetwork/'));
-for (const file of ['index.html', 'script.js', 'kudos/index.html']) assert(!read(file).includes('gofiodesign.github.io'));
+for (const file of ['index.html', 'script.js', 'kudos/index.html', 'steam-guide/index.html']) assert(!read(file).includes('gofiodesign.github.io'));
 for (const language of languages) assert(fs.existsSync(path.join(root, 'assets', 'flags', language + '.svg')));
 // Every visible static text node must have a catalog entry, or it stays English in every language.
 const staticTextAllowlist = new Set(['OPEN PLAY NETWORK', 'OPN · Open Play Network', 'WhatsApp', 'Telegram', 'Reddit', 'X', 'DISCORD', 'Report Kit', '0 profiles']);
 const untranslatedStatic = [];
-for (const file of ['index.html', 'kudos/index.html']) {
+for (const file of ['index.html', 'kudos/index.html', 'steam-guide/index.html']) {
   const body = read(file).split(/<body[^>]*>/)[1].replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, '');
   for (const [, raw] of body.matchAll(/>([^<]+)</g)) {
     const text = raw.trim().replace(/&amp;/g, '&');
