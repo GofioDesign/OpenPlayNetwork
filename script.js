@@ -625,6 +625,9 @@ const localStatus = document.querySelector("#recordStatus");
 const applyRoute = document.querySelector("#applyRoute");
 const gameRoute = "Report in the game";
 let suggestion = "";
+let guidedProfile = null;
+let manualSteamCategory = false;
+let guidedTextCopied = false;
 let saving = false;
 
 const steamRoutes = {
@@ -712,6 +715,8 @@ function recommendRoute(selected) {
   setAdviceLine("#opnInGame", "Also report in the game: {list}.", others.filter(id => !profileRule(id)));
   applyRoute.hidden = route === gameRoute;
   renderPriorityOrder(route, main);
+  // In the guided report, follow the recommendation until the person picks a category themselves.
+  if (guidedProfile && !manualSteamCategory) steamPlayerCategory.value = route === gameRoute ? "" : route;
 }
 
 applyRoute.addEventListener("click", () => {
@@ -852,7 +857,7 @@ localButton.onclick = async () => {
     };
     await resolveProfile(record);
     await reportStore("readwrite", store => store.add(record));
-    input.value = "";
+    input.value = guidedProfile ? guidedProfile.profileUrl : "";
     localStatus.textContent = "✓ " + (record.steamId64 || t("SteamID64 pending"));
     await renderReports();
   } catch { storageError(); }
@@ -906,6 +911,7 @@ function updateOutput() {
   }
 
   updateBotProfileInput();
+  updateGuided();
   fitTextareaToContent(reportText);
   fitTextareaToContent(commentText);
   updateJumpToOutput(selected.length);
@@ -951,6 +957,8 @@ function toggleCategory(category) {
 
 function clearSelection() {
   selectedCategories.clear();
+  manualSteamCategory = false;
+  guidedTextCopied = false;
   evidenceStatusByCategory.clear();
   botProfileUrl.value = "";
   categoryButtons.forEach((button) => {
@@ -1155,9 +1163,17 @@ nativeShare.addEventListener("click", async () => {
 });
 
 
-steamPlayerCategory.addEventListener("change", updateSteamReportGuides);
+steamPlayerCategory.addEventListener("change", () => {
+  manualSteamCategory = Boolean(steamPlayerCategory.value);
+  updateSteamReportGuides();
+  updateGuided();
+});
 steamCommentCategory.addEventListener("change", updateSteamReportGuides);
-copySteamPlayerDraft.addEventListener("click", () => copyPlainText(steamPlayerDraft.value, t("Copied to clipboard")));
+copySteamPlayerDraft.addEventListener("click", () => {
+  copyPlainText(steamPlayerDraft.value, t("Copied to clipboard"));
+  guidedTextCopied = true;
+  updateGuided();
+});
 copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value, t("Copied to clipboard")));
 
 applyFilter("all");
@@ -1183,3 +1199,97 @@ opnI18n.onChange(() => {
   updateOutput();
   prepareShareOptions();
 });
+
+// Guided report: arrive with the reported player's profile link (form or ?player=) and follow one clean path.
+const playerStart = document.querySelector("#playerStart");
+const playerUrl = document.querySelector("#playerUrl");
+const playerStartError = document.querySelector("#playerStartError");
+const guidedBar = document.querySelector("#guidedBar");
+const guidedSubmit = document.querySelector("#guidedSubmit");
+const playerReportCard = document.querySelector("#playerReportCard");
+const playerReportHome = playerReportCard.parentNode;
+const playerReportNext = playerReportCard.nextElementSibling;
+
+function setGuidedUrl(profileUrl) {
+  const url = new URL(window.location.href);
+  if (profileUrl) url.searchParams.set("player", profileUrl); else url.searchParams.delete("player");
+  history.replaceState(null, "", url);
+}
+
+function startGuided(value, { scroll = true } = {}) {
+  const profile = parseSteamProfile(value || "");
+  if (!profile) {
+    playerStartError.textContent = t("Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.");
+    playerUrl.focus();
+    return false;
+  }
+  playerStartError.textContent = "";
+  guidedProfile = profile;
+  manualSteamCategory = false;
+  guidedTextCopied = false;
+  document.body.classList.add("guided");
+  guidedBar.hidden = false;
+  guidedSubmit.hidden = false;
+  document.querySelector("#opnAdvice").after(playerReportCard);
+  document.querySelector("#steamId64").value = profile.profileUrl;
+  for (const link of [document.querySelector("#guidedProfileLink"), document.querySelector("#guidedOpenProfile")]) link.href = profile.profileUrl;
+  document.querySelector("#guidedProfileLink").textContent = profile.steamId64 || profile.profileUrl.replace(/^https:\/\//, "");
+  setGuidedUrl(profile.profileUrl);
+  updateOutput();
+  if (scroll) guidedBar.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+}
+
+function exitGuided() {
+  guidedProfile = null;
+  document.body.classList.remove("guided");
+  guidedBar.hidden = true;
+  guidedSubmit.hidden = true;
+  playerReportHome.insertBefore(playerReportCard, playerReportNext);
+  document.querySelector("#steamId64").value = "";
+  setGuidedUrl(null);
+  updateOutput();
+  playerUrl.focus();
+}
+
+function updateGuided() {
+  if (!guidedProfile) return;
+  const hasSelection = selectedCategories.size > 0;
+  const inGameOnly = hasSelection && suggestion === gameRoute;
+  const states = {
+    behaviours: hasSelection,
+    category: hasSelection && (Boolean(steamPlayerCategory.value) || inGameOnly),
+    text: guidedTextCopied && Boolean(steamPlayerDraft.value),
+    submit: false,
+  };
+  const current = Object.keys(states).find(step => !states[step]);
+  guidedBar.querySelectorAll("[data-guided-step]").forEach(item => {
+    const step = item.dataset.guidedStep;
+    item.classList.toggle("done", states[step]);
+    item.classList.toggle("current", step === current);
+    if (step === current) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+  });
+  document.querySelector("#guidedChooseStep").textContent = steamPlayerCategory.value
+    ? t("Choose: {category}", { category: t(steamPlayerCategory.value) })
+    : inGameOnly
+      ? t("These behaviours have no profile category: report them in the game instead.")
+      : t("Choose the category recommended above.");
+}
+
+playerStart.addEventListener("submit", event => {
+  event.preventDefault();
+  startGuided(playerUrl.value);
+});
+playerUrl.addEventListener("input", () => { playerStartError.textContent = ""; });
+document.querySelector("#guidedExit").addEventListener("click", exitGuided);
+opnI18n.onChange(() => {
+  if (playerStartError.textContent) playerStartError.textContent = t("Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.");
+  updateGuided();
+});
+{
+  const incoming = new URLSearchParams(window.location.search).get("player");
+  if (incoming) {
+    playerUrl.value = incoming;
+    startGuided(incoming, { scroll: false });
+  }
+}

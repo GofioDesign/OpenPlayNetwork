@@ -23,7 +23,7 @@
     <meta name="twitter:image:alt" content="OPN Report Kit - Write clear, factual reports for Steam." />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
     <link rel="icon" href="assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20261216.2" />
+    <link rel="stylesheet" href="styles.css?v=20261216.3" />
     <title>OPN Report Kit</title>
   </head>
   <body>
@@ -54,7 +54,30 @@
         <p>
           Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.
         </p>
+        <form class="player-start" id="playerStart" novalidate>
+          <label for="playerUrl">Reporting a player? Paste their Steam profile link</label>
+          <div class="player-start-row">
+            <input id="playerUrl" type="text" inputmode="url" placeholder="https://steamcommunity.com/id/… · SteamID64" maxlength="256" autocomplete="off" aria-describedby="playerStartHint">
+            <button type="submit">Start guided report</button>
+          </div>
+          <small id="playerStartHint">OPN walks you through it: what you saw, the right Steam category and the text to paste.</small>
+          <span class="player-start-error" id="playerStartError" role="alert"></span>
+        </form>
       </section>
+
+      <nav class="guided-bar" id="guidedBar" aria-label="Guided report" hidden>
+        <div class="guided-player">
+          <span class="steam-guide-kicker">Reporting</span>
+          <a id="guidedProfileLink" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" id="guidedExit">Exit guided report</button>
+        </div>
+        <ol class="guided-steps">
+          <li data-guided-step="behaviours"><a href="#categoryPanel">What did you see?</a></li>
+          <li data-guided-step="category"><a href="#opnAdvice">Main Steam category</a></li>
+          <li data-guided-step="text"><a href="#playerReportCard">Copy the report text</a></li>
+          <li data-guided-step="submit"><a href="#guidedSubmit">Submit on Steam</a></li>
+        </ol>
+      </nav>
 
 
       <section class="steam-report-guide" aria-labelledby="steam-guide-title">
@@ -63,7 +86,7 @@
           <div><h2 id="steam-guide-title">Steam reporting guide</h2><p>Choose the correct route before preparing your report.</p></div>
         </div>
         <div class="steam-guide-grid">
-          <article class="steam-guide-card">
+          <article class="steam-guide-card" id="playerReportCard">
             <h3>Player profile report</h3>
             <span class="steam-guide-kicker">ONE PROFILE, ONE REPORT</span>
             <p>When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.</p>
@@ -120,7 +143,7 @@
       </section>
 
       <section class="report-tool" aria-label="Report template generator">
-        <div class="category-panel">
+        <div class="category-panel" id="categoryPanel">
           <div class="section-heading">
             <span class="step">01</span>
             <div>
@@ -263,6 +286,17 @@
             </details>
             <button type="button" id="applyRoute">Use this category</button>
           </aside>
+          <section class="steam-guide-card guided-submit" id="guidedSubmit" hidden>
+            <h3>Submit on Steam</h3>
+            <ol>
+              <li><a id="guidedOpenProfile" target="_blank" rel="noopener noreferrer">Open the player's Steam profile ↗</a></li>
+              <li>Select the ... menu and choose Report Player.</li>
+              <li id="guidedChooseStep"></li>
+              <li>Paste the copied report text and submit.</li>
+              <li>Save the report below to keep your own record.</li>
+            </ol>
+            <small>One report per profile. Do not submit duplicate or mass reports.</small>
+          </section>
           <section class="steam-guide-card opn-records">
             <label for="steamId64">Steam profile URL</label>
             <input id="steamId64" placeholder="https://steamcommunity.com/id/… · SteamID64" maxlength="256" autocomplete="off">
@@ -453,9 +487,9 @@
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261216.2"></script>
+    <script src="locales.js?v=20261216.3"></script>
     <script src="i18n.js?v=20261215.2"></script>
-    <script src="script.js?v=20261216.2"></script>
+    <script src="script.js?v=20261216.3"></script>
   </body>
 </html>
 
