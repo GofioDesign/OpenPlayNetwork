@@ -565,7 +565,8 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.",
     "SteamID64 pending": "SteamID64 pending",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "For custom URLs, OPN sends only the alias to the resolver and Steam.",
-    "Open Steam XML and paste the steamID64 value": "Open Steam XML and paste the steamID64 value"
+    "Open Steam XML and paste the steamID64 value": "Open Steam XML and paste the steamID64 value",
+    "Go to your text": "Go to your text"
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1132,7 +1133,8 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Se priorizan los hechos marcados como confirmados. En caso de empate, primero el acoso, luego el perfil y después la partida.",
     "SteamID64 pending": "SteamID64 pendiente",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Para las URL personalizadas, OPN envía solo el alias al servicio de consulta y a Steam.",
-    "Open Steam XML and paste the steamID64 value": "Abre el XML de Steam y pega el valor de steamID64"
+    "Open Steam XML and paste the steamID64 value": "Abre el XML de Steam y pega el valor de steamID64",
+    "Go to your text": "Ir a tu texto"
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1699,7 +1701,8 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Os factos confirmados têm prioridade. Em caso de empate, primeiro assédio, depois perfil e por fim jogo.",
     "SteamID64 pending": "SteamID64 pendente",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Para URLs personalizados, apenas o alias é enviado ao serviço de consulta e à Steam.",
-    "Open Steam XML and paste the steamID64 value": "Abra o XML da Steam e cole o valor de steamID64"
+    "Open Steam XML and paste the steamID64 value": "Abra o XML da Steam e cole o valor de steamID64",
+    "Go to your text": "Ir para o teu texto"
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2266,7 +2269,8 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Les faits confirmés sont prioritaires. À égalité, le harcèlement passe avant le profil puis le jeu.",
     "SteamID64 pending": "SteamID64 en attente",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Pour les URL personnalisées, seul le pseudonyme est envoyé au service de résolution et à Steam.",
-    "Open Steam XML and paste the steamID64 value": "Ouvrez le XML Steam et collez la valeur steamID64"
+    "Open Steam XML and paste the steamID64 value": "Ouvrez le XML Steam et collez la valeur steamID64",
+    "Go to your text": "Aller à votre texte"
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2833,7 +2837,8 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Bestätigte Vorfälle haben Vorrang. Bei Gleichstand zuerst Belästigung, dann Profil und Spiel.",
     "SteamID64 pending": "SteamID64 ausstehend",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Bei Profil-URLs mit Alias wird nur der Alias an den Abfragedienst und Steam gesendet.",
-    "Open Steam XML and paste the steamID64 value": "Steam-XML öffnen und steamID64 einfügen"
+    "Open Steam XML and paste the steamID64 value": "Steam-XML öffnen und steamID64 einfügen",
+    "Go to your text": "Zu deinem Text"
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3400,7 +3405,8 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Сначала подтверждённые случаи. При равенстве — преследование, затем профиль и игра.",
     "SteamID64 pending": "Ожидается SteamID64",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Для персональных ссылок только псевдоним передаётся сервису поиска и Steam.",
-    "Open Steam XML and paste the steamID64 value": "Откройте XML Steam и вставьте значение steamID64"
+    "Open Steam XML and paste the steamID64 value": "Откройте XML Steam и вставьте значение steamID64",
+    "Go to your text": "Перейти к тексту"
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -3967,6 +3973,7 @@ const opnTranslations = {
     "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "优先考虑已确认的事件。同等情况下，依次优先考虑骚扰、个人资料和游戏行为。",
     "SteamID64 pending": "待获取 SteamID64",
     "For custom URLs, OPN sends only the alias to the resolver and Steam.": "使用自定义网址时，仅向查询服务和 Steam 发送别名。",
-    "Open Steam XML and paste the steamID64 value": "打开 Steam XML 并粘贴 steamID64 的值"
+    "Open Steam XML and paste the steamID64 value": "打开 Steam XML 并粘贴 steamID64 的值",
+    "Go to your text": "前往你的文本"
   }
 };

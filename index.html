@@ -23,7 +23,7 @@
     <meta name="twitter:image:alt" content="OPN Report Kit - Write clear, factual reports for Steam." />
     <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
     <link rel="icon" href="assets/opn-logo.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20261215.10" />
+    <link rel="stylesheet" href="styles.css?v=20261216.1" />
     <title>OPN Report Kit</title>
   </head>
   <body>
@@ -144,7 +144,7 @@
               </button>
             </div>
           </div>
-          <p class="evidence-certainty-guide">Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected. This describes the evidence available, not a formal finding by Steam.</p>
+          <p class="evidence-certainty-guide"><span>Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected.</span> <span>This describes the evidence available, not a formal finding by Steam.</span></p>
 
           <div class="category-grid" role="group" aria-label="OPN evidence categories">
             <button class="category" type="button" aria-pressed="false" data-category="wallhack" data-area="cheating">
@@ -238,7 +238,7 @@
           </button>
         </div>
 
-        <div class="copy-panel">
+        <div class="copy-panel" id="yourText" tabindex="-1">
           <div class="section-heading">
             <span class="step">02</span>
             <div>
@@ -265,7 +265,7 @@
               <div id="recordList"></div>
             </details>
           </section>
-          <article class="copy-card" data-copy-target="reportText" tabindex="0" role="button" aria-label="Copy Steam report">
+          <article class="copy-card" data-copy-target="reportText">
             <div class="card-header">
               <div>
                 <span class="card-kicker">PRIVATE</span>
@@ -279,7 +279,7 @@
             <textarea id="reportText" readonly aria-label="Steam report text" placeholder="Select one or more categories…"></textarea>
           </article>
 
-          <article class="copy-card" data-copy-target="commentText" tabindex="0" role="button" aria-label="Copy public comment">
+          <article class="copy-card" data-copy-target="commentText">
             <div class="card-header">
               <div>
                 <span class="card-kicker public">PUBLIC</span>
@@ -364,7 +364,7 @@
         </div>
 
         <div class="share-message-grid">
-          <article class="copy-card share-copy-card" data-copy-target="steamShareText" tabindex="0" role="button" aria-label="Copy text for a Steam comment">
+          <article class="copy-card share-copy-card" data-copy-target="steamShareText">
             <div class="card-header">
               <div>
                 <span class="card-kicker steam">STEAM</span>
@@ -378,7 +378,7 @@
             <textarea id="steamShareText" readonly aria-label="Text to share in a Steam comment"></textarea>
           </article>
 
-          <article class="copy-card share-copy-card" data-copy-target="discordShareText" tabindex="0" role="button" aria-label="Copy text for Discord">
+          <article class="copy-card share-copy-card" data-copy-target="discordShareText">
             <div class="card-header">
               <div>
                 <span class="card-kicker discord">DISCORD</span>
@@ -432,14 +432,20 @@
       <span>Fair play through careful documentation.</span>
     </footer>
 
+    <a class="jump-to-output" id="jumpToOutput" href="#yourText" hidden>
+      <span class="jump-count">0</span>
+      <span>Go to your text</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
+
     <div class="toast" role="status" aria-live="polite" aria-atomic="true">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
       <span>Copied to clipboard</span>
     </div>
 
-    <script src="locales.js?v=20261215.10"></script>
+    <script src="locales.js?v=20261216.1"></script>
     <script src="i18n.js?v=20261215.2"></script>
-    <script src="script.js?v=20261215.10"></script>
+    <script src="script.js?v=20261216.1"></script>
   </body>
 </html>
 

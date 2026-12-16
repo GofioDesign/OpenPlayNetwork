@@ -563,5 +563,6 @@
   "Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.": "Bestätigte Vorfälle haben Vorrang. Bei Gleichstand zuerst Belästigung, dann Profil und Spiel.",
   "SteamID64 pending": "SteamID64 ausstehend",
   "For custom URLs, OPN sends only the alias to the resolver and Steam.": "Bei Profil-URLs mit Alias wird nur der Alias an den Abfragedienst und Steam gesendet.",
-  "Open Steam XML and paste the steamID64 value": "Steam-XML öffnen und steamID64 einfügen"
+  "Open Steam XML and paste the steamID64 value": "Steam-XML öffnen und steamID64 einfügen",
+  "Go to your text": "Zu deinem Text"
 }

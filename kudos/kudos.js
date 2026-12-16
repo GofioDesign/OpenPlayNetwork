@@ -388,6 +388,7 @@ function updateOutput() {
   clearButton.disabled = count === 0;
   selectedCount.textContent = String(count);
   kudosCopyCard.setAttribute("aria-disabled", String(count === 0));
+  updateJumpToOutput(count);
 
   document.querySelectorAll(".rating-card").forEach((item) => {
     const selected = selectedRatings.get(item.dataset.quality);
@@ -477,17 +478,26 @@ copyKudosButton.addEventListener("click", (event) => {
   event.stopPropagation();
   copyComment();
 });
+// Mouse shortcut only: the Copy button is the keyboard and screen-reader control.
 kudosCopyCard.addEventListener("click", copyComment);
-kudosCopyCard.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    copyComment();
-  }
-});
 closeInfo.addEventListener("click", () => infoDialog.close());
 infoDialog.addEventListener("click", (event) => {
   if (event.target === infoDialog) infoDialog.close();
 });
+
+const jumpToOutput = document.querySelector("#jumpToOutput");
+const outputPanel = document.querySelector("#yourText");
+let outputPanelVisible = false;
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    outputPanelVisible = entry.isIntersecting;
+    updateJumpToOutput(selectedRatings.size);
+  }).observe(outputPanel);
+}
+function updateJumpToOutput(count) {
+  jumpToOutput.querySelector(".jump-count").textContent = String(count);
+  jumpToOutput.hidden = count === 0 || outputPanelVisible;
+}
 
 renderQualities();
 applyFilter("all");

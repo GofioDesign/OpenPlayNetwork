@@ -185,3 +185,15 @@
   .kudos-copy-card textarea { height: 245px; }
 }
 
+
+/* UI/UX pass */
+/* Keep the generated comment in view while rating long lists on wide screens. */
+@media (min-width: 851px) {
+  .kudos-tool { align-items: start; }
+  .kudos-tool .copy-panel { position: sticky; top: 16px; }
+}
+/* Break rating labels between syllables, not at arbitrary letters. */
+.rating-button span { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+.promotion-option { cursor: pointer; }
+.promotion-option input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; }
+.promotion-option small { color: #8fa4bf; }
