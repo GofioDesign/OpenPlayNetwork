@@ -38,15 +38,27 @@ assert(html.includes('data-filter="griefing"'));
 const steamPlayerOptions = [...guideHtml.matchAll(/<option value="((?:They |Their )[^"]+)">/g)].map(match => match[1]);
 assert.deepEqual(steamPlayerOptions, ["They have an inappropriate avatar picture", "They have an inappropriate profile name", "They are posting inappropriate or offensive content", "They are spamming, annoying or harassing me", "They are involved in theft, scamming, fraud or other malicious activity", "They are cheating in a game"], "Steam profile report menu, in Steam order");
 for (const option of steamPlayerOptions) assert(Object.hasOwn(catalogs.en, option), `Missing Steam player category translation: ${option}`);
-const steamCommentOptions = [...guideHtml.matchAll(/<option(?: value="[^"]+")?>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
-assert.equal(steamCommentOptions.length, 9);
+const steamCommentOptions = [...guideHtml.matchAll(/<option value="([A-Za-z]+)">/g)].map(match => match[1]);
+assert.deepEqual(steamCommentOptions, ['violence', 'harassment', 'sensitive', 'advertising', 'scams', 'childSafety', 'privacy', 'ip', 'other'], "Steam content-report menu ids, English order");
+const guideJs = fs.readFileSync(path.join(root, 'steam-guide', 'steam-guide.js'), 'utf8');
+const contentReport = Function(`${guideJs.match(/const steamContentReport = \{[\s\S]*?\n\};/)[0]}; ${guideJs.match(/const steamContentOrder = \{[\s\S]*?\n\};/)[0]}; return { steamContentReport, steamContentOrder };`)();
+assert.deepEqual(Object.keys(contentReport.steamContentReport).sort(), [...steamCommentOptions].sort());
+for (const language of languages) {
+  const order = contentReport.steamContentOrder[language];
+  assert(order, `Missing Steam content-report order for ${language}`);
+  assert.deepEqual([...order].sort(), [...steamCommentOptions].sort(), `${language}: content-report order must list each id once`);
+}
+for (const [label, description] of Object.values(contentReport.steamContentReport)) {
+  assert(Object.hasOwn(catalogs.en, label), `Missing Steam content-report label: ${label}`);
+  if (description) assert(Object.hasOwn(catalogs.en, description), `Missing Steam content-report description: ${description}`);
+}
 
 const guideStrings = [
   'Steam reporting guide', 'Player profile report', 'One profile, one report',
   'When Steam\'s profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.',
   'Open the player\'s profile, select the ... menu, choose Report Player, choose one category, add a brief factual description and submit. For cheating, use the dedicated cheating route.',
   'Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.',
-  'This is an OPN classification aid, not a list of official Steam comment-report categories.',
+  "These are the categories Steam shows today when you report a comment or other content, numbered in the order of Steam's menu for this language.", 'Steam report category',
   "AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.",
   'OPN evidence categories', 'OPN evidence area', 'Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.',
   'Evidence status for {name}', 'Evidence level: {status}', 'Confirmed — directly verifiable',
@@ -55,9 +67,7 @@ const guideStrings = [
   'I would like to report the following farming-bot accounts observed on {date}:'
 ];
 for (const value of guideStrings) assert(Object.hasOwn(catalogs.en, value), `Missing Steam guide translation: ${value}`);
-assert(guideHtml.includes('value="Threats or encouragement of violence"'));
 
-for (const option of steamCommentOptions) assert(Object.hasOwn(catalogs.en, option), `Missing OPN comment category translation: ${option}`);
 
 assert.equal(Object.keys(qualities).length, 19);
 for (const quality of Object.values(qualities)) {

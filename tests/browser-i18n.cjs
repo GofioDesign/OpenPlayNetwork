@@ -138,9 +138,10 @@ fs.mkdirSync('.qa', {recursive:true});
   assert.equal(await page.inputValue('#steamPlayerCategory'),'They are cheating in a game');checks++;
   const playerCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['They are cheating in a game']);
   assert((await page.locator('#steamPlayerDraft').inputValue()).includes(playerCategoryLabel));checks++;
-  await page.locator('#steamCommentCategory').selectOption('Threats or encouragement of violence');
-  const commentCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['Threats or encouragement of violence']);
-  assert((await page.locator('#steamCommentDraft').inputValue()).includes(commentCategoryLabel));checks++;
+  await page.locator('#steamCommentCategory').selectOption('violence');
+  const content=await page.evaluate(()=>({lang:document.documentElement.lang,label:t('Promoting violence'),help:document.querySelector('#steamCommentHelp').textContent,first:document.querySelector('#steamCommentCategory').options[1].textContent,selected:document.querySelector('#steamCommentCategory').selectedOptions[0].textContent,order:steamContentOrder[opnI18n.language]}));
+  assert((await page.locator('#steamCommentDraft').inputValue()).includes(content.label));checks++;
+  assert.equal(content.selected,`${content.order.indexOf('violence')+1}. ${content.label}`);assert(content.help.length>20);checks++;
   await page.locator('#copySteamCommentDraft').click();assert.equal(await page.evaluate(()=>window.copied.at(-1)),await page.locator('#steamCommentDraft').inputValue());checks++;
   for(const width of [360,1280]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;await page.screenshot({path:`.qa/guide-${width}.png`,fullPage:true});}
   await page.goto('https://opn.test/');assert.equal(await page.locator('html').getAttribute('lang'),'fr');checks++;
