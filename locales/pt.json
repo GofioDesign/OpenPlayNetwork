@@ -482,10 +482,10 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Quando o formulário de perfil do Steam só permitir uma denúncia, escolha a única categoria que melhor corresponde às provas mais relevantes. Mencione brevemente outros factos relacionados na descrição e mantenha o registo completo na OPN. Não envie denúncias duplicadas nem em massa.",
   "Steam category": "Categoria do Steam",
   "Choose the closest match": "Escolha a opção mais adequada",
-  "They have an inappropriate avatar picture": "Avatar impróprio",
-  "They have an inappropriate profile name": "Nome do perfil impróprio",
-  "They are posting inappropriate or offensive content": "Publicação de conteúdo impróprio ou ofensivo",
-  "They are cheating in a game": "Uso de trapaças em jogos",
+  "They have an inappropriate avatar picture": "Imagem de avatar inapropriada",
+  "They have an inappropriate profile name": "Nome de perfil inapropriado",
+  "They are posting inappropriate or offensive content": "Publicação de conteúdo inapropriado ou ofensivo",
+  "They are cheating in a game": "Batota num jogo",
   "Player report draft": "Rascunho da denúncia do perfil",
   "I am reporting this Steam profile for: {category}.": "Estou a denunciar este perfil do Steam por: {category}.",
   "Relevant details: [describe what happened, when and where; include match or content links if available].": "Detalhes relevantes: [descreva o que aconteceu, quando e onde; inclua ligações para partidas ou conteúdos, se disponíveis].",
@@ -598,6 +598,6 @@
   "Open the Steam reporting guide with this category": "Abrir o guia de denúncias da Steam com esta categoria",
   "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Que via de denúncia da Steam usar para um perfil de jogador ou um comentário específico, com um rascunho para cada categoria.",
   "They are spamming, annoying or harassing me": "Spam, perturbação ou assédio",
-  "They are involved in theft, scamming, fraud or other malicious activity": "Envolvimento em roubo, fraude ou outras atividades mal-intencionadas",
+  "They are involved in theft, scamming, fraud or other malicious activity": "Roubo, burla, fraude ou outra atividade maliciosa",
   "Option {number} of {total} in Steam's report menu": "Opção {number} de {total} do menu de denúncia da Steam"
 }
