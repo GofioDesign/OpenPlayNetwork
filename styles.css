@@ -844,11 +844,15 @@ footer {
 .guided-steps li.current a::before { background: var(--cyan); color: #031020; }
 @media (max-width: 760px) { .guided-bar { position: static; } .guided-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-body.guided .intro, body.guided .steam-report-guide, body.guided .share-section { display: none; }
-body.guided #playerReportCard { margin-bottom: 16px; }
-body.guided #playerReportCard > p, body.guided #playerReportCard > small, body.guided #playerReportCard > .steam-guide-kicker { display: none; }
+body.guided .intro, body.guided .share-section { display: none; }
 .guided-submit { margin-bottom: 16px; }
 .guided-submit[hidden] { display: none; }
 .guided-submit ol { display: grid; gap: 6px; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .84rem; line-height: 1.55; }
 .guided-submit a { color: var(--cyan); font-weight: 750; }
-:where(#categoryPanel, #opnAdvice, #playerReportCard, #guidedSubmit) { scroll-margin-top: 150px; }
+:where(#categoryPanel, #opnAdvice, #reportCard, #guidedSubmit) { scroll-margin-top: 150px; }
+.advice-guide-link { display: block; padding: 11px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--cyan); font-size: .86rem; font-weight: 700; text-align: center; text-decoration: none; }
+.advice-guide-link:hover { background: var(--surface-hover); }
+.advice-guide-link[hidden] { display: none; }
+.steam-guide-page .steam-report-guide { margin-bottom: 48px; }
+.steam-guide-page .report-route-note { margin-top: 16px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.steam-guide-page .report-route-note a { color: var(--cyan); }

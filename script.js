@@ -254,32 +254,6 @@ function localizeReportData() {
 localizeReportData();
 
 
-const steamPlayerCategory = document.querySelector("#steamPlayerCategory");
-const steamPlayerDraft = document.querySelector("#steamPlayerDraft");
-const steamCommentCategory = document.querySelector("#steamCommentCategory");
-const steamCommentDraft = document.querySelector("#steamCommentDraft");
-const copySteamPlayerDraft = document.querySelector("#copySteamPlayerDraft");
-const copySteamCommentDraft = document.querySelector("#copySteamCommentDraft");
-function updateSteamReportGuides() {
-  // Fill the draft from the selected behaviours: those matching the chosen category, then the rest as related observations.
-  const selected = [...categoryButtons].map(button => button.dataset.category).filter(id => selectedCategories.has(id));
-  const matching = selected.filter(id => (profileRule(id)?.route || gameRoute) === steamPlayerCategory.value);
-  const related = selected.filter(id => !matching.includes(id));
-  steamPlayerDraft.value = steamPlayerCategory.value
-    ? [
-      t("I am reporting this Steam profile for: {category}.", { category: t(steamPlayerCategory.value) }),
-      matching.length ? t("Observed behaviour: {list}.", { list: labelWithEvidence(matching) }) : "",
-      t("Relevant details: [describe what happened, when and where; include match or content links if available]."),
-      related.length ? t("Other related observations: {list}.", { list: labelWithEvidence(related) }) : t("Other related observations (if relevant): [briefly mention additional evidence]."),
-    ].filter(Boolean).join("\n\n")
-    : "";
-  steamCommentDraft.value = steamCommentCategory.value
-    ? `${t("I am reporting this specific comment for: {category}.", { category: t(steamCommentCategory.value) })}\n\n${t("Comment: [quote the relevant wording exactly].")}\n\n${t("Context: [briefly explain who or what it targets and where it appears; include the thread URL if available].")}`
-    : "";
-  copySteamPlayerDraft.disabled = !steamPlayerDraft.value;
-  copySteamCommentDraft.disabled = !steamCommentDraft.value;
-}
-
 const reportText = document.querySelector("#reportText");
 const commentText = document.querySelector("#commentText");
 const categoryButtons = document.querySelectorAll(".category");
@@ -626,7 +600,6 @@ const applyRoute = document.querySelector("#applyRoute");
 const gameRoute = "Report in the game";
 let suggestion = "";
 let guidedProfile = null;
-let manualSteamCategory = false;
 let guidedTextCopied = false;
 let saving = false;
 
@@ -713,17 +686,12 @@ function recommendRoute(selected) {
   const mention = others.filter(id => profileRule(id));
   setAdviceLine("#opnMention", "Mention in the description: {list}.", mention);
   setAdviceLine("#opnInGame", "Also report in the game: {list}.", others.filter(id => !profileRule(id)));
+  // Advice only: the guide page preselects this category; the combined report below stays the text to submit.
   applyRoute.hidden = route === gameRoute;
+  applyRoute.href = "steam-guide/?category=" + encodeURIComponent(route);
   renderPriorityOrder(route, main);
-  // In the guided report, follow the recommendation until the person picks a category themselves.
-  if (guidedProfile && !manualSteamCategory) steamPlayerCategory.value = route === gameRoute ? "" : route;
 }
 
-applyRoute.addEventListener("click", () => {
-  steamPlayerCategory.value = suggestion;
-  updateSteamReportGuides();
-  steamPlayerCategory.focus();
-});
 
 // Each write is a separate transaction so concurrent tabs cannot overwrite a list.
 async function reportStore(mode, operation) {
@@ -890,7 +858,6 @@ function updateOutput() {
   const hasSelection = selected.length > 0;
 
   recommendRoute(selected);
-  updateSteamReportGuides();
   renderEvidenceControls();
   reportText.value = composePrivateReport(selected);
 
@@ -957,7 +924,6 @@ function toggleCategory(category) {
 
 function clearSelection() {
   selectedCategories.clear();
-  manualSteamCategory = false;
   guidedTextCopied = false;
   evidenceStatusByCategory.clear();
   botProfileUrl.value = "";
@@ -1047,6 +1013,10 @@ async function copyContent(targetId) {
       throw new Error("Copy command failed");
     }
 
+    if (targetId === "reportText") {
+      guidedTextCopied = true;
+      updateGuided();
+    }
     card.classList.add("copied");
     card.querySelector(".copy-button span").textContent = t("Copied");
     toast.classList.add("show");
@@ -1163,23 +1133,10 @@ nativeShare.addEventListener("click", async () => {
 });
 
 
-steamPlayerCategory.addEventListener("change", () => {
-  manualSteamCategory = Boolean(steamPlayerCategory.value);
-  updateSteamReportGuides();
-  updateGuided();
-});
-steamCommentCategory.addEventListener("change", updateSteamReportGuides);
-copySteamPlayerDraft.addEventListener("click", () => {
-  copyPlainText(steamPlayerDraft.value, t("Copied to clipboard"));
-  guidedTextCopied = true;
-  updateGuided();
-});
-copySteamCommentDraft.addEventListener("click", () => copyPlainText(steamCommentDraft.value, t("Copied to clipboard")));
 
 applyFilter("all");
 renderBotDailyEntries();
 updateOutput();
-updateSteamReportGuides();
 prepareShareOptions();
 
 
@@ -1190,8 +1147,7 @@ opnI18n.onChange(() => {
   document.querySelectorAll('.copy-card').forEach(card => card.classList.remove('copied'));
   document.querySelectorAll('.copy-button span').forEach(label => { label.textContent = t('Copy'); });
   localizeReportData();
-  updateSteamReportGuides();
-  document.querySelectorAll('.category-info-button').forEach(button => {
+    document.querySelectorAll('.category-info-button').forEach(button => {
     button.setAttribute('aria-label', t('About {name}', { name: categoryHelp[button.dataset.infoCategory].name }));
   });
   if (categoryInfoDialog.open) openCategoryInfo(categoryInfoDialog.dataset.category);
@@ -1206,9 +1162,6 @@ const playerUrl = document.querySelector("#playerUrl");
 const playerStartError = document.querySelector("#playerStartError");
 const guidedBar = document.querySelector("#guidedBar");
 const guidedSubmit = document.querySelector("#guidedSubmit");
-const playerReportCard = document.querySelector("#playerReportCard");
-const playerReportHome = playerReportCard.parentNode;
-const playerReportNext = playerReportCard.nextElementSibling;
 
 function setGuidedUrl(profileUrl) {
   const url = new URL(window.location.href);
@@ -1225,12 +1178,10 @@ function startGuided(value, { scroll = true } = {}) {
   }
   playerStartError.textContent = "";
   guidedProfile = profile;
-  manualSteamCategory = false;
   guidedTextCopied = false;
   document.body.classList.add("guided");
   guidedBar.hidden = false;
   guidedSubmit.hidden = false;
-  document.querySelector("#opnAdvice").after(playerReportCard);
   document.querySelector("#steamId64").value = profile.profileUrl;
   for (const link of [document.querySelector("#guidedProfileLink"), document.querySelector("#guidedOpenProfile")]) link.href = profile.profileUrl;
   document.querySelector("#guidedProfileLink").textContent = profile.steamId64 || profile.profileUrl.replace(/^https:\/\//, "");
@@ -1245,7 +1196,6 @@ function exitGuided() {
   document.body.classList.remove("guided");
   guidedBar.hidden = true;
   guidedSubmit.hidden = true;
-  playerReportHome.insertBefore(playerReportCard, playerReportNext);
   document.querySelector("#steamId64").value = "";
   setGuidedUrl(null);
   updateOutput();
@@ -1258,8 +1208,8 @@ function updateGuided() {
   const inGameOnly = hasSelection && suggestion === gameRoute;
   const states = {
     behaviours: hasSelection,
-    category: hasSelection && (Boolean(steamPlayerCategory.value) || inGameOnly),
-    text: guidedTextCopied && Boolean(steamPlayerDraft.value),
+    category: hasSelection,
+    text: guidedTextCopied && hasSelection,
     submit: false,
   };
   const current = Object.keys(states).find(step => !states[step]);
@@ -1269,8 +1219,8 @@ function updateGuided() {
     item.classList.toggle("current", step === current);
     if (step === current) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
   });
-  document.querySelector("#guidedChooseStep").textContent = steamPlayerCategory.value
-    ? t("Choose: {category}", { category: t(steamPlayerCategory.value) })
+  document.querySelector("#guidedChooseStep").textContent = hasSelection && !inGameOnly
+    ? t("Choose: {category}", { category: t(suggestion) })
     : inGameOnly
       ? t("These behaviours have no profile category: report them in the game instead.")
       : t("Choose the category recommended above.");

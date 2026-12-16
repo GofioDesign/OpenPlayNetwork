@@ -551,7 +551,6 @@
   "This describes the evidence available, not a formal finding by Steam.": "Esto describe la evidencia disponible, no una resolución oficial de Steam.",
   "OPN suggestion": "Sugerencia de OPN",
   "Report in the game": "Denunciar dentro del juego",
-  "Use this category": "Usar esta categoría",
   "Local reports": "Reportes locales",
   "Save report": "Guardar reporte",
   "Stored only in this browser. Saving does not submit a report.": "Solo se guarda en este navegador. Guardar no envía la denuncia.",
@@ -579,8 +578,6 @@
   "Report in the game: {list}.": "Denuncia dentro del juego: {list}.",
   "Mention in the description: {list}.": "Menciónalo en la descripción: {list}.",
   "Also report in the game: {list}.": "Denuncia también dentro del juego: {list}.",
-  "Observed behaviour: {list}.": "Conducta observada: {list}.",
-  "Other related observations: {list}.": "Otras observaciones relacionadas: {list}.",
   "Preferred order of reports": "Orden preferente de denuncias",
   "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Las pruebas confirmadas siempre van primero. Entre conductas con el mismo nivel de prueba, OPN sigue este orden:",
   "Cheating and automation": "Trampas y automatización",
@@ -605,5 +602,8 @@
   "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Pega un enlace de perfil de Steam (steamcommunity.com/id/… o /profiles/…) o un SteamID64.",
   "Choose: {category}": "Elige: {category}",
   "These behaviours have no profile category: report them in the game instead.": "Estas conductas no tienen categoría de perfil: denúncialas dentro del juego.",
-  "Choose the category recommended above.": "Elige la categoría recomendada arriba."
+  "Choose the category recommended above.": "Elige la categoría recomendada arriba.",
+  "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepara el texto conjunto de la denuncia con todas las conductas que observaste en el OPN Report Kit.",
+  "Open the Steam reporting guide with this category": "Abrir la guía de denuncias de Steam con esta categoría",
+  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Qué vía de denuncia de Steam usar para un perfil de jugador o un comentario concreto, con un borrador para cada categoría."
 }

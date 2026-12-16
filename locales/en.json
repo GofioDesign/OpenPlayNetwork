@@ -551,7 +551,6 @@
   "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam.",
   "OPN suggestion": "OPN suggestion",
   "Report in the game": "Report in the game",
-  "Use this category": "Use this category",
   "Local reports": "Local reports",
   "Save report": "Save report",
   "Stored only in this browser. Saving does not submit a report.": "Stored only in this browser. Saving does not submit a report.",
@@ -579,8 +578,6 @@
   "Report in the game: {list}.": "Report in the game: {list}.",
   "Mention in the description: {list}.": "Mention in the description: {list}.",
   "Also report in the game: {list}.": "Also report in the game: {list}.",
-  "Observed behaviour: {list}.": "Observed behaviour: {list}.",
-  "Other related observations: {list}.": "Other related observations: {list}.",
   "Preferred order of reports": "Preferred order of reports",
   "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:",
   "Cheating and automation": "Cheating and automation",
@@ -605,5 +602,8 @@
   "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.",
   "Choose: {category}": "Choose: {category}",
   "These behaviours have no profile category: report them in the game instead.": "These behaviours have no profile category: report them in the game instead.",
-  "Choose the category recommended above.": "Choose the category recommended above."
+  "Choose the category recommended above.": "Choose the category recommended above.",
+  "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.",
+  "Open the Steam reporting guide with this category": "Open the Steam reporting guide with this category",
+  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Which Steam report route to use for a player profile or a single comment, with a report draft for each category."
 }

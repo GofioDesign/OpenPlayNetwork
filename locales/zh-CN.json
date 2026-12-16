@@ -551,7 +551,6 @@
   "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。",
   "OPN suggestion": "OPN 建议",
   "Report in the game": "在游戏内举报",
-  "Use this category": "使用此类别",
   "Local reports": "本地举报记录",
   "Save report": "保存举报",
   "Stored only in this browser. Saving does not submit a report.": "仅保存在此浏览器中。保存不会提交举报。",
@@ -579,8 +578,6 @@
   "Report in the game: {list}.": "在游戏内举报：{list}。",
   "Mention in the description: {list}.": "在描述中提及：{list}。",
   "Also report in the game: {list}.": "同时在游戏内举报：{list}。",
-  "Observed behaviour: {list}.": "观察到的行为：{list}。",
-  "Other related observations: {list}.": "其他相关观察：{list}。",
   "Preferred order of reports": "举报优先顺序",
   "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "已确认的证据始终优先。证据级别相同时，OPN 按以下顺序推荐：",
   "Cheating and automation": "作弊与自动化",
@@ -605,5 +602,8 @@
   "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "请粘贴 Steam 个人资料链接（steamcommunity.com/id/… 或 /profiles/…）或 SteamID64。",
   "Choose: {category}": "选择：{category}",
   "These behaviours have no profile category: report them in the game instead.": "这些行为没有对应的个人资料类别：请改为在游戏内举报。",
-  "Choose the category recommended above.": "选择上方推荐的类别。"
+  "Choose the category recommended above.": "选择上方推荐的类别。",
+  "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "请先在 OPN Report Kit 中准备包含你观察到的所有行为的综合举报文本。",
+  "Open the Steam reporting guide with this category": "使用此类别打开 Steam 举报指南",
+  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "针对玩家个人资料或单条评论应使用哪种 Steam 举报途径，并为每个类别提供举报草稿。"
 }

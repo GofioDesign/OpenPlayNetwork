@@ -25,8 +25,7 @@ fs.mkdirSync('.qa', {recursive:true});
   await page.click('[data-category="wallhack"]');
   await page.click('[data-category="harassment"]');
   await page.selectOption('.category-item:has([data-category="wallhack"]) select','confirmed');
-  await page.click('#applyRoute');
-  assert.equal(await page.inputValue('#steamPlayerCategory'),'They are cheating in a game');
+  assert.equal(await page.getAttribute('#applyRoute','href'),'steam-guide/?category='+encodeURIComponent('They are cheating in a game'));checks++;
   const id='76561197960337508';
   await page.route('**/steam-profile.php',route=>{
     assert.equal(route.request().postData(),'alias=robin');
@@ -94,12 +93,6 @@ fs.mkdirSync('.qa', {recursive:true});
    await page.locator('[data-copy-button="reportText"]').click();
    assert.equal(await page.evaluate(()=>window.copied.at(-1)),await page.locator('#reportText').inputValue());checks++;
   }
-  await page.locator('#steamPlayerCategory').selectOption('They are cheating in a game');
-  const playerCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['They are cheating in a game']);
-  assert((await page.locator('#steamPlayerDraft').inputValue()).includes(playerCategoryLabel));
-  await page.locator('#steamCommentCategory').selectOption('Threats or encouragement of violence');
-  const commentCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['Threats or encouragement of violence']);
-  assert((await page.locator('#steamCommentDraft').inputValue()).includes(commentCategoryLabel));
   await page.locator('[data-filter="griefing"]').click();
   assert.equal(await page.locator('.category-item:visible').count(),8);checks++;
   await page.locator('[data-filter="selected"]').click();
@@ -116,7 +109,7 @@ fs.mkdirSync('.qa', {recursive:true});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;
    await page.screenshot({path:`.qa/report-${width}.png`,fullPage:true});
   }
-  await page.locator('.tool-link').click();await page.waitForLoadState('load');assert.equal(await page.locator('html').getAttribute('lang'),'de');checks++;
+  await page.locator('.tool-link[href="kudos/"]').click();await page.waitForLoadState('load');assert.equal(await page.locator('html').getAttribute('lang'),'de');checks++;
   for(const language of languages){
    await page.locator(`[data-language="${language}"]`).click();
    assert(await page.evaluate(()=>copyKudosButton.querySelector('span').textContent===t('Copy')&&!toast.classList.contains('show')));checks++;
@@ -141,6 +134,15 @@ fs.mkdirSync('.qa', {recursive:true});
   await page.locator('[data-filter="all"]').click();
   for(const width of [360,768,1280]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;await page.screenshot({path:`.qa/kudos-${width}.png`,fullPage:true});}
   await page.locator('#clearSelection').click();assert.equal(await page.locator('#kudosText').inputValue(),'');checks++;
+  await page.goto('https://opn.test/steam-guide/?category='+encodeURIComponent('They are cheating in a game'));
+  assert.equal(await page.inputValue('#steamPlayerCategory'),'They are cheating in a game');checks++;
+  const playerCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['They are cheating in a game']);
+  assert((await page.locator('#steamPlayerDraft').inputValue()).includes(playerCategoryLabel));checks++;
+  await page.locator('#steamCommentCategory').selectOption('Threats or encouragement of violence');
+  const commentCategoryLabel=await page.evaluate(()=>opnTranslations[document.documentElement.lang]['Threats or encouragement of violence']);
+  assert((await page.locator('#steamCommentDraft').inputValue()).includes(commentCategoryLabel));checks++;
+  await page.locator('#copySteamCommentDraft').click();assert.equal(await page.evaluate(()=>window.copied.at(-1)),await page.locator('#steamCommentDraft').inputValue());checks++;
+  for(const width of [360,1280]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;await page.screenshot({path:`.qa/guide-${width}.png`,fullPage:true});}
   await page.goto('https://opn.test/');assert.equal(await page.locator('html').getAttribute('lang'),'fr');checks++;
   const detect=await page.evaluate(()=>['es-MX','en-GB','pt-BR','fr-CA','de-DE','ru-RU','zh','zh-CN','zh-SG','zh-Hans','zh-Hans-CN','it-IT'].map(opnI18n.resolveLanguage));
   assert.deepEqual(detect,['es','en','pt','fr','de','ru','zh-CN','zh-CN','zh-CN','zh-CN','zh-CN',null]);checks++;

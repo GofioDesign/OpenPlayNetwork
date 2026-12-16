@@ -551,7 +551,6 @@
   "This describes the evidence available, not a formal finding by Steam.": "Это описывает имеющиеся доказательства, а не официальное решение Steam.",
   "OPN suggestion": "Совет OPN",
   "Report in the game": "Пожаловаться в игре",
-  "Use this category": "Выбрать категорию",
   "Local reports": "Локальные жалобы",
   "Save report": "Сохранить жалобу",
   "Stored only in this browser. Saving does not submit a report.": "Только в этом браузере. Жалоба не отправляется.",
@@ -579,8 +578,6 @@
   "Report in the game: {list}.": "Сообщить в игре: {list}.",
   "Mention in the description: {list}.": "Упомяните в описании: {list}.",
   "Also report in the game: {list}.": "Также сообщите в игре: {list}.",
-  "Observed behaviour: {list}.": "Замеченное поведение: {list}.",
-  "Other related observations: {list}.": "Другие связанные наблюдения: {list}.",
   "Preferred order of reports": "Предпочтительный порядок жалоб",
   "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Подтверждённые доказательства всегда идут первыми. Если уровень доказательств одинаков, OPN следует этому порядку:",
   "Cheating and automation": "Читы и автоматизация",
@@ -605,5 +602,8 @@
   "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Вставьте ссылку на профиль Steam (steamcommunity.com/id/… или /profiles/…) или SteamID64.",
   "Choose: {category}": "Выберите: {category}",
   "These behaviours have no profile category: report them in the game instead.": "Для этих нарушений нет категории профиля: сообщите о них в игре.",
-  "Choose the category recommended above.": "Выберите категорию, рекомендованную выше."
+  "Choose the category recommended above.": "Выберите категорию, рекомендованную выше.",
+  "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Подготовьте общий текст жалобы со всеми замеченными нарушениями в OPN Report Kit.",
+  "Open the Steam reporting guide with this category": "Открыть руководство по жалобам Steam с этой категорией",
+  "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Какой способ жалобы Steam использовать для профиля игрока или отдельного комментария, с черновиком для каждой категории."
 }

@@ -553,7 +553,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "This describes the evidence available, not a formal finding by Steam.",
     "OPN suggestion": "OPN suggestion",
     "Report in the game": "Report in the game",
-    "Use this category": "Use this category",
     "Local reports": "Local reports",
     "Save report": "Save report",
     "Stored only in this browser. Saving does not submit a report.": "Stored only in this browser. Saving does not submit a report.",
@@ -581,8 +580,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "Report in the game: {list}.",
     "Mention in the description: {list}.": "Mention in the description: {list}.",
     "Also report in the game: {list}.": "Also report in the game: {list}.",
-    "Observed behaviour: {list}.": "Observed behaviour: {list}.",
-    "Other related observations: {list}.": "Other related observations: {list}.",
     "Preferred order of reports": "Preferred order of reports",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:",
     "Cheating and automation": "Cheating and automation",
@@ -607,7 +604,10 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.",
     "Choose: {category}": "Choose: {category}",
     "These behaviours have no profile category: report them in the game instead.": "These behaviours have no profile category: report them in the game instead.",
-    "Choose the category recommended above.": "Choose the category recommended above."
+    "Choose the category recommended above.": "Choose the category recommended above.",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.",
+    "Open the Steam reporting guide with this category": "Open the Steam reporting guide with this category",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Which Steam report route to use for a player profile or a single comment, with a report draft for each category."
   },
   "es": {
     "Community report kit": "Kit de denuncias de la comunidad",
@@ -1162,7 +1162,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "Esto describe la evidencia disponible, no una resolución oficial de Steam.",
     "OPN suggestion": "Sugerencia de OPN",
     "Report in the game": "Denunciar dentro del juego",
-    "Use this category": "Usar esta categoría",
     "Local reports": "Reportes locales",
     "Save report": "Guardar reporte",
     "Stored only in this browser. Saving does not submit a report.": "Solo se guarda en este navegador. Guardar no envía la denuncia.",
@@ -1190,8 +1189,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "Denuncia dentro del juego: {list}.",
     "Mention in the description: {list}.": "Menciónalo en la descripción: {list}.",
     "Also report in the game: {list}.": "Denuncia también dentro del juego: {list}.",
-    "Observed behaviour: {list}.": "Conducta observada: {list}.",
-    "Other related observations: {list}.": "Otras observaciones relacionadas: {list}.",
     "Preferred order of reports": "Orden preferente de denuncias",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Las pruebas confirmadas siempre van primero. Entre conductas con el mismo nivel de prueba, OPN sigue este orden:",
     "Cheating and automation": "Trampas y automatización",
@@ -1216,7 +1213,10 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Pega un enlace de perfil de Steam (steamcommunity.com/id/… o /profiles/…) o un SteamID64.",
     "Choose: {category}": "Elige: {category}",
     "These behaviours have no profile category: report them in the game instead.": "Estas conductas no tienen categoría de perfil: denúncialas dentro del juego.",
-    "Choose the category recommended above.": "Elige la categoría recomendada arriba."
+    "Choose the category recommended above.": "Elige la categoría recomendada arriba.",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepara el texto conjunto de la denuncia con todas las conductas que observaste en el OPN Report Kit.",
+    "Open the Steam reporting guide with this category": "Abrir la guía de denuncias de Steam con esta categoría",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Qué vía de denuncia de Steam usar para un perfil de jugador o un comentario concreto, con un borrador para cada categoría."
   },
   "pt": {
     "Community report kit": "Kit de denúncias da comunidade",
@@ -1771,7 +1771,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "Isto descreve as provas disponíveis, não uma decisão oficial da Steam.",
     "OPN suggestion": "Sugestão da OPN",
     "Report in the game": "Denunciar no jogo",
-    "Use this category": "Usar esta categoria",
     "Local reports": "Relatórios locais",
     "Save report": "Guardar relatório",
     "Stored only in this browser. Saving does not submit a report.": "Guardado apenas neste navegador. Guardar não envia a denúncia.",
@@ -1799,8 +1798,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "Denunciar dentro do jogo: {list}.",
     "Mention in the description: {list}.": "Mencione na descrição: {list}.",
     "Also report in the game: {list}.": "Denuncie também dentro do jogo: {list}.",
-    "Observed behaviour: {list}.": "Comportamento observado: {list}.",
-    "Other related observations: {list}.": "Outras observações relacionadas: {list}.",
     "Preferred order of reports": "Ordem preferencial de denúncias",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "As provas confirmadas vêm sempre primeiro. Entre comportamentos com o mesmo nível de prova, a OPN segue esta ordem:",
     "Cheating and automation": "Trapaças e automação",
@@ -1825,7 +1822,10 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Cole um link de perfil Steam (steamcommunity.com/id/… ou /profiles/…) ou um SteamID64.",
     "Choose: {category}": "Escolha: {category}",
     "These behaviours have no profile category: report them in the game instead.": "Estes comportamentos não têm categoria de perfil: denuncie-os dentro do jogo.",
-    "Choose the category recommended above.": "Escolha a categoria recomendada acima."
+    "Choose the category recommended above.": "Escolha a categoria recomendada acima.",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare o texto conjunto da denúncia com todos os comportamentos que observou no OPN Report Kit.",
+    "Open the Steam reporting guide with this category": "Abrir o guia de denúncias da Steam com esta categoria",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Que via de denúncia da Steam usar para um perfil de jogador ou um comentário específico, com um rascunho para cada categoria."
   },
   "fr": {
     "Community report kit": "Kit de signalement communautaire",
@@ -2380,7 +2380,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "Cela décrit les éléments disponibles, et non une décision officielle de Steam.",
     "OPN suggestion": "Suggestion OPN",
     "Report in the game": "Signaler dans le jeu",
-    "Use this category": "Utiliser cette catégorie",
     "Local reports": "Signalements locaux",
     "Save report": "Enregistrer le signalement",
     "Stored only in this browser. Saving does not submit a report.": "Stocké uniquement dans ce navigateur. Aucun signalement envoyé.",
@@ -2408,8 +2407,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "Signaler dans le jeu : {list}.",
     "Mention in the description: {list}.": "À mentionner dans la description : {list}.",
     "Also report in the game: {list}.": "Signalez aussi dans le jeu : {list}.",
-    "Observed behaviour: {list}.": "Comportement observé : {list}.",
-    "Other related observations: {list}.": "Autres observations liées : {list}.",
     "Preferred order of reports": "Ordre de signalement recommandé",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Les preuves confirmées passent toujours en premier. Entre des comportements au même niveau de preuve, OPN suit cet ordre :",
     "Cheating and automation": "Triche et automatisation",
@@ -2434,7 +2431,10 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Collez un lien de profil Steam (steamcommunity.com/id/… ou /profiles/…) ou un SteamID64.",
     "Choose: {category}": "Choisissez : {category}",
     "These behaviours have no profile category: report them in the game instead.": "Ces comportements n'ont pas de catégorie de profil : signalez-les plutôt dans le jeu.",
-    "Choose the category recommended above.": "Choisissez la catégorie recommandée ci-dessus."
+    "Choose the category recommended above.": "Choisissez la catégorie recommandée ci-dessus.",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Préparez le texte de signalement combiné avec tous les comportements observés dans l'OPN Report Kit.",
+    "Open the Steam reporting guide with this category": "Ouvrir le guide de signalement Steam avec cette catégorie",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Quelle procédure de signalement Steam utiliser pour un profil de joueur ou un commentaire précis, avec un brouillon pour chaque catégorie."
   },
   "de": {
     "Community report kit": "Meldehilfe der Community",
@@ -2989,7 +2989,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "Dies beschreibt die vorhandenen Belege, nicht eine offizielle Feststellung durch Steam.",
     "OPN suggestion": "OPN-Empfehlung",
     "Report in the game": "Im Spiel melden",
-    "Use this category": "Kategorie übernehmen",
     "Local reports": "Lokale Meldungen",
     "Save report": "Meldung speichern",
     "Stored only in this browser. Saving does not submit a report.": "Nur in diesem Browser gespeichert. Es wird keine Meldung gesendet.",
@@ -3017,8 +3016,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "Im Spiel melden: {list}.",
     "Mention in the description: {list}.": "In der Beschreibung erwähnen: {list}.",
     "Also report in the game: {list}.": "Zusätzlich im Spiel melden: {list}.",
-    "Observed behaviour: {list}.": "Beobachtetes Verhalten: {list}.",
-    "Other related observations: {list}.": "Weitere zugehörige Beobachtungen: {list}.",
     "Preferred order of reports": "Bevorzugte Reihenfolge der Meldungen",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Bestätigte Beweise haben immer Vorrang. Bei Verhaltensweisen mit gleichem Beweisstand folgt OPN dieser Reihenfolge:",
     "Cheating and automation": "Cheats und Automatisierung",
@@ -3043,7 +3040,10 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Füge einen Steam-Profillink (steamcommunity.com/id/… oder /profiles/…) oder eine SteamID64 ein.",
     "Choose: {category}": "Wähle: {category}",
     "These behaviours have no profile category: report them in the game instead.": "Für diese Verhaltensweisen gibt es keine Profilkategorie: Melde sie stattdessen im Spiel.",
-    "Choose the category recommended above.": "Wähle die oben empfohlene Kategorie."
+    "Choose the category recommended above.": "Wähle die oben empfohlene Kategorie.",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Erstelle den zusammengefassten Meldetext mit allen beobachteten Verhaltensweisen im OPN Report Kit.",
+    "Open the Steam reporting guide with this category": "Steam-Meldeleitfaden mit dieser Kategorie öffnen",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Welcher Steam-Meldeweg für ein Spielerprofil oder einen einzelnen Kommentar passt, mit einem Entwurf für jede Kategorie."
   },
   "ru": {
     "Community report kit": "Набор шаблонов жалоб сообщества",
@@ -3598,7 +3598,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "Это описывает имеющиеся доказательства, а не официальное решение Steam.",
     "OPN suggestion": "Совет OPN",
     "Report in the game": "Пожаловаться в игре",
-    "Use this category": "Выбрать категорию",
     "Local reports": "Локальные жалобы",
     "Save report": "Сохранить жалобу",
     "Stored only in this browser. Saving does not submit a report.": "Только в этом браузере. Жалоба не отправляется.",
@@ -3626,8 +3625,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "Сообщить в игре: {list}.",
     "Mention in the description: {list}.": "Упомяните в описании: {list}.",
     "Also report in the game: {list}.": "Также сообщите в игре: {list}.",
-    "Observed behaviour: {list}.": "Замеченное поведение: {list}.",
-    "Other related observations: {list}.": "Другие связанные наблюдения: {list}.",
     "Preferred order of reports": "Предпочтительный порядок жалоб",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "Подтверждённые доказательства всегда идут первыми. Если уровень доказательств одинаков, OPN следует этому порядку:",
     "Cheating and automation": "Читы и автоматизация",
@@ -3652,7 +3649,10 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "Вставьте ссылку на профиль Steam (steamcommunity.com/id/… или /profiles/…) или SteamID64.",
     "Choose: {category}": "Выберите: {category}",
     "These behaviours have no profile category: report them in the game instead.": "Для этих нарушений нет категории профиля: сообщите о них в игре.",
-    "Choose the category recommended above.": "Выберите категорию, рекомендованную выше."
+    "Choose the category recommended above.": "Выберите категорию, рекомендованную выше.",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Подготовьте общий текст жалобы со всеми замеченными нарушениями в OPN Report Kit.",
+    "Open the Steam reporting guide with this category": "Открыть руководство по жалобам Steam с этой категорией",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Какой способ жалобы Steam использовать для профиля игрока или отдельного комментария, с черновиком для каждой категории."
   },
   "zh-CN": {
     "Community report kit": "社区举报工具",
@@ -4207,7 +4207,6 @@ const opnTranslations = {
     "This describes the evidence available, not a formal finding by Steam.": "此选项描述现有证据，并不代表 Steam 已作出正式认定。",
     "OPN suggestion": "OPN 建议",
     "Report in the game": "在游戏内举报",
-    "Use this category": "使用此类别",
     "Local reports": "本地举报记录",
     "Save report": "保存举报",
     "Stored only in this browser. Saving does not submit a report.": "仅保存在此浏览器中。保存不会提交举报。",
@@ -4235,8 +4234,6 @@ const opnTranslations = {
     "Report in the game: {list}.": "在游戏内举报：{list}。",
     "Mention in the description: {list}.": "在描述中提及：{list}。",
     "Also report in the game: {list}.": "同时在游戏内举报：{list}。",
-    "Observed behaviour: {list}.": "观察到的行为：{list}。",
-    "Other related observations: {list}.": "其他相关观察：{list}。",
     "Preferred order of reports": "举报优先顺序",
     "Confirmed evidence always comes first. Between behaviours with the same evidence level, OPN follows this order:": "已确认的证据始终优先。证据级别相同时，OPN 按以下顺序推荐：",
     "Cheating and automation": "作弊与自动化",
@@ -4261,6 +4258,9 @@ const opnTranslations = {
     "Paste a Steam profile link (steamcommunity.com/id/… or /profiles/…) or a SteamID64.": "请粘贴 Steam 个人资料链接（steamcommunity.com/id/… 或 /profiles/…）或 SteamID64。",
     "Choose: {category}": "选择：{category}",
     "These behaviours have no profile category: report them in the game instead.": "这些行为没有对应的个人资料类别：请改为在游戏内举报。",
-    "Choose the category recommended above.": "选择上方推荐的类别。"
+    "Choose the category recommended above.": "选择上方推荐的类别。",
+    "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "请先在 OPN Report Kit 中准备包含你观察到的所有行为的综合举报文本。",
+    "Open the Steam reporting guide with this category": "使用此类别打开 Steam 举报指南",
+    "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "针对玩家个人资料或单条评论应使用哪种 Steam 举报途径，并为每个类别提供举报草稿。"
   }
 };
