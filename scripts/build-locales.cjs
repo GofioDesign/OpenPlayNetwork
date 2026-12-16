@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const languages = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'zh-CN'];
+const languages = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'zh-CN', 'ja', 'tr'];
 const catalogs = Object.fromEntries(languages.map(language => [language, JSON.parse(fs.readFileSync(path.join(root, 'locales', `${language}.json`), 'utf8'))]));
 const englishKeys = Object.keys(catalogs.en).sort();
 for (const language of languages) {

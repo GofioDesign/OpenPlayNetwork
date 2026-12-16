@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const languages = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'zh-CN'];
+const languages = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'zh-CN', 'ja', 'tr'];
 const catalogs = vm.runInNewContext(read('locales.js') + '\nopnTranslations');
 const keys = Object.keys(catalogs.en).sort();
 for (const language of languages) {
@@ -65,7 +65,7 @@ for (const quality of Object.values(qualities)) {
   assert.deepEqual(Object.keys(quality.ratings).sort(), ['extreme', 'negative', 'neutral', 'positive', 'top', 'zero']);
 }
 // Combined Kudos comments use an implicit subject, with no repeated personal label.
-const explicitSubjects = { en: /\bthe player\b/i, es: /\b(?:el|del|al) jugador\b/i, pt: /\b(?:o|do|ao) jogador\b/i, fr: /\b(?:le|du|au) joueur\b/i, de: /\b(?:der|den|dem|des) Spieler(?:s)?\b/, ru: /(?<!\p{L})игрок(?:а|у|ом)?(?!\p{L})/iu, 'zh-CN': /^(?:这位|这名|该)?玩家/ };
+const explicitSubjects = { en: /\bthe player\b/i, es: /\b(?:el|del|al) jugador\b/i, pt: /\b(?:o|do|ao) jogador\b/i, fr: /\b(?:le|du|au) joueur\b/i, de: /\b(?:der|den|dem|des) Spieler(?:s)?\b/, ru: /(?<!\p{L})игрок(?:а|у|ом)?(?!\p{L})/iu, 'zh-CN': /^(?:这位|这名|该)?玩家/, ja: /^(?:この|その)?プレイヤー(?:は|が)/, tr: /^(?:Bu )?oyuncu\b/i };
 for (const language of languages) {
   for (const quality of Object.values(qualities)) for (const rating of Object.values(quality.ratings)) {
     assert(!explicitSubjects[language].test(catalogs[language][rating.comment]), `${language}: repeated explicit subject: ${rating.comment}`);
@@ -99,4 +99,4 @@ for (const file of ['index.html', 'kudos/index.html', 'steam-guide/index.html'])
 }
 assert.deepEqual(untranslatedStatic, [], 'Static text without a catalog entry');
 
-console.log(`PASS: ${keys.length} strings × 7 languages; 28 report categories; 19 Kudos qualities × 6 ratings; exact email route and base URL.`);
+console.log(`PASS: ${keys.length} strings × ${languages.length} languages; 28 report categories; 19 Kudos qualities × 6 ratings; exact email route and base URL.`);

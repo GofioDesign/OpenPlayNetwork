@@ -18,7 +18,7 @@ Open `index.html` directly, or serve the directory with any static web server.
 
 ## Languages
 
-Report Kit and Player Feedback (Kudos) support **ES, EN, PT, FR, DE, RU and simplified Chinese (zh-CN)**. The seven circular flag buttons have accessible language names and tooltips; only the flags are visible. The active language is indicated by a ring.
+Report Kit, Player Feedback (Kudos) and the Steam reporting guide support **ES, EN, PT, FR, DE, RU, simplified Chinese (zh-CN), Japanese (JA) and Turkish (TR)**. The nine circular flag buttons have accessible language names and tooltips; only the flags are visible. The active language is indicated by a ring.
 
 Both pages share the browser-local `opnLanguage` preference. A saved choice takes precedence over the first supported language in `navigator.languages`; unsupported browsers fall back to Spanish. Regional variants map to their base language, and Chinese variants use simplified Chinese. Changing language immediately regenerates reports, comments, sharing messages, category help and the daily bot email while retaining selected categories, ratings, the promotion option and saved profiles. If browser storage is blocked, the selector still works for the current page, but the preference and bot queue cannot persist.
 
@@ -32,7 +32,7 @@ The translations combine machine-assisted drafts with reviewed interface terms a
 
 Run `node tests/locales.test.cjs` to check catalog coverage, interpolation tokens, all report and Kudos fields, the base URL and the fixed bot email details.
 
-For optional browser checks, install `playwright-core` locally and run `node tests/browser-i18n.cjs` from the repository root. Set `OPN_BROWSER_PATH` to a Chromium browser executable (Windows defaults to Edge). The test serves local files through an intercepted test origin, mocks clipboard/sharing, and sends no reports. It checks all seven languages, all categories and rating tiers, selection retention, the daily queue, storage failure, copy feedback and layouts at 360, 768 and 1280 pixels. Screenshots go into the ignored `.qa/` directory. This is test tooling only; the site has no runtime dependencies.
+For optional browser checks, install `playwright-core` locally and run `node tests/browser-i18n.cjs` from the repository root. Set `OPN_BROWSER_PATH` to a Chromium browser executable (Windows defaults to Edge). The test serves local files through an intercepted test origin, mocks clipboard/sharing, and sends no reports. It checks all nine languages, all categories and rating tiers, selection retention, the daily queue, storage failure, copy feedback and layouts at 360, 768 and 1280 pixels. Screenshots go into the ignored `.qa/` directory. This is test tooling only; the site has no runtime dependencies.
 
 ## Publish with GitHub Pages
 
