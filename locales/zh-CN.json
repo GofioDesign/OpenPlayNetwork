@@ -485,7 +485,7 @@
   "Choose the closest match": "选择最符合情况的类别",
   "They have an inappropriate avatar picture": "头像图片不当",
   "They have an inappropriate profile name": "个人资料名称不当",
-  "They are posting inappropriate or offensive content": "发布不当或冒犯性内容",
+  "They are posting inappropriate or offensive content": "张贴不当内容或攻击性内容",
   "They are cheating in a game": "在游戏中作弊",
   "Player report draft": "玩家举报草稿",
   "I am reporting this Steam profile for: {category}.": "我举报此 Steam 个人资料，原因是：{category}。",
@@ -597,7 +597,7 @@
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "请先在 OPN Report Kit 中准备包含你观察到的所有行为的综合举报文本。",
   "Open the Steam reporting guide with this category": "使用此类别打开 Steam 举报指南",
   "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "针对玩家个人资料或单条评论应使用哪种 Steam 举报途径，并为每个类别提供举报草稿。",
-  "They are spamming, annoying or harassing me": "向我发送垃圾信息、骚扰或纠缠我",
-  "They are involved in theft, scamming, fraud or other malicious activity": "涉及盗窃、诈骗、欺诈或其他恶意活动",
+  "They are spamming, annoying or harassing me": "滥发邮件，造成骚扰",
+  "They are involved in theft, scamming, fraud or other malicious activity": "涉及盗窃、欺诈或其他恶意活动",
   "Option {number} of {total} in Steam's report menu": "Steam 举报菜单中的第 {number} 项（共 {total} 项）"
 }
