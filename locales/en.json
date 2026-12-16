@@ -482,7 +482,7 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.",
   "Steam category": "Steam category",
   "Choose the closest match": "Choose the closest match",
-  "They have an inappropriate avatar image": "They have an inappropriate avatar image",
+  "They have an inappropriate avatar picture": "They have an inappropriate avatar picture",
   "They have an inappropriate profile name": "They have an inappropriate profile name",
   "They are posting inappropriate or offensive content": "They are posting inappropriate or offensive content",
   "They are cheating in a game": "They are cheating in a game",
@@ -597,7 +597,7 @@
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.",
   "Open the Steam reporting guide with this category": "Open the Steam reporting guide with this category",
   "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.",
-  "They are spamming, bothering or harassing me": "They are spamming, bothering or harassing me",
-  "They are involved in theft, scams, fraud or other malicious activity": "They are involved in theft, scams, fraud or other malicious activity",
+  "They are spamming, annoying or harassing me": "They are spamming, annoying or harassing me",
+  "They are involved in theft, scamming, fraud or other malicious activity": "They are involved in theft, scamming, fraud or other malicious activity",
   "Option {number} of {total} in Steam's report menu": "Option {number} of {total} in Steam's report menu"
 }

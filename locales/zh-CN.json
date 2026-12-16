@@ -483,7 +483,7 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "如果 Steam 的个人资料举报流程只允许提交一次，请选择最符合关键证据的一项类别。在描述中简要提及其他相关情况，并将完整记录保存在 OPN 中。不要重复或批量举报。",
   "Steam category": "Steam 类别",
   "Choose the closest match": "选择最符合情况的类别",
-  "They have an inappropriate avatar image": "头像图片不当",
+  "They have an inappropriate avatar picture": "头像图片不当",
   "They have an inappropriate profile name": "个人资料名称不当",
   "They are posting inappropriate or offensive content": "发布不当或冒犯性内容",
   "They are cheating in a game": "在游戏中作弊",
@@ -597,7 +597,7 @@
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "请先在 OPN Report Kit 中准备包含你观察到的所有行为的综合举报文本。",
   "Open the Steam reporting guide with this category": "使用此类别打开 Steam 举报指南",
   "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "针对玩家个人资料或单条评论应使用哪种 Steam 举报途径，并为每个类别提供举报草稿。",
-  "They are spamming, bothering or harassing me": "向我发送垃圾信息、骚扰或纠缠我",
-  "They are involved in theft, scams, fraud or other malicious activity": "涉及盗窃、诈骗、欺诈或其他恶意活动",
+  "They are spamming, annoying or harassing me": "向我发送垃圾信息、骚扰或纠缠我",
+  "They are involved in theft, scamming, fraud or other malicious activity": "涉及盗窃、诈骗、欺诈或其他恶意活动",
   "Option {number} of {total} in Steam's report menu": "Steam 举报菜单中的第 {number} 项（共 {total} 项）"
 }

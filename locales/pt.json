@@ -482,7 +482,7 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Quando o formulário de perfil do Steam só permitir uma denúncia, escolha a única categoria que melhor corresponde às provas mais relevantes. Mencione brevemente outros factos relacionados na descrição e mantenha o registo completo na OPN. Não envie denúncias duplicadas nem em massa.",
   "Steam category": "Categoria do Steam",
   "Choose the closest match": "Escolha a opção mais adequada",
-  "They have an inappropriate avatar image": "Tem uma imagem de avatar inadequada",
+  "They have an inappropriate avatar picture": "Tem uma imagem de avatar inadequada",
   "They have an inappropriate profile name": "Tem um nome de perfil inadequado",
   "They are posting inappropriate or offensive content": "Está a publicar conteúdo inadequado ou ofensivo",
   "They are cheating in a game": "Está a fazer batota num jogo",
@@ -597,7 +597,7 @@
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare o texto conjunto da denúncia com todos os comportamentos que observou no OPN Report Kit.",
   "Open the Steam reporting guide with this category": "Abrir o guia de denúncias da Steam com esta categoria",
   "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Que via de denúncia da Steam usar para um perfil de jogador ou um comentário específico, com um rascunho para cada categoria.",
-  "They are spamming, bothering or harassing me": "Está a enviar-me spam, a incomodar-me ou a assediar-me",
-  "They are involved in theft, scams, fraud or other malicious activity": "Está envolvida em roubos, burlas, fraudes ou outras atividades maliciosas",
+  "They are spamming, annoying or harassing me": "Está a enviar-me spam, a incomodar-me ou a assediar-me",
+  "They are involved in theft, scamming, fraud or other malicious activity": "Está envolvida em roubos, burlas, fraudes ou outras atividades maliciosas",
   "Option {number} of {total} in Steam's report menu": "Opção {number} de {total} do menu de denúncia da Steam"
 }

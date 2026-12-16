@@ -605,11 +605,11 @@ let saving = false;
 
 // Steam's profile report menu, in the order Steam shows it.
 const steamReportMenu = [
-  "They have an inappropriate avatar image",
+  "They have an inappropriate avatar picture",
   "They have an inappropriate profile name",
   "They are posting inappropriate or offensive content",
-  "They are spamming, bothering or harassing me",
-  "They are involved in theft, scams, fraud or other malicious activity",
+  "They are spamming, annoying or harassing me",
+  "They are involved in theft, scamming, fraud or other malicious activity",
   "They are cheating in a game",
 ];
 const steamRoutes = {

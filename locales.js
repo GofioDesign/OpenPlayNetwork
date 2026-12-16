@@ -484,7 +484,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.",
     "Steam category": "Steam category",
     "Choose the closest match": "Choose the closest match",
-    "They have an inappropriate avatar image": "They have an inappropriate avatar image",
+    "They have an inappropriate avatar picture": "They have an inappropriate avatar picture",
     "They have an inappropriate profile name": "They have an inappropriate profile name",
     "They are posting inappropriate or offensive content": "They are posting inappropriate or offensive content",
     "They are cheating in a game": "They are cheating in a game",
@@ -599,8 +599,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.",
     "Open the Steam reporting guide with this category": "Open the Steam reporting guide with this category",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.",
-    "They are spamming, bothering or harassing me": "They are spamming, bothering or harassing me",
-    "They are involved in theft, scams, fraud or other malicious activity": "They are involved in theft, scams, fraud or other malicious activity",
+    "They are spamming, annoying or harassing me": "They are spamming, annoying or harassing me",
+    "They are involved in theft, scamming, fraud or other malicious activity": "They are involved in theft, scamming, fraud or other malicious activity",
     "Option {number} of {total} in Steam's report menu": "Option {number} of {total} in Steam's report menu"
   },
   "es": {
@@ -1087,7 +1087,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Cuando el formulario de perfil de Steam solo permita una denuncia, elige la única categoría que mejor encaje con las pruebas más relevantes. Menciona brevemente otros hechos relacionados en la descripción y conserva el expediente completo en OPN. No envíes denuncias duplicadas ni masivas.",
     "Steam category": "Categoría de Steam",
     "Choose the closest match": "Elige la opción más adecuada",
-    "They have an inappropriate avatar image": "Tiene una imagen de avatar inapropiada",
+    "They have an inappropriate avatar picture": "Tiene una imagen de avatar inapropiada",
     "They have an inappropriate profile name": "Tiene un nombre de perfil inapropiado",
     "They are posting inappropriate or offensive content": "Está publicando contenido inapropiado u ofensivo",
     "They are cheating in a game": "Está haciendo trampas en un juego",
@@ -1202,8 +1202,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepara el texto conjunto de la denuncia con todas las conductas que observaste en el OPN Report Kit.",
     "Open the Steam reporting guide with this category": "Abrir la guía de denuncias de Steam con esta categoría",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Qué vía de denuncia de Steam usar para un perfil de jugador o un comentario concreto, con un borrador para cada categoría.",
-    "They are spamming, bothering or harassing me": "Me está enviando spam, molestando o acosando",
-    "They are involved in theft, scams, fraud or other malicious activity": "Está involucrada en robos, estafas, fraudes u otras actividades malintencionadas",
+    "They are spamming, annoying or harassing me": "Me está enviando spam, molestando o acosando",
+    "They are involved in theft, scamming, fraud or other malicious activity": "Está involucrada en robos, estafas, fraudes u otras actividades malintencionadas",
     "Option {number} of {total} in Steam's report menu": "Opción {number} de {total} del menú de denuncia de Steam"
   },
   "pt": {
@@ -1690,7 +1690,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Quando o formulário de perfil do Steam só permitir uma denúncia, escolha a única categoria que melhor corresponde às provas mais relevantes. Mencione brevemente outros factos relacionados na descrição e mantenha o registo completo na OPN. Não envie denúncias duplicadas nem em massa.",
     "Steam category": "Categoria do Steam",
     "Choose the closest match": "Escolha a opção mais adequada",
-    "They have an inappropriate avatar image": "Tem uma imagem de avatar inadequada",
+    "They have an inappropriate avatar picture": "Tem uma imagem de avatar inadequada",
     "They have an inappropriate profile name": "Tem um nome de perfil inadequado",
     "They are posting inappropriate or offensive content": "Está a publicar conteúdo inadequado ou ofensivo",
     "They are cheating in a game": "Está a fazer batota num jogo",
@@ -1805,8 +1805,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Prepare o texto conjunto da denúncia com todos os comportamentos que observou no OPN Report Kit.",
     "Open the Steam reporting guide with this category": "Abrir o guia de denúncias da Steam com esta categoria",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Que via de denúncia da Steam usar para um perfil de jogador ou um comentário específico, com um rascunho para cada categoria.",
-    "They are spamming, bothering or harassing me": "Está a enviar-me spam, a incomodar-me ou a assediar-me",
-    "They are involved in theft, scams, fraud or other malicious activity": "Está envolvida em roubos, burlas, fraudes ou outras atividades maliciosas",
+    "They are spamming, annoying or harassing me": "Está a enviar-me spam, a incomodar-me ou a assediar-me",
+    "They are involved in theft, scamming, fraud or other malicious activity": "Está envolvida em roubos, burlas, fraudes ou outras atividades maliciosas",
     "Option {number} of {total} in Steam's report menu": "Opção {number} de {total} do menu de denúncia da Steam"
   },
   "fr": {
@@ -2293,7 +2293,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Lorsque le formulaire de profil Steam ne permet qu’un seul signalement, choisissez la catégorie qui correspond le mieux aux preuves les plus pertinentes. Mentionnez brièvement les autres faits liés dans la description et conservez le dossier complet dans OPN. N’envoyez pas de signalements en double ou en masse.",
     "Steam category": "Catégorie Steam",
     "Choose the closest match": "Choisissez l’option la plus adaptée",
-    "They have an inappropriate avatar image": "Son avatar est inapproprié",
+    "They have an inappropriate avatar picture": "Son avatar est inapproprié",
     "They have an inappropriate profile name": "Son nom de profil est inapproprié",
     "They are posting inappropriate or offensive content": "Publie du contenu inapproprié ou offensant",
     "They are cheating in a game": "Triche dans un jeu",
@@ -2408,8 +2408,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Préparez le texte de signalement combiné avec tous les comportements observés dans l'OPN Report Kit.",
     "Open the Steam reporting guide with this category": "Ouvrir le guide de signalement Steam avec cette catégorie",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Quelle procédure de signalement Steam utiliser pour un profil de joueur ou un commentaire précis, avec un brouillon pour chaque catégorie.",
-    "They are spamming, bothering or harassing me": "M'envoie du spam, m'importune ou me harcèle",
-    "They are involved in theft, scams, fraud or other malicious activity": "Est impliqué dans des vols, des escroqueries, des fraudes ou d'autres activités malveillantes",
+    "They are spamming, annoying or harassing me": "M'envoie du spam, m'importune ou me harcèle",
+    "They are involved in theft, scamming, fraud or other malicious activity": "Est impliqué dans des vols, des escroqueries, des fraudes ou d'autres activités malveillantes",
     "Option {number} of {total} in Steam's report menu": "Option {number} sur {total} du menu de signalement de Steam"
   },
   "de": {
@@ -2896,7 +2896,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Wenn das Steam-Profilformular nur eine Meldung zulässt, wähle die einzelne Kategorie, die am besten zu den aussagekräftigsten Belegen passt. Erwähne weitere relevante Beobachtungen kurz in der Beschreibung und bewahre die vollständige Dokumentation in OPN auf. Keine doppelten oder massenhaften Meldungen einreichen.",
     "Steam category": "Steam-Kategorie",
     "Choose the closest match": "Wähle die passendste Option",
-    "They have an inappropriate avatar image": "Hat ein unangemessenes Avatarbild",
+    "They have an inappropriate avatar picture": "Hat ein unangemessenes Avatarbild",
     "They have an inappropriate profile name": "Hat einen unangemessenen Profilnamen",
     "They are posting inappropriate or offensive content": "Veröffentlicht unangemessene oder beleidigende Inhalte",
     "They are cheating in a game": "Betrügt in einem Spiel",
@@ -3011,8 +3011,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Erstelle den zusammengefassten Meldetext mit allen beobachteten Verhaltensweisen im OPN Report Kit.",
     "Open the Steam reporting guide with this category": "Steam-Meldeleitfaden mit dieser Kategorie öffnen",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Welcher Steam-Meldeweg für ein Spielerprofil oder einen einzelnen Kommentar passt, mit einem Entwurf für jede Kategorie.",
-    "They are spamming, bothering or harassing me": "Sendet mir Spam, belästigt oder bedrängt mich",
-    "They are involved in theft, scams, fraud or other malicious activity": "Ist an Diebstahl, Betrug, Täuschung oder anderen böswilligen Aktivitäten beteiligt",
+    "They are spamming, annoying or harassing me": "Sendet mir Spam, belästigt oder bedrängt mich",
+    "They are involved in theft, scamming, fraud or other malicious activity": "Ist an Diebstahl, Betrug, Täuschung oder anderen böswilligen Aktivitäten beteiligt",
     "Option {number} of {total} in Steam's report menu": "Option {number} von {total} im Steam-Meldemenü"
   },
   "ru": {
@@ -3500,7 +3500,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Если форма жалобы на профиль Steam позволяет отправить только одну жалобу, выберите единственную категорию, которая лучше всего соответствует наиболее веским доказательствам. Кратко укажите другие относящиеся к делу наблюдения в описании, а полную запись сохраните в OPN. Не отправляйте дублирующие или массовые жалобы.",
     "Steam category": "Категория Steam",
     "Choose the closest match": "Выберите наиболее подходящий вариант",
-    "They have an inappropriate avatar image": "У него неприемлемое изображение аватара",
+    "They have an inappropriate avatar picture": "У него неприемлемое изображение аватара",
     "They have an inappropriate profile name": "У него неприемлемое имя профиля",
     "They are posting inappropriate or offensive content": "Публикует неприемлемый или оскорбительный контент",
     "They are cheating in a game": "Использует читы в игре",
@@ -3614,8 +3614,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Подготовьте общий текст жалобы со всеми замеченными нарушениями в OPN Report Kit.",
     "Open the Steam reporting guide with this category": "Открыть руководство по жалобам Steam с этой категорией",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Какой способ жалобы Steam использовать для профиля игрока или отдельного комментария, с черновиком для каждой категории.",
-    "They are spamming, bothering or harassing me": "Рассылает мне спам, донимает или преследует меня",
-    "They are involved in theft, scams, fraud or other malicious activity": "Замешан в краже, мошенничестве, обмане или другой злонамеренной деятельности",
+    "They are spamming, annoying or harassing me": "Рассылает мне спам, донимает или преследует меня",
+    "They are involved in theft, scamming, fraud or other malicious activity": "Замешан в краже, мошенничестве, обмане или другой злонамеренной деятельности",
     "Option {number} of {total} in Steam's report menu": "Вариант {number} из {total} в меню жалоб Steam"
   },
   "zh-CN": {
@@ -4103,7 +4103,7 @@ const opnTranslations = {
     "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "如果 Steam 的个人资料举报流程只允许提交一次，请选择最符合关键证据的一项类别。在描述中简要提及其他相关情况，并将完整记录保存在 OPN 中。不要重复或批量举报。",
     "Steam category": "Steam 类别",
     "Choose the closest match": "选择最符合情况的类别",
-    "They have an inappropriate avatar image": "头像图片不当",
+    "They have an inappropriate avatar picture": "头像图片不当",
     "They have an inappropriate profile name": "个人资料名称不当",
     "They are posting inappropriate or offensive content": "发布不当或冒犯性内容",
     "They are cheating in a game": "在游戏中作弊",
@@ -4217,8 +4217,8 @@ const opnTranslations = {
     "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "请先在 OPN Report Kit 中准备包含你观察到的所有行为的综合举报文本。",
     "Open the Steam reporting guide with this category": "使用此类别打开 Steam 举报指南",
     "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "针对玩家个人资料或单条评论应使用哪种 Steam 举报途径，并为每个类别提供举报草稿。",
-    "They are spamming, bothering or harassing me": "向我发送垃圾信息、骚扰或纠缠我",
-    "They are involved in theft, scams, fraud or other malicious activity": "涉及盗窃、诈骗、欺诈或其他恶意活动",
+    "They are spamming, annoying or harassing me": "向我发送垃圾信息、骚扰或纠缠我",
+    "They are involved in theft, scamming, fraud or other malicious activity": "涉及盗窃、诈骗、欺诈或其他恶意活动",
     "Option {number} of {total} in Steam's report menu": "Steam 举报菜单中的第 {number} 项（共 {total} 项）"
   }
 };

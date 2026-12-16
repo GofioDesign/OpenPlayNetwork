@@ -36,7 +36,7 @@ for (const category of griefingCategories) {
 assert(html.includes('data-filter="griefing"'));
 
 const steamPlayerOptions = [...guideHtml.matchAll(/<option value="((?:They |Their )[^"]+)">/g)].map(match => match[1]);
-assert.deepEqual(steamPlayerOptions, ["They have an inappropriate avatar image", "They have an inappropriate profile name", "They are posting inappropriate or offensive content", "They are spamming, bothering or harassing me", "They are involved in theft, scams, fraud or other malicious activity", "They are cheating in a game"], "Steam profile report menu, in Steam order");
+assert.deepEqual(steamPlayerOptions, ["They have an inappropriate avatar picture", "They have an inappropriate profile name", "They are posting inappropriate or offensive content", "They are spamming, annoying or harassing me", "They are involved in theft, scamming, fraud or other malicious activity", "They are cheating in a game"], "Steam profile report menu, in Steam order");
 for (const option of steamPlayerOptions) assert(Object.hasOwn(catalogs.en, option), `Missing Steam player category translation: ${option}`);
 const steamCommentOptions = [...guideHtml.matchAll(/<option(?: value="[^"]+")?>(Harassment or targeted abuse|Threats or encouragement of violence|Racism, xenophobia or discrimination|Sexual harassment or sexual content|Spam or unsolicited advertising|Scams, phishing or malicious links|Personal information or doxxing|Trolling or deliberate provocation|Other inappropriate or offensive content)<\/option>/g)].map(match => match[1]);
 assert.equal(steamCommentOptions.length, 9);

@@ -482,7 +482,7 @@
   "When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.": "Lorsque le formulaire de profil Steam ne permet qu’un seul signalement, choisissez la catégorie qui correspond le mieux aux preuves les plus pertinentes. Mentionnez brièvement les autres faits liés dans la description et conservez le dossier complet dans OPN. N’envoyez pas de signalements en double ou en masse.",
   "Steam category": "Catégorie Steam",
   "Choose the closest match": "Choisissez l’option la plus adaptée",
-  "They have an inappropriate avatar image": "Son avatar est inapproprié",
+  "They have an inappropriate avatar picture": "Son avatar est inapproprié",
   "They have an inappropriate profile name": "Son nom de profil est inapproprié",
   "They are posting inappropriate or offensive content": "Publie du contenu inapproprié ou offensant",
   "They are cheating in a game": "Triche dans un jeu",
@@ -597,7 +597,7 @@
   "Prepare the combined report text with every behaviour you observed in the OPN Report Kit.": "Préparez le texte de signalement combiné avec tous les comportements observés dans l'OPN Report Kit.",
   "Open the Steam reporting guide with this category": "Ouvrir le guide de signalement Steam avec cette catégorie",
   "Which Steam report route to use for a player profile or a single comment, with a report draft for each category.": "Quelle procédure de signalement Steam utiliser pour un profil de joueur ou un commentaire précis, avec un brouillon pour chaque catégorie.",
-  "They are spamming, bothering or harassing me": "M'envoie du spam, m'importune ou me harcèle",
-  "They are involved in theft, scams, fraud or other malicious activity": "Est impliqué dans des vols, des escroqueries, des fraudes ou d'autres activités malveillantes",
+  "They are spamming, annoying or harassing me": "M'envoie du spam, m'importune ou me harcèle",
+  "They are involved in theft, scamming, fraud or other malicious activity": "Est impliqué dans des vols, des escroqueries, des fraudes ou d'autres activités malveillantes",
   "Option {number} of {total} in Steam's report menu": "Option {number} sur {total} du menu de signalement de Steam"
 }
