@@ -52,3 +52,9 @@ Serve over HTTPS. Explicit saves use IndexedDB (opn-reports, version 1), separat
 Each report has an immutable UUID. SteamID64 is a decimal string, never a JavaScript number. Preserve separate reports for the same player. Never merge by vanity alias. A null steamId64 means unresolved. Aliases can change owners, so check the identity at the time of the incident before manually assigning an ID.
 
 For automatic vanity lookup, serve steam-profile.php alongside index.html with PHP 8 and cURL. Only the alias is posted. The endpoint requests the public Steam Community profile XML. Rate-limit the endpoint on a public server. On static hosting or lookup failure, open the pending entry and paste the numeric SteamID64 or a CSStats player URL. External CSStats navigation is optional.
+
+## Extensión Chrome/Edge 0.4.0
+
+[Descargar ZIP instalable](downloads/OPN-Chrome-0.4.0.zip) · [Archivos y guía de instalación](chrome-extension/README.md).
+
+Incluye el nuevo asistente paso a paso, ficha pública de Steam, enlace a SteamCommunity.rip, reporte conjunto de bots por copia o correo y formulario de mejoras. La web y sus páginas actuales se mantienen. Exporta el JSON antes de actualizar una extensión instalada; sustituye los archivos en su carpeta original para conservar su identidad y sus datos.

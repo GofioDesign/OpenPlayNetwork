@@ -1,0 +1,6 @@
+#syncPanel { overflow-wrap: anywhere; }
+#syncPanel button, #syncPanel a, #syncPanel label, #syncPanel input[type=password] { display:block; width:100%; margin:8px 0; }
+#syncPanel input[type=checkbox] { width:auto; }
+#syncPanel a { color:var(--cyan); }
+#syncPanel[aria-busy] { opacity:.65; pointer-events:none; }
+#syncPanel label[hidden] {display:none} #recordList button {margin: 4px 5px 4px 0;}

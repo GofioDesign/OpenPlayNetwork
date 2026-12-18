@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Open Play Network standard report templates for Steam community reports."
+    />
+    <meta name="theme-color" content="#030711" />
+    <meta property="og:title" content="OPN Report Kit" />
+    <meta property="og:description" content="Create clear, neutral Steam reports and combine every behaviour you observed." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gofiodesign.eu/OpenPlayNetwork/" />
+    <meta property="og:site_name" content="OpenPlay Network" />
+    <meta property="og:image" content="https://gofiodesign.eu/OpenPlayNetwork/assets/og-report.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OPN Report Kit - Write clear, factual reports for Steam." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://gofiodesign.eu/OpenPlayNetwork/assets/og-report.png" />
+    <meta name="twitter:image:alt" content="OPN Report Kit - Write clear, factual reports for Steam." />
+    <link rel="canonical" href="https://gofiodesign.eu/OpenPlayNetwork/" />
+    <link rel="icon" href="assets/opn-logo.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css?v=20261218.1" />
+    <link rel="stylesheet" href="wizard.css?v=20261218.1" />
+    <title>OPN Report Kit</title>
+    <link rel="stylesheet" href="panel.css"></head>
+  <body class="guided-reports">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="https://steamcommunity.com/groups/OpenPlayNetwork" target="_blank" rel="noreferrer">
+        <img src="assets/opn-logo.png" alt="Open Play Network logo" />
+        <span>
+          <strong>OPEN PLAY NETWORK</strong>
+          <small>Community report kit</small>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="Open Play Network tools">
+        <a class="tool-link" href="kudos/index.html">Player Feedback</a>
+        <a class="tool-link" href="steam-guide/index.html">Steam reporting guide</a>
+        <a class="group-link" href="https://steamcommunity.com/groups/OpenPlayNetwork" target="_blank" rel="noreferrer">
+          Steam group
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="reportWizard" class="report-wizard" aria-labelledby="wizardTitle">
+        <div class="wizard-intro"><p class="eyebrow">OPN / REPORT KIT</p><h1 id="wizardTitle"></h1><p id="wizardSubtitle"></p></div>
+        <div class="wizard-shell">
+          <div class="wizard-progress"><span id="wizardStep"></span><span id="wizardCount"></span></div>
+          <div id="wizardPlayer" class="wizard-player" hidden></div>
+          <div id="wizardPanel"></div>
+          <p id="wizardStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div id="wizardHistory" class="wizard-history"></div>
+      </section>
+      <div id="legacyReportEngine" hidden inert>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> REPORT RESPONSIBLY</p>
+        <h1 id="page-title">Select. Review. Copy.</h1>
+        <p>
+          Choose the appropriate Steam reporting route, prepare a report for a player or an individual comment, and document all observed behaviour in OPN.
+        </p>
+      </section>
+
+
+      <section class="steam-report-guide" aria-labelledby="steam-guide-title">
+        <div class="section-heading">
+          <span class="step">00</span>
+          <div><h2 id="steam-guide-title">Steam reporting guide</h2><p>Choose the correct route before preparing your report.</p></div>
+        </div>
+        <div class="steam-guide-grid">
+          <article class="steam-guide-card">
+            <h3>Player profile report</h3>
+            <span class="steam-guide-kicker">ONE PROFILE, ONE REPORT</span>
+            <p>When Steam's profile-report flow only allows one submission, choose the single category that best matches the strongest evidence. Briefly mention other relevant observations in the description and keep the full record in OPN. Do not submit duplicate or mass reports.</p>
+<p>Open the player's profile, select the ... menu, choose Report Player, choose one category, add a brief factual description and submit. For cheating, use the dedicated cheating route.</p>
+            <small>AFK, griefing, team damage or throwing may not fit these profile options; use the game's in-game report route where available rather than labelling them as harassment.</small>
+            <label for="steamPlayerCategory">Steam category</label>
+            <select id="steamPlayerCategory">
+              <option value="">Choose the closest match</option>
+              <optgroup label="Profile content">
+                <option value="They have an inappropriate avatar image">They have an inappropriate avatar image</option>
+                <option value="They have an inappropriate profile name">They have an inappropriate profile name</option>
+                <option value="They are posting inappropriate or offensive content">They are posting inappropriate or offensive content</option>
+              </optgroup>
+              <optgroup label="They are sending spam, bothering or harassing me">
+                <option value="They are sending unsolicited invitations, advertisements or links">They are sending unsolicited invitations, advertisements or links</option>
+                <option value="They are harassing me or someone I know">They are harassing me or someone I know</option>
+              </optgroup>
+              <optgroup label="They are involved in theft, scams, fraud or other malicious activity">
+                <option value="They are impersonating me or someone I know">They are impersonating me or someone I know</option>
+                <option value="They are involved in item theft or scams">They are involved in item theft or scams</option>
+                <option value="They are trying to steal my account or information">They are trying to steal my account or information</option>
+                <option value="Their account security appears to be compromised">Their account security appears to be compromised</option>
+                <option value="They are sending suspicious links">They are sending suspicious links</option>
+              </optgroup>
+              <optgroup label="Cheating"><option value="They are cheating in a game">They are cheating in a game</option></optgroup>
+            </select>
+            <label for="steamPlayerDraft">Player report draft</label>
+            <textarea id="steamPlayerDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
+            <button class="steam-copy-button" id="copySteamPlayerDraft" type="button" disabled>Copy player report draft</button>
+          </article>
+          <article class="steam-guide-card">
+            <h3>Comment report</h3>
+            <p>Report the specific comment or post using its own Report option where available. Keep the exact wording and enough thread context. A content report is separate from the profile report.</p>
+<p>Open the specific comment or post, use its flag or menu, choose Report, explain the violation with context and submit. The exact control varies by content type.</p>
+            <label for="steamCommentCategory">Comment category</label>
+            <select id="steamCommentCategory">
+              <option value="">Choose the closest match</option>
+              <option value="Harassment or targeted abuse">Harassment or targeted abuse</option>
+              <option value="Threats or encouragement of violence">Threats or encouragement of violence</option>
+              <option value="Racism, xenophobia or discrimination">Racism, xenophobia or discrimination</option>
+              <option value="Sexual harassment or sexual content">Sexual harassment or sexual content</option>
+              <option value="Spam or unsolicited advertising">Spam or unsolicited advertising</option>
+              <option value="Scams, phishing or malicious links">Scams, phishing or malicious links</option>
+              <option value="Personal information or doxxing">Personal information or doxxing</option>
+              <option value="Trolling or deliberate provocation">Trolling or deliberate provocation</option>
+              <option value="Other inappropriate or offensive content">Other inappropriate or offensive content</option>
+            </select>
+            <label for="steamCommentDraft">Comment report draft</label>
+            <textarea id="steamCommentDraft" readonly placeholder="Select a category to prepare a report draft."></textarea>
+            <button class="steam-copy-button" id="copySteamCommentDraft" type="button" disabled>Copy comment report draft</button>
+            <small>This is an OPN classification aid, not a list of official Steam comment-report categories.</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="report-tool" aria-label="Report template generator">
+        <div class="category-panel">
+          <div class="section-heading">
+            <span class="step">01</span>
+            <div>
+              <h2>OPN evidence categories</h2>
+              <p>Select all behaviours you observed.</p>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label">OPN evidence area</span>
+            <div class="filter-bar" role="group" aria-label="Filter OPN evidence categories">
+              <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-chip" type="button" data-filter="cheating" aria-pressed="false">Cheating</button>
+              <button class="filter-chip" type="button" data-filter="matchmaking" aria-pressed="false">Matchmaking integrity</button>
+              <button class="filter-chip" type="button" data-filter="automation" aria-pressed="false">Bots &amp; automation</button>
+              <button class="filter-chip" type="button" data-filter="conduct" aria-pressed="false">Communication &amp; conduct</button>
+              <button class="filter-chip" type="button" data-filter="griefing" aria-pressed="false">Griefing &amp; match conduct</button>
+              <button class="filter-chip" type="button" data-filter="profile" aria-pressed="false">Profile content</button>
+              <button class="filter-chip selected-filter" type="button" data-filter="selected" aria-pressed="false">
+                Selected <span id="selectedCount">0</span>
+              </button>
+            </div>
+          </div>
+          <p class="evidence-certainty-guide">Set the evidence level separately for every selected category. Use Confirmed only when the specific behaviour is directly verifiable; otherwise choose Suspected. This describes the evidence available, not a formal finding by Steam.</p>
+
+          <div class="category-grid" role="group" aria-label="OPN evidence categories">
+            <button class="category" type="button" aria-pressed="false" data-category="wallhack" data-area="cheating">
+              <span class="category-icon">WH</span><span>Wallhack / ESP</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="aimhack" data-area="cheating">
+              <span class="category-icon">AI</span><span>Aimbot / Aimlock</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="softAim" data-area="cheating">
+              <span class="category-icon">SA</span><span>Soft aim / Low FOV</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="triggerbot" data-area="cheating">
+              <span class="category-icon">TRG</span><span>Triggerbot</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="radarHack" data-area="cheating">
+              <span class="category-icon">RAD</span><span>Radar hack</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="noRecoil" data-area="cheating">
+              <span class="category-icon">NR</span><span>No recoil / Spray script</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="bhopScript" data-area="cheating">
+              <span class="category-icon">BH</span><span>Bunny-hop script</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="antiAim" data-area="cheating">
+              <span class="category-icon">AA</span><span>Anti-aim / Spinbot</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="movementExploit" data-area="cheating">
+              <span class="category-icon">MOV</span><span>Movement / Lag exploit</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="toggling" data-area="cheating">
+              <span class="category-icon">ON</span><span>Toggle use</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="otherHacks" data-area="cheating">
+              <span class="category-icon">++</span><span>Other hacks</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="farmingBot" data-area="automation">
+              <span class="category-icon">BOT</span><span>Farming bot</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="botServerTakeover" data-area="automation">
+              <span class="category-icon">KCK</span><span>Server takeover / Kick abuse</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="macroAutomation" data-area="automation">
+              <span class="category-icon">MAC</span><span>Macro / Automated input</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="afkInactivity" data-area="griefing">
+              <span class="category-icon">AFK</span><span>AFK / Inactivity</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="matchAbandonment" data-area="griefing">
+              <span class="category-icon">ABN</span><span>Match abandonment</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="intentionalTeamDamage" data-area="griefing">
+              <span class="category-icon">TD</span><span>Intentional team damage</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="teamSabotage" data-area="griefing">
+              <span class="category-icon">SAB</span><span>Team sabotage</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="utilityGriefing" data-area="griefing">
+              <span class="category-icon">UTIL</span><span>Utility griefing</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="deliberateThrowing" data-area="griefing">
+              <span class="category-icon">THROW</span><span>Deliberate throwing</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="trolling" data-area="griefing">
+              <span class="category-icon">TROLL</span><span>Trolling / Disruptive play</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="voteKickAbuse" data-area="griefing">
+              <span class="category-icon">VOTE</span><span>Vote-kick abuse</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="smurfing" data-area="matchmaking">
+              <span class="category-icon">SM</span><span>Smurfing</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="rankManipulation" data-area="matchmaking">
+              <span class="category-icon">MMR</span><span>Rank manipulation</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="abusiveCommunication" data-area="conduct">
+              <span class="category-icon">!!</span><span>Abusive communication</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="cheatingTolerance" data-area="conduct">
+              <span class="category-icon">CT</span><span>Knowingly tolerating a cheating teammate</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="harassment" data-area="conduct">
+              <span class="category-icon">HS</span><span>Harassment</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="improperNickname" data-area="profile">
+              <span class="category-icon">ID</span><span>Improper nickname</span>
+            </button>
+            <button class="category" type="button" aria-pressed="false" data-category="improperImage" data-area="profile">
+              <span class="category-icon">IMG</span><span>Improper image</span>
+            </button>
+          </div>
+          <button class="clear-button" id="clearSelection" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            Clear selection
+          </button>
+        </div>
+
+        <div class="copy-panel">
+          <div class="section-heading">
+            <span class="step">02</span>
+            <div>
+              <h2>Copy your text</h2>
+              <p>Click a card to copy its complete content.</p>
+            </div>
+          </div>
+
+          <aside class="steam-guide-card opn-records" id="opnAdvice" hidden>
+            <h3>OPN suggestion</h3>
+            <strong id="opnReason" role="status"></strong>
+            <small>Confirmed incidents come first. Ties favor harassment, then profile content, then gameplay.</small>
+            <button type="button" id="applyRoute">Use this category</button>
+          </aside>
+          <section class="steam-guide-card opn-records">
+            <label for="steamId64">Steam profile URL</label>
+            <input id="steamId64" placeholder="https://steamcommunity.com/id/… · SteamID64" maxlength="256" autocomplete="off">
+            <label><input id="waitMatch" type="checkbox"> <span>Pending report · waiting for CSStats</span></label>
+            <input id="matchNote" hidden maxlength="300" placeholder="Map, time, score or round (optional)" aria-label="Map, time, score or round (optional)">
+            <button type="button" id="saveLocal" disabled>Save report</button>
+            <small>Stored only in this browser. Saving does not submit a report.</small>
+            <small>For custom URLs, OPN sends only the alias to the resolver and Steam.</small><span role="status" id="recordStatus"></span>
+            <details>
+              <summary><span>Local reports</span> (<span id="recordCount">0</span>) <strong id="pendingCount"></strong></summary>
+              <button type="button" id="exportLocal" disabled>Export JSON</button>
+              <div id="recordList"></div>
+            </details>
+          </section>
+          <article class="copy-card" data-copy-target="reportText" tabindex="0" role="button" aria-label="Copy Steam report">
+            <div class="card-header">
+              <div>
+                <span class="card-kicker">PRIVATE</span>
+                <h3>Steam report</h3>
+              </div>
+              <button class="copy-button" type="button" data-copy-button="reportText" aria-label="Copy Steam report">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <textarea id="reportText" readonly aria-label="Steam report text" placeholder="Select one or more categories…"></textarea>
+          </article>
+
+          <article class="copy-card" data-copy-target="commentText" tabindex="0" role="button" aria-label="Copy public comment">
+            <div class="card-header">
+              <div>
+                <span class="card-kicker public">PUBLIC</span>
+                <h3>Profile comment</h3>
+              </div>
+              <button class="copy-button" type="button" data-copy-button="commentText" aria-label="Copy public comment">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <textarea id="commentText" readonly aria-label="Profile comment text" placeholder="Select one or more categories…"></textarea>
+          </article>
+
+          <aside class="bot-route" id="botRoute" hidden>
+            <span class="bot-route-kicker">FARMING BOT ROUTE</span>
+            <strong>Copy the email details for Valve</strong>
+
+            <label for="botEmailRecipient">Recipient</label>
+            <div class="bot-field-row">
+              <input id="botEmailRecipient" type="text" value="cs2team@valvesoftware.com" readonly />
+              <button class="bot-inline-copy" type="button" data-bot-copy="botEmailRecipient">Copy</button>
+            </div>
+
+            <label for="botEmailSubject">Subject</label>
+            <div class="bot-field-row">
+              <input id="botEmailSubject" type="text" value="boosting report" readonly />
+              <button class="bot-inline-copy" type="button" data-bot-copy="botEmailSubject">Copy</button>
+            </div>
+
+            <label for="botProfileUrl">Steam profile URL</label>
+            <div class="bot-field-row bot-profile-row">
+              <input
+                id="botProfileUrl"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://steamcommunity.com/profiles/…"
+              />
+              <button class="bot-inline-copy bot-add-button" id="addBotToDailyList" type="button" disabled>Add to today</button>
+            </div>
+
+            <span class="bot-url-status" id="botUrlStatus" role="status" aria-live="polite">
+              Paste a Steam profile URL to add it to today's list.
+            </span>
+
+            <div class="bot-daily-header">
+              <div>
+                <span>Today's list</span>
+                <strong id="botDailyCount">0 profiles</strong>
+              </div>
+              <button id="clearBotDailyList" type="button" disabled>Clear sent list</button>
+            </div>
+            <div class="bot-daily-list" id="botDailyList"></div>
+            <p class="bot-daily-empty" id="botDailyEmpty">No profiles saved today.</p>
+
+            <label for="botEmailBody">Daily email body</label>
+            <textarea class="bot-email-body" id="botEmailBody" readonly placeholder="Add profiles to today's list to prepare one consolidated email."></textarea>
+            <button class="bot-email-button" id="copyBotEmail" type="button" data-bot-copy="botEmailBody" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+              Copy email body
+            </button>
+            <small>At the end of the day, copy the recipient, subject and body and paste them into your email outside the Steam browser.</small>
+            <small>Each entry includes the categories selected when it was added. Duplicate URLs are merged.</small>
+            <small>Today's list is stored only in this browser on this device. Clear it after sending.</small>
+          </aside>
+
+          <p class="guidance">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+            Describe only what you observed. A report requests review; it does not prove wrongdoing.
+          </p>
+        </div>
+      </section>
+
+      <section class="share-section" aria-labelledby="share-title">
+        <div class="section-heading share-heading">
+          <span class="step">03</span>
+          <div>
+            <h2 id="share-title">Share the tool</h2>
+            <p>If you find this tool useful, feel free to share it with other players.</p>
+          </div>
+        </div>
+
+        <div class="share-message-grid">
+          <article class="copy-card share-copy-card" data-copy-target="steamShareText" tabindex="0" role="button" aria-label="Copy text for a Steam comment">
+            <div class="card-header">
+              <div>
+                <span class="card-kicker steam">STEAM</span>
+                <h3>Comment text</h3>
+              </div>
+              <button class="copy-button" type="button" data-copy-button="steamShareText" aria-label="Copy Steam comment text">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <textarea id="steamShareText" readonly aria-label="Text to share in a Steam comment"></textarea>
+          </article>
+
+          <article class="copy-card share-copy-card" data-copy-target="discordShareText" tabindex="0" role="button" aria-label="Copy text for Discord">
+            <div class="card-header">
+              <div>
+                <span class="card-kicker discord">DISCORD</span>
+                <h3>Message text</h3>
+              </div>
+              <button class="copy-button" type="button" data-copy-button="discordShareText" aria-label="Copy Discord message text">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <textarea id="discordShareText" readonly aria-label="Text to share on Discord"></textarea>
+          </article>
+        </div>
+
+        <div class="share-actions" aria-label="Other ways to share">
+          <a class="share-action" data-share-link="whatsapp" target="_blank" rel="noreferrer"><span>WA</span>WhatsApp</a>
+          <a class="share-action" data-share-link="telegram" target="_blank" rel="noreferrer"><span>TG</span>Telegram</a>
+          <a class="share-action" data-share-link="reddit" target="_blank" rel="noreferrer"><span>R</span>Reddit</a>
+          <a class="share-action" data-share-link="x" target="_blank" rel="noreferrer"><span>𝕏</span>X</a>
+          <a class="share-action" data-share-link="email"><span>@</span>Email</a>
+          <button class="share-action" id="copyShareLink" type="button"><span>⌁</span>Copy link</button>
+          <button class="share-action" id="nativeShare" type="button" hidden><span>↗</span>More</button>
+        </div>
+        <p class="share-note">For Steam and Discord, copy the prepared text and paste it into the comment, chat or channel you choose.</p>
+      </section>
+      </div>
+    </main>
+
+    <dialog class="info-dialog" id="categoryInfoDialog" aria-labelledby="categoryInfoTitle">
+      <div class="info-dialog-content">
+        <button class="info-dialog-close" id="closeCategoryInfo" type="button" aria-label="Close information">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <span class="info-dialog-kicker">REPORT CATEGORY</span>
+        <h2 id="categoryInfoTitle"></h2>
+        <div class="info-dialog-section">
+          <h3>What it is</h3>
+          <p id="categoryInfoDefinition"></p>
+        </div>
+        <div class="info-dialog-section">
+          <h3>What to look for</h3>
+          <p id="categoryInfoDetection"></p>
+        </div>
+        <p class="info-dialog-caution">
+          Look for repeated patterns and context. One unusual moment alone does not prove cheating or misconduct.
+        </p>
+      </div>
+    </dialog>
+
+    <footer>
+      <span>OPN · Open Play Network</span>
+      <span>Fair play through careful documentation.</span>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+      <span>Copied to clipboard</span>
+    </div>
+
+    <script src="locales.js?v=20261218.1"></script>
+    <script src="i18n.js?v=20261215.2"></script>
+    <script src="script.js?v=20261218.1"></script>
+    <script src="wizard.js?v=20261218.1"></script>
+    <script src="contribute.js"></script></body>
+</html>
+
