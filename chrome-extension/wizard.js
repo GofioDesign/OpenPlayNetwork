@@ -61,17 +61,17 @@
     else add(reason);
   }
   function safeAvatar(url) {
-    try {const u=new URL(url);return u.protocol==='https:' && ['avatars.steamstatic.com','avatars.akamai.steamstatic.com','avatars.cloudflare.steamstatic.com','cdn.akamai.steamstatic.com','steamcdn-a.akamaihd.net'].includes(u.hostname) ? u.href : null;} catch{return null;}
+    try {const u=new URL(url);return u.protocol==='https:' && (/^avatars(?:\.[a-z0-9-]+)?\.steamstatic\.com$/.test(u.hostname) || ['cdn.akamai.steamstatic.com','steamcdn-a.akamaihd.net'].includes(u.hostname)) ? u.href : null;} catch{return null;}
   }
   function drawPlayer() {
     const box=document.querySelector('#wizardPlayer');box.replaceChildren();box.hidden=!profile;
     if(!profile) return;
     box.classList.add('wizard-profile-card');
-    if(profile.avatar) {const img=el('img');img.src=profile.avatar;img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();box.append(img);}
+    if(profile.avatar) {const img=el('img');img.src=profile.avatar;img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>{const url=new URL(img.src);if(/^avatars\.[a-z0-9-]+\.steamstatic\.com$/.test(url.hostname)){url.hostname='avatars.steamstatic.com';img.src=url.href;}else img.replaceWith(el('span','S','wizard-avatar-fallback'));};box.append(img);}
     else box.append(el('span','S','wizard-avatar-fallback'));
     const body=el('div');body.append(el('strong',profile.aliasName || profile.alias || profile.steamId64 || w(45)));
     const links=el('div','','wizard-profile-links');links.append(link('Steam ↗',profile.profileUrl));
-    if(profile.steamId64) links.append(link('SteamCommunity.rip ↗','https://steamcommunity.rip/profiles/'+profile.steamId64));
+    links.append(link('CSST.at ↗',profile.steamId64?'https://steamcommunity.rip/profiles/'+profile.steamId64:profile.profileUrl.replace('steamcommunity.com','steamcommunity.rip')));
     body.append(links);if(profileMessage) body.append(el('small',profileMessage));box.append(body);
     if(step!=='profile' && step!=='result' && !busy) box.append(button(w(46),()=>go('profile'),'wizard-back'));
   }
@@ -93,7 +93,7 @@
       }
       if(token!==lookupToken) return;
       if(!data || !validSteamId(data.steamId64) || (candidate.steamId64 && data.steamId64!==candidate.steamId64)) throw Error('Profile data');
-      Object.assign(profile,{steamId64:data.steamId64,aliasName:typeof data.aliasName==='string'?data.aliasName.slice(0,128):'',avatar:safeAvatar(data.avatar),source:'steam'});
+      Object.assign(profile,{steamId64:data.steamId64,aliasName:typeof data.aliasName==='string'?data.aliasName.slice(0,128):'',avatar:safeAvatar(data.avatar),source:['stats-redirect','stats-profile'].includes(data.source)?data.source:'steam'});
       profileMessage='';drawPlayer();
     } catch { if(token===lookupToken){profileMessage=w(32);drawPlayer();} }
   }

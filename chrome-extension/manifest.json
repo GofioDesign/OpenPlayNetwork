@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OPN Report Kit",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Prepare reports, review Steam profiles and keep a private local history.",
   "icons": {
     "128": "assets/opn-logo.png"
@@ -15,7 +15,10 @@
     "storage"
   ],
   "host_permissions": [
-    "https://steamcommunity.com/*"
+    "https://steamcommunity.com/*",
+    "https://steamcommunity.rip/*",
+    "https://csst.at/*",
+    "https://csstats.gg/*"
   ],
   "background": {
     "service_worker": "worker.js"
