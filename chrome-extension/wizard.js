@@ -24,6 +24,21 @@
   const leaves = { avatar:'improperImage', name:'improperNickname', content:'offensiveContent', unsolicited:'unsolicitedSpam', harassment:'harassment', impersonation:'impersonation', itemScam:'itemScam', accountTheft:'accountTheft', compromised:'compromisedAccount', suspiciousLinks:'suspiciousLinks' };
   const areas = Object.fromEntries([...categoryButtons].map(b => [b.dataset.category,b.dataset.area]));
   const botCategories = ['farmingBot','botServerTakeover'];
+  const multipleBranches = ['spam','malicious','cheats','conduct','other'];
+  const optionHelp = {
+    content:'Offensive or inappropriate material published on a profile or in community posts.',
+    spam:'Unsolicited messages, advertising or targeted harassment.',
+    malicious:'Impersonation, item scams, account theft or suspicious links.',
+    cheats:'Software or tools that provide an unfair advantage in the game.',
+    conduct:'Behaviour that disrupts a match, harms teammates or targets other players.',
+    other:'Farming bots, automated inputs, smurfing or rank manipulation.',
+    unsolicited:'Unrequested invitations, advertisements or links sent to other users.',
+    impersonation:'Pretending to be another person to mislead other users.',
+    itemScam:'Deception or theft involving Steam items or trades.',
+    accountTheft:'Attempts to obtain another user’s login credentials, account access or private information.',
+    compromised:'Signs that this account may be controlled by someone other than its owner.',
+    suspiciousLinks:'Links that may lead to phishing, malware or other deceptive content.'
+  };
   let step = 'profile', branch = '', pending = null, profile = null, reasons = [], notes = '', busy = false, lookupToken = 0, lookupTimer, lookupController;
   let profileDraft = document.querySelector('#steamId64').value || '', profileMessage = '', savedRecord = null, profileRequest, sessionProfileUrl='';
   let botBatch = [], preparedIds = [], botRefresh = 0;
@@ -36,16 +51,42 @@
     return [...reasons].filter(r=>routeFor(r)!=='Report in the game').sort((a,b)=>rank(b)-rank(a))[0] || reasons[0];
   }
   const notify = (text='', error=false) => { status.textContent = text; status.classList.toggle('is-error',error); };
-  function button(text, fn, cls='wizard-action') { const b=el('button',text,cls); b.type='button'; b.onclick=fn; return b; }
+  let hintId=0;
+  function explain(control, description) {
+    if(!description)return control;
+    control.querySelector(':scope > .wizard-marquee')?.remove();
+    const tip=el('span','','wizard-marquee');tip.id='wizardHint'+(++hintId);tip.setAttribute('role','tooltip');
+    const view=el('span','','wizard-marquee-view');const track=el('span','','wizard-marquee-track');
+    const primary=el('span',description);const duplicate=el('span',description,'wizard-marquee-copy');duplicate.setAttribute('aria-hidden','true');track.append(primary,duplicate);view.append(track);tip.append(view);control.append(tip);
+    control.setAttribute('aria-label',control.firstChild.textContent);control.setAttribute('aria-describedby',tip.id);
+    const measure=()=>{control.classList.remove('hint-dismissed');requestAnimationFrame(()=>{const width=primary.getBoundingClientRect().width;const overflowing=width>view.clientWidth;tip.classList.toggle('is-scrolling',overflowing);track.style.setProperty('--marquee-distance',-(width+36)+'px');track.style.setProperty('--marquee-duration',Math.max(7,(width+36)/38)+'s');});};
+    control.addEventListener('mouseenter',measure);control.addEventListener('focus',measure);
+    control.addEventListener('keydown',event=>{if(event.key==='Escape')control.classList.add('hint-dismissed');});
+    return control;
+  }
+  function button(text, fn, cls='wizard-action') {
+    const b=el('button',text,cls);b.type='button';b.onclick=fn;
+    const hints=new Map([[w(8),'Load the report categories for this player.'],['← '+w(9),'Return to the previous menu without losing selected reasons.'],[w(13)+' →','Generate the texts and save all selected reasons in one local record.'],[w(14)+' →','Start a new report with an empty profile and no selected reasons.'],[t('Copy'),'Copy the complete text to the clipboard.'],[w(22),'Copy the recipient, subject and full pending bot report.'],[w(24),'Clear the prepared bot batch after confirming that the email was sent. Keep the report history.']]);
+    return explain(b,hints.has(text)?t(hints.get(text)):null);
+  }
   function link(text,url) { const a=el('a',text); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
-  function go(next) { step=next; notify(); render(); }
+  function go(next) {
+    if(busy)return;
+    notify();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){step=next;render();return;}
+    busy=true;
+    const exit=panel.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-5px)'}],{duration:160,easing:'ease-in',fill:'forwards'});
+    exit.finished.then(()=>setTimeout(()=>{step=next;exit.cancel();busy=false;render();},60)).catch(()=>{busy=false;});
+  }
   function blink(b, fn) {
     if(busy) return; busy=true; b.classList.add('wizard-blink');
     setTimeout(()=>{busy=false;fn();},matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 140);
   }
   function option(text, fn, key, selected=false) {
     const b=button(text,()=>blink(b,fn),'wizard-option'+(selected?' is-selected':''));
-    if(key) b.dataset.choice=key; return b;
+    if(key)b.dataset.choice=key;
+    const description=categoryHelp[key]?.definition || categoryHelp[leaves[key]]?.definition || (optionHelp[key]?t(optionHelp[key]):null);
+    return explain(b,description);
   }
   function actionRow(...buttons) { const row=el('div','','wizard-actions');row.append(...buttons);return row; }
   function heading(text) { const h=el('h2',text); h.tabIndex=-1; panel.append(h);return h; }
@@ -56,7 +97,7 @@
     pending=null;go('decision');
   }
   function choose(id,route) {
-    const reason={id,route,certainty:'suspected'};
+    const reason={id,route,branch,certainty:'suspected'};
     if(['cheating','automation','matchmaking'].includes(areas[id]) || id==='cheatingTolerance') {pending=reason;go('evidence');}
     else add(reason);
   }
@@ -124,11 +165,11 @@
       const keys=branch==='spam'?['unsolicited','harassment']:branch==='malicious'?['impersonation','itemScam','accountTheft','compromised','suspiciousLinks']:null;
       if(keys) keys.forEach(key=>list.append(option(t(routes[key]),()=>choose(leaves[key],routes[key]),key,reasons.some(r=>r.id===leaves[key]))));
       else Object.keys(areas).filter(id=>branch==='cheats'?areas[id]==='cheating'||id==='cheatingTolerance':branch==='conduct'?['conduct','griefing'].includes(areas[id])&&id!=='cheatingTolerance':['automation','matchmaking'].includes(areas[id])).forEach(id=>list.append(option(categoryHelp[id].name,()=>choose(id,id==='cheatingTolerance'?'Report in the game':undefined),id,reasons.some(r=>r.id===id))));
-      panel.append(list);back(()=>go('categories'));
+      panel.append(list);const all=button(t('All categories'),()=>go('categories'),'wizard-back');all.id='wizardAllCategories';explain(all,t('Choose a different category for the same player.'));panel.append(all);
     } else if(step==='evidence') {
       heading(w(5));panel.append(el('strong',label(pending),'wizard-chosen'));
       const split=el('div','','wizard-split');split.dataset.split=pending.id;
-      for(const [certainty,index] of [['confirmed',10],['suspected',11]]) {const b=button(w(index),()=>blink(b,()=>add({...pending,certainty})));b.dataset.certainty=certainty;split.append(b);}
+      for(const [certainty,index] of [['confirmed',10],['suspected',11]]) {const b=button(w(index),()=>blink(b,()=>add({...pending,certainty})));b.dataset.certainty=certainty;explain(b,t(certainty==='confirmed'?'Confirmed — directly verifiable':'Suspected — indicators, not conclusive'));split.append(b);}
       panel.append(split,el('p',w(36),'wizard-help'));
       if(pending.id==='cheatingTolerance') panel.append(el('p',categoryHelp.cheatingTolerance.detection,'wizard-help'));
       back(()=>go('options'));
@@ -138,7 +179,10 @@
       const details=el('textarea');details.id='wizardNotes';details.rows=2;details.maxLength=4000;details.value=notes;details.oninput=()=>notes=details.value;
       const l=el('label',w(18),'wizard-label');l.htmlFor=details.id;
       const finish=button(w(13)+' →',finishReport,'wizard-action wizard-primary');finish.id='wizardFinish';
-      panel.append(list,l,details,actionRow(button('+ '+w(12),()=>go('categories')),finish));
+      const currentBranch=branch;
+      const repeat=button('+ '+t('Another report in this category'),()=>{branch=currentBranch;go('options');});repeat.id='wizardRepeatCategory';explain(repeat,t('Add another reason from this category to the same player’s report.'));
+      const all=button(t('All categories'),()=>go('categories'));all.id='wizardAllCategories';explain(all,t('Choose a different category for the same player.'));
+      panel.append(list,l,details,actionRow(...(multipleBranches.includes(currentBranch)?[repeat]:[]),finish),actionRow(all));
     } else if(step==='result') {
       heading(w(7));const result=el('div','','wizard-result');
       const currentTexts=buildTexts();
@@ -212,7 +256,7 @@
   }
   async function refreshBots() {
     const token=++botRefresh;
-    try {const batch=await getBotBatch();if(token!==botRefresh)return;botBatch=batch;const mail=botMail(batch);botsSummary.textContent=w(27)+' ('+batch.length+')';botsInfo.textContent=batch.length?w(44):w(26);botCopy.textContent=w(22);botMailLink.textContent=w(23);botClear.textContent=w(24);botCopy.disabled=!batch.length;botMailLink.hidden=!batch.length;botMailLink.href=mail.href;mailPreview.value=batch.length?mail.full:'';mailPreview.hidden=!batch.length;mailPreview.setAttribute('aria-label',w(22));botClear.disabled=!preparedIds.length;} catch {botsInfo.textContent=t('Storage unavailable');}
+    try {const batch=await getBotBatch();if(token!==botRefresh)return;botBatch=batch;const mail=botMail(batch);botsSummary.textContent=w(27)+' ('+batch.length+')';botsInfo.textContent=batch.length?w(44):w(26);botCopy.textContent=w(22);botMailLink.textContent=w(23);botClear.textContent=w(24);botCopy.disabled=!batch.length;botMailLink.hidden=!batch.length;botMailLink.href=mail.href;mailPreview.value=batch.length?mail.full:'';mailPreview.hidden=!batch.length;mailPreview.setAttribute('aria-label',w(22));botClear.disabled=!preparedIds.length;explain(botCopy,t('Copy the recipient, subject and full pending bot report.'));explain(botClear,t('Clear the prepared bot batch after confirming that the email was sent. Keep the report history.'));} catch {botsInfo.textContent=t('Storage unavailable');}
   }
   // Suggestions are user-composed drafts opened in their default mail application.
   const feedback=el('details','','wizard-feedback');const summary=el('summary');const form=el('form');
